@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pourya Mansouri | Technical Lead &amp; Solution Architect</title>
+<meta name="description" content="Pourya Mansouri is a Technical Lead and Solution Architect in Tehran who modernizes legacy platforms without disrupting the business.">
+<meta name="theme-color" content="#120B08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FD7F2D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23120B08'%3EPM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script>
+/* Clip export layout: index.html?render&clip=layers or ?render&clip=diagram draws one effect in a 1080 x 1080 frame. */
+(function () {
+  var c = new URLSearchParams(location.search).get('clip');
+  if (c === 'layers' || c === 'diagram') document.documentElement.classList.add('clip', 'clip-' + c);
+})();
+</script>
+<style>
+/* ------------------------------------------------------------------
+   Tokens. Proposed palette, sampled from the studio portrait.
+   Replace with brand values when they exist.
+------------------------------------------------------------------- */
+:root{
+  --ink:#120B08; --ink-2:#1A110C; --ink-3:#2A1A12;
+  --cream:#F6EFE4; --ash:#B3A396; --line:rgba(246,239,228,.14);
+  --heat:#FD7F2D; --heat-deep:#E6641D; --heat-text:#B4410B; --ember:#6E1C06;
+  --paper:#F6EFE4; --card:#FCF8F1; --smoke:#65584D; --line-ink:rgba(18,11,8,.16);
+  --sans:"Geist","Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --wrap:1200px; --gutter:clamp(20px,5vw,56px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--heat);color:var(--ink)}
+:focus-visible{outline:2px solid var(--heat);outline-offset:3px;border-radius:2px}
+.wrap{width:min(100% - 2 * var(--gutter), var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--heat);color:var(--ink);padding:10px 14px;border-radius:4px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+
+/* ---------- type ---------- */
+.mono{font-family:var(--mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase}
+.kicker{font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--heat);margin-bottom:18px}
+h2{font-size:clamp(2rem,4.7vw,3.9rem);font-weight:760;letter-spacing:-.032em;line-height:1}
+.sec{padding-block:clamp(72px,10vw,140px)}
+.sec--paper{background:var(--paper);color:var(--ink)}
+.sec--paper .kicker{color:var(--heat-text)}
+.sec--paper :focus-visible{outline-color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px clamp(24px,5vw,80px);align-items:end}
+.head>p{color:var(--ash);max-width:46ch}
+.sec--paper .head>p{color:var(--smoke)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(18,11,8,.93);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.brand__mark{width:30px;height:30px;background:var(--heat);color:var(--ink);display:grid;place-items:center;font-size:.72rem;font-weight:800;border-radius:4px;letter-spacing:0}
+.nav__links{display:flex;gap:28px}
+.nav__links a{font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:var(--ash);transition:color .2s}
+.nav__links a:hover{color:var(--cream)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:6px;border:1px solid transparent;font-weight:650;font-size:.98rem;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .2s,border-color .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--heat{background:var(--heat);color:var(--ink)}
+.btn--heat:hover{background:#FF9550}
+.btn--line{border-color:rgba(246,239,228,.32);color:var(--cream)}
+.btn--line:hover{border-color:var(--cream)}
+.btn--sm{padding:9px 14px;font-size:.88rem}
+.btn .arr{font-family:var(--mono);font-weight:400}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(36px,5vw,64px);overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12%;top:8%;width:62%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(253,127,45,.2),rgba(253,127,45,0) 70%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero__bg{position:absolute;inset:0 0 auto 0;height:min(100%,1150px);pointer-events:none}
+.hero__gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
+.hero__gl.is-on{opacity:1}
+.hero__scrim{position:absolute;inset:0;background:
+  linear-gradient(180deg,var(--ink) 0%,rgba(18,11,8,0) 18%),
+  linear-gradient(90deg,rgba(18,11,8,.95) 0%,rgba(18,11,8,.84) 42%,rgba(18,11,8,.08) 80%),
+  linear-gradient(0deg,var(--ink) 0%,rgba(18,11,8,0) 16%)}
+.hero__meta{display:flex;justify-content:space-between;color:var(--ash);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:end;padding-top:clamp(36px,6vw,84px)}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:26px}
+.eyebrow span{color:var(--heat);margin-inline:.5em}
+.eyebrow b{font-weight:400}
+h1{font-size:clamp(2.45rem,5.9vw,5.2rem);font-weight:780;letter-spacing:-.036em;line-height:.97}
+h1 em{font-style:normal;color:var(--heat)}
+.line{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.line>span{display:block}
+.lede{margin-top:30px;max-width:54ch;font-size:clamp(1.05rem,1.35vw,1.2rem);color:#DDD2C4}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.now{display:flex;align-items:center;gap:12px;margin-top:30px;color:var(--ash)}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--heat);flex:none}
+.portrait{position:relative;transform-style:preserve-3d;transform:perspective(1100px) rotateX(var(--rx,2deg)) rotateY(var(--ry,-7deg))}
+.portrait__shadow{position:absolute;left:8%;right:2%;top:12%;aspect-ratio:4/5;background:#000;border-radius:14px;filter:blur(36px);opacity:.8;transform:translate3d(0,44px,-90px)}
+.portrait__glare{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at var(--gx,28%) var(--gy,18%),rgba(255,236,214,.26),rgba(255,236,214,0) 58%)}
+.portrait::before,.portrait::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--heat);pointer-events:none;transform:translateZ(50px)}
+.portrait::before{left:-10px;top:-10px;border-right:0;border-bottom:0}
+.portrait::after{right:-10px;bottom:26px;border-left:0;border-top:0}
+.portrait__frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--ember)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.portrait figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--ash);margin-top:12px;font-size:.7rem;transform:translateZ(26px)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(18,11,8,.62);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);margin-top:clamp(44px,6vw,84px)}
+.stat{padding:26px 22px 30px 22px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat__num{font-size:clamp(2.3rem,4.6vw,3.9rem);font-weight:760;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat__num .u{color:var(--heat)}
+.stat__label{margin-top:12px;font-size:1rem;line-height:1.3}
+.stat__src{margin-top:8px;color:var(--ash);font-size:.68rem}
+
+/* ---------- approach / stage ---------- */
+.approach{border-top:1px solid var(--line)}
+.stage{margin-top:clamp(32px,5vw,56px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:
+  linear-gradient(rgba(246,239,228,.035) 1px,transparent 1px) 0 0/100% 40px,
+  linear-gradient(90deg,rgba(246,239,228,.035) 1px,transparent 1px) 0 0/40px 100%,
+  var(--ink-2)}
+.stage svg{display:block;width:100%;height:auto}
+.stage[data-layout="tall"] svg{max-width:560px;margin-inline:auto}
+.stage svg text{font-family:var(--mono)}
+.stage__view{position:relative}
+.stage__gl,.stage__labels,.stage__hint{display:none}
+.stage.is-3d{background:radial-gradient(120% 95% at 50% 0%,#241710 0%,var(--ink-2) 62%)}
+.stage.is-3d .stage__view{aspect-ratio:var(--ar,2.3);container-type:inline-size;overflow:hidden}
+.stage.is-3d[data-layout="tall"] .stage__view{max-width:560px;margin-inline:auto}
+.stage.is-3d svg{display:none}
+.stage.is-3d .stage__gl{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage.is-3d .stage__gl.is-drag{cursor:grabbing}
+.stage.is-3d .stage__labels{display:block;position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--mono);font-size:clamp(10px,1.3cqw,14px);line-height:1;color:var(--cream);text-shadow:0 1px 5px rgba(18,11,8,.95),0 0 2px rgba(18,11,8,.9);will-change:transform}
+.lbl--status{font-size:clamp(7.5px,.92cqw,10.5px);letter-spacing:.14em;color:#FFC08F}
+.lbl--tag{font-size:clamp(8px,.98cqw,11px);letter-spacing:.16em;color:rgba(246,239,228,.66)}
+.stage[data-layout="tall"] .lbl{font-size:clamp(10px,3.3cqw,16px)}
+.stage[data-layout="tall"] .lbl--status{font-size:clamp(7.5px,2.2cqw,11px)}
+.stage[data-layout="tall"] .lbl--tag{font-size:clamp(8px,2.3cqw,11px)}
+.stage.is-3d .stage__hint{display:block;position:absolute;left:16px;bottom:12px;color:var(--ash);font-size:.64rem;pointer-events:none;transition:opacity .5s}
+.stage__hint.is-gone{opacity:0}
+.stage__fallback{padding:28px;color:var(--ash)}
+.js .stage__fallback{display:none}
+.stage__progress{height:2px;background:var(--line)}
+.stage__progress span{display:block;height:100%;background:var(--heat);transform-origin:left center;transform:scaleX(0)}
+.stage__bar{display:flex;align-items:center;gap:18px;padding:14px 18px;background:rgba(18,11,8,.72)}
+.phases{display:flex;gap:6px;flex:none}
+.phases li{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ash)}
+.phases li.is-on{background:var(--heat);border-color:var(--heat);color:var(--ink)}
+.stage__cap{flex:1;font-size:.95rem;min-height:1.5em}
+.stage__toggle{flex:none;background:none;border:1px solid rgba(246,239,228,.32);border-radius:6px;padding:7px 14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-width:74px}
+.stage__toggle:hover{border-color:var(--cream)}
+.stage__note{margin-top:12px;color:var(--ash);font-size:.68rem}
+/* approach: five layers in depth ("perspective shift") beside the five approaches */
+.ways{margin-top:clamp(36px,5vw,64px)}
+.ways__visual{display:none}
+.js .ways__visual{display:block;margin-bottom:26px}
+.pstack{position:relative;width:100%;max-width:calc((100vh - 124px) * 1.17);aspect-ratio:600/512;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(120% 90% at 88% 6%,#2C1B11 0%,var(--ink-2) 58%)}
+.pstack{cursor:pointer}
+.pstack__inner{position:absolute;left:0;top:0;transform-origin:0 0}
+.pstack__svg{position:absolute;left:0;top:0;overflow:visible}
+.pstack__tag{position:absolute;left:16px;top:14px;color:var(--ash);font-size:.62rem;pointer-events:none}
+.plate{position:absolute;border:1px solid rgba(246,239,228,.3);border-radius:10px;will-change:transform,opacity;background:
+  linear-gradient(rgba(246,239,228,.045) 1px,transparent 1px) 0 0/100% 26px,
+  linear-gradient(90deg,rgba(246,239,228,.045) 1px,transparent 1px) 0 0/26px 100%,
+  linear-gradient(160deg,rgba(246,239,228,.1),rgba(246,239,228,.02))}
+.plate__row{position:absolute;display:flex;align-items:baseline;gap:.7em;white-space:nowrap;line-height:1}
+.plate__n{font-family:var(--mono);font-size:.66em;letter-spacing:.08em;color:var(--heat)}
+.plate__t{font-weight:650;letter-spacing:-.03em;color:var(--cream)}
+.steps{border-top:1px solid var(--line)}
+.step{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px 0;align-items:start;padding:26px 0;border-bottom:1px solid var(--line);transition:opacity .4s}
+.step>:not(.step__n){grid-column:2}
+.step::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--heat);transform:scaleX(0);transform-origin:left center;transition:transform .6s var(--ease)}
+.step:hover::before,.step:focus-within::before,.step.is-active::before{transform:scaleX(1)}
+.ways.is-linked .step{transition:background .5s}
+.ways.is-linked .step h3{color:var(--ash);transition:color .4s}
+.ways.is-linked .step .step__n{opacity:.55;transition:opacity .4s}
+.ways.is-linked .step.is-active{background:linear-gradient(90deg,rgba(253,127,45,.09),rgba(253,127,45,0) 72%)}
+.ways.is-linked .step.is-active h3{color:var(--cream)}
+.ways.is-linked .step.is-active .step__n{opacity:1}
+.step__n{color:var(--heat);padding-top:7px}
+.step h3{font-size:clamp(1.3rem,2.1vw,1.75rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.step p{color:var(--ash);font-size:.98rem}
+.step__link{color:var(--heat);white-space:nowrap;text-underline-offset:3px}
+@media (min-width:1001px){
+  .js .ways{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .js .ways__visual{position:sticky;top:88px;margin-bottom:0}
+}
+.illus{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px clamp(24px,5vw,80px);align-items:end;margin-top:clamp(56px,8vw,104px)}
+.illus__title{font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.illus>p{color:var(--ash);max-width:46ch}
+
+/* ---------- work ---------- */
+.group{margin-top:clamp(44px,6vw,76px)}
+.group__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.group__name{font-size:clamp(1.45rem,2.5vw,2rem);font-weight:760;letter-spacing:-.025em;line-height:1.1}
+.group__meta{color:var(--smoke);font-size:.72rem}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{grid-column:span 12;display:flex;flex-direction:column;gap:18px;background:var(--card);border:1px solid var(--line-ink);border-radius:8px;padding:clamp(22px,2.6vw,34px);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-3px);border-color:rgba(18,11,8,.42);box-shadow:0 16px 32px -20px rgba(18,11,8,.45)}
+.card--ink{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.card__kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--heat-text)}
+.card--ink .card__kicker{color:var(--heat)}
+.card h3{font-size:1.32rem;font-weight:720;letter-spacing:-.02em;line-height:1.15}
+.card p:not([class]){font-size:.98rem;color:#3F342B}
+.card--ink p:not([class]){color:#D5C9BA}
+.metric{font-size:clamp(3.2rem,7vw,6rem);font-weight:800;letter-spacing:-.045em;line-height:.88}
+.metric--md{font-size:clamp(2.6rem,5vw,4.2rem)}
+.card--ink .metric{color:var(--heat)}
+.metric + .metric__label{margin-top:-6px}
+.metric__label{font-size:1rem;color:var(--smoke);line-height:1.35}
+.card--ink .metric__label{color:var(--cream)}
+.ba{border:1px solid var(--line-ink);border-radius:6px;overflow:hidden;font-size:.93rem;line-height:1.35}
+.ba>div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:11px 14px;align-items:baseline}
+.ba dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--smoke)}
+.ba .ba__after{background:var(--ink);color:var(--cream);font-weight:600}
+.ba .ba__after dt{color:var(--heat);font-weight:400}
+.card--ink .ba{border-color:var(--line)}
+.card--ink .ba dt{color:var(--ash)}
+.card--ink .ba .ba__after{background:var(--heat);color:var(--ink)}
+.card--ink .ba .ba__after dt{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;padding:6px 10px;border:1px solid var(--line-ink);border-radius:999px;line-height:1.2}
+.card--ink .chip,.skills .chip,.step .chip{border-color:rgba(246,239,228,.22)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.trio b{display:block;font-size:clamp(2.2rem,4.4vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--heat)}
+.trio span{display:block;margin-top:8px;font-size:.92rem;line-height:1.3}
+.push{margin-top:auto}
+
+/* ---------- path ---------- */
+.timeline{position:relative;margin-top:clamp(40px,6vw,72px);--rail:229px}
+.timeline::before,.timeline__fill{content:"";position:absolute;left:var(--rail);top:0;bottom:0;width:2px}
+.timeline::before{background:var(--line)}
+.timeline__fill{background:linear-gradient(var(--heat),var(--heat-deep));transform-origin:top center;transform:scaleY(var(--p,1))}
+.tl{position:relative;display:grid;grid-template-columns:190px 24px minmax(0,1fr);column-gap:28px;padding-bottom:46px}
+.tl:last-of-type{padding-bottom:0}
+.tl__date{color:var(--ash);padding-top:3px;font-size:.72rem}
+.tl__dot{display:block;width:14px;height:14px;margin:4px 0 0 5px;border-radius:50%;background:var(--ink);border:2px solid #6E6258;position:relative;z-index:1;transition:background .3s,border-color .3s,box-shadow .3s}
+.tl.is-lit .tl__dot{background:var(--heat);border-color:var(--heat);box-shadow:0 0 0 6px rgba(253,127,45,.16)}
+.tl h3{font-size:1.4rem;font-weight:720;letter-spacing:-.02em;line-height:1.15}
+.tl__org{margin-top:6px;color:var(--heat);font-size:.74rem}
+.tl__body p:not([class]){margin-top:12px;color:var(--ash);max-width:62ch;font-size:.98rem}
+
+/* ---------- skills ---------- */
+.skills{border-top:1px solid var(--line)}
+.skillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,72px)}
+.skill{border-top:1px solid var(--line);padding-top:20px}
+.skill h3{font-family:var(--mono);font-weight:400;font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:var(--heat);margin-bottom:16px}
+
+/* ---------- about ---------- */
+.about__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.about__photo{position:sticky;top:96px}
+.about__photo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.about__photo figcaption{margin-top:10px;color:var(--smoke);font-size:.68rem}
+.about__body p:not(.kicker){margin-top:20px;max-width:58ch;color:#3F342B}
+.about__body p.big:not(.kicker){font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.4;color:var(--ink);margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.fact{border-top:2px solid var(--ink);padding-top:14px}
+.fact dt{color:var(--heat-text);margin-bottom:8px;font-size:.7rem}
+.fact dd{font-size:.98rem;line-height:1.4}
+
+/* ---------- contact ---------- */
+.contact{background:var(--heat);color:var(--ink);padding-block:clamp(72px,10vw,150px)}
+.contact :focus-visible{outline-color:var(--ink)}
+.contact .kicker{color:var(--ink)}
+.contact h2{font-size:clamp(2.3rem,6.3vw,5.4rem);max-width:15ch}
+.contact p:not(.kicker){margin-top:24px;max-width:46ch;font-size:1.15rem}
+.contact .cta{margin-top:36px}
+.btn--ink{background:var(--ink);color:var(--cream)}
+.btn--ink:hover{background:#2A1A12}
+.btn--inkline{border-color:var(--ink);color:var(--ink)}
+.btn--inkline:hover{background:rgba(18,11,8,.08)}
+footer{padding-block:26px;color:var(--ash)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:.68rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cream)}
+
+/* ---------- display type (Geist) ---------- */
+:is(h1,h2,.card h3,.tl h3,.brand,.stat__num,.group__name,.metric,.trio b){letter-spacing:-.045em}
+:is(h1,h2,.stat__num,.metric,.trio b){font-weight:700}
+
+/* ---------- clip export layout (1080 x 1080), see the loader in <head> ---------- */
+.clipsig{display:none}
+html.clip,html.clip body{width:1080px;height:1080px;overflow:hidden}
+html.clip .skip,html.clip .nav,html.clip footer,html.clip main>section:not(#approach){display:none}
+html.clip #approach{width:1080px;height:1080px;padding:0;border:0;background:radial-gradient(90% 70% at 82% 0%,#22150d 0%,var(--ink) 62%)}
+html.clip #approach .wrap{width:auto;height:100%;margin:0;padding:60px 64px 50px}
+html.clip .reveal{opacity:1!important;transform:none!important;transition:none!important}
+html.clip .clipsig{display:flex;justify-content:space-between;color:var(--ash);font-size:.74rem}
+html.clip-layers #approach .wrap{display:flex;flex-direction:column}
+html.clip-layers .illus,html.clip-layers .stage,html.clip-layers .stage__note,html.clip-layers .steps,html.clip-layers .head>p{display:none}
+html.clip-layers .head{display:block}
+html.clip-layers .head h2{font-size:52px;max-width:none}
+html.clip-layers .ways{display:block;margin-top:30px}
+html.clip-layers .ways__visual{position:static;margin:0}
+html.clip-layers .pstack{max-width:none;width:852px;margin-inline:auto}
+html.clip .plate{will-change:auto}
+html.clip-layers .clipsig{margin-top:auto}
+html.clip-diagram #approach .wrap{display:grid;grid-template-columns:560px minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:48px}
+html.clip-diagram .head,html.clip-diagram .ways,html.clip-diagram .stage__toggle,html.clip-diagram .stage__hint{display:none!important}
+html.clip-diagram .stage{grid-column:1;grid-row:1 / span 2;align-self:center;margin:0}
+html.clip-diagram .stage.is-3d[data-layout="tall"] .stage__view{max-width:none}
+html.clip-diagram .illus{grid-column:2;grid-row:1;display:block;margin:0;align-self:center}
+html.clip-diagram .illus__title{font-size:56px;line-height:1;margin-bottom:26px}
+html.clip-diagram .illus>p{max-width:none;font-size:1.08rem}
+html.clip-diagram .stage__note{grid-column:2;grid-row:2;margin:0 0 6px}
+html.clip-diagram .clipsig{grid-column:1 / -1;grid-row:3;margin-top:22px}
+
+/* ---------- motion ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.is-in{opacity:1;transform:none}
+@keyframes rise{from{transform:translateY(106%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.12)}to{transform:none}}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(253,127,45,.6)}70%,100%{box-shadow:0 0 0 10px rgba(253,127,45,0)}}
+@media (prefers-reduced-motion:no-preference){
+  .line>span{animation:rise 1s var(--ease) both}
+  .line:nth-child(2)>span{animation-delay:.12s}
+  .fade{animation:fade .9s var(--ease) both;animation-delay:var(--d,.3s)}
+  .portrait__frame{animation:wipe 1.1s var(--ease) .15s both}
+  .portrait img{animation:settle 1.7s var(--ease) .15s both}
+  .now i{animation:beat 2s ease-out infinite}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.step,.step::before{transition:none}
+  .btn:hover,.card:hover{transform:none}
+}
+
+/* ---------- responsive ---------- */
+@media (min-width:1001px){
+  .c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}
+}
+@media (min-width:701px) and (max-width:1000px){
+  .card{grid-column:span 6}
+  .card.t12{grid-column:span 12}
+}
+@media (max-width:1000px){
+  .nav__links{display:none}
+  .skillgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero__scrim{background:
+    linear-gradient(180deg,var(--ink) 0%,rgba(18,11,8,0) 14%),
+    linear-gradient(90deg,rgba(18,11,8,.9) 0%,rgba(18,11,8,.72) 55%,rgba(18,11,8,.4) 100%),
+    linear-gradient(0deg,var(--ink) 0%,rgba(18,11,8,0) 14%)}
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:380px}
+  .head{grid-template-columns:minmax(0,1fr)}
+  .illus{grid-template-columns:minmax(0,1fr)}
+  .about__grid{grid-template-columns:minmax(0,1fr)}
+  .about__photo{position:static;max-width:420px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{padding:22px 16px 24px 16px}
+  .stat:nth-child(odd){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stage__bar{flex-wrap:wrap;gap:12px}
+  .stage__cap{order:3;flex-basis:100%}
+  .stage__toggle{margin-left:auto}
+}
+@media (max-width:760px){
+  .timeline{--rail:11px}
+  .tl{grid-template-columns:24px minmax(0,1fr);column-gap:16px}
+  .tl__date{grid-column:2;grid-row:1;padding-top:4px;margin-bottom:8px}
+  .tl__rail{grid-column:1;grid-row:1 / span 2}
+  .tl__body{grid-column:2;grid-row:2}
+}
+@media (max-width:560px){
+  .skillgrid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .trio{gap:12px}
+  .stat__num{font-size:1.9rem}
+  .phases li{padding:5px 8px;font-size:.62rem}
+}
+/* ---------- phone and small-tablet layout ---------- */
+.tabbar,.steps__dots{display:none}
+@media (max-width:1000px){
+  /* a section bar within thumb reach; the top bar slides away on the way down */
+  .tabbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(18,11,8,.92);border:1px solid rgba(246,239,228,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.55);max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tabbar a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:.8rem;font-weight:600;color:var(--ash);text-decoration:none;white-space:nowrap}
+  .tabbar a.is-on{background:var(--heat);color:var(--ink)}
+  .nav{transition:transform .35s var(--ease)}
+  .nav.is-away{transform:translateY(-101%)}
+  .nav__in{height:56px}
+  .btn--sm{padding:11px 14px}
+  footer{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-top:68px}
+
+  /* approach: swipe through the five approaches under the layer stack */
+  .js .ways__visual{margin-bottom:14px}
+  .steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:0;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 4px;scroll-padding-inline:var(--gutter)}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 min(86%,440px);scroll-snap-align:center;display:block;padding:20px 20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--ink-2);transition:border-color .3s}
+  .step::before{display:none}
+  .step.is-active{border-color:rgba(253,127,45,.85)}
+  .step__n{display:block;padding:0;margin-bottom:10px}
+  .step h3{margin-bottom:10px}
+  .step .chips{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem;line-height:1.55;color:var(--cream)}
+  .step .chip{display:inline;border:0;padding:0;font-family:var(--sans);font-size:inherit;letter-spacing:0}
+  .step .chip:not(:last-child)::after{content:"\00a0\00b7  ";color:var(--heat)}
+  .js .steps__dots{display:flex;justify-content:center;gap:2px;margin-top:8px}
+  .steps__dots button{width:32px;height:32px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+  .steps__dots button::before{content:"";width:8px;height:8px;border-radius:4px;background:rgba(246,239,228,.3);transition:width .3s,background .3s}
+  .steps__dots button.is-on::before{width:22px;background:linear-gradient(90deg,var(--heat) calc(var(--p,1) * 100%),rgba(246,239,228,.3) 0)}
+  .illus{margin-top:56px}
+
+  /* small labels up to a readable size, controls up to a tappable size */
+  .stat__src,.stage__note,.tl__date,.pstack__tag,.stage__hint,footer .wrap{font-size:.74rem}
+  .card__kicker,.chip,.phases li{font-size:.76rem}
+  .ba dt{font-size:.7rem}
+  .stage__toggle{min-height:44px;padding-inline:18px}
+  .stage[data-layout="tall"] .lbl{font-size:clamp(11.5px,3.5cqw,16px)}
+  .stage[data-layout="tall"] .lbl--status{font-size:clamp(9px,2.5cqw,11px)}
+  .stage[data-layout="tall"] .lbl--tag{font-size:clamp(9px,2.6cqw,11px)}
+}
+@media (max-width:860px){
+  /* hero: portrait first as a cover, then headline and actions on the first screen */
+  .hero{padding-top:14px}
+  .hero__meta{display:none}
+  .hero__grid{padding-top:0;gap:22px}
+  .portrait{order:-1;max-width:none;transform:none}
+  .portrait::before,.portrait::after,.portrait__shadow,.portrait__glare{display:none}
+  .portrait__frame{aspect-ratio:16/10;border-radius:10px}
+  .portrait img{object-position:60% 24%}
+  .portrait figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:26px 14px 12px;transform:none;color:var(--cream);background:linear-gradient(0deg,rgba(18,11,8,.82),rgba(18,11,8,0));border-radius:0 0 10px 10px;font-size:.72rem}
+  .eyebrow{margin-bottom:16px}
+  .lede{margin-top:20px}
+  .cta{margin-top:24px}
+  .now{margin-top:22px}
+  .stats{margin-top:32px}
+}
+@media (max-width:700px){
+  /* work: one swipeable row of cards per company */
+  .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 10px;scroll-padding-inline:var(--gutter)}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 86%;scroll-snap-align:center}
+  .card:hover{transform:none;box-shadow:none}
+  .group__head::after{content:"Swipe for more \2192";flex-basis:100%;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--heat-text)}
+  .tl{padding-bottom:34px}
+  .sec{padding-block:64px}
+}
+@media (max-width:560px){
+  .eyebrow__name,.lede__more,.x-s{display:none}
+  .hero .cta{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+  .hero .cta .btn{padding-inline:12px;white-space:nowrap}
+  .hero .cta .btn,.contact .cta .btn{justify-content:center}
+  .contact .cta{display:grid;gap:10px}
+  .contact .btn{font-size:.94rem}
+  .stat{padding:16px 14px 18px}
+  .stat__label{font-size:.92rem}
+  /* skills: plain readable lines instead of a tall stack of pills */
+  .skillgrid{gap:22px}
+  .skill{padding-top:16px}
+  .skill h3{margin-bottom:10px}
+  .skills .chips{display:block;font-size:.98rem;line-height:1.55}
+  .skills .chip{display:inline;border:0;padding:0;font-family:var(--sans);font-size:inherit;letter-spacing:0}
+  .skills .chip:not(:last-child)::after{content:"\00a0\00b7  ";color:var(--heat)}
+  .about__photo{max-width:none}
+  .about__photo img{aspect-ratio:4/3;object-position:50% 35%}
+}
+@media (max-width:350px){.brand__name{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Pourya Mansouri, back to top">
+      <span class="brand__mark" aria-hidden="true">PM</span>
+      <span class="brand__name">Pourya Mansouri</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#path">Path</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn--heat btn--sm" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#approach">Approach</a>
+  <a href="#work">Work</a>
+  <a href="#path">Path</a>
+  <a href="#skills">Skills</a>
+  <a href="#about">About</a>
+</nav>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true">
+    <canvas class="hero__gl"></canvas>
+    <div class="hero__scrim"></div>
+  </div>
+  <div class="wrap">
+    <div class="hero__meta mono"><span>Portfolio · 2026</span><span>Tehran, Iran</span></div>
+
+    <div class="hero__grid">
+      <div>
+        <p class="eyebrow fade" style="--d:.05s"><b class="eyebrow__name">Pourya Mansouri <span>/</span></b> Technical Lead &amp; Solution Architect</p>
+        <h1>
+          <span class="line"><span>Modernize the platform.</span></span>
+          <span class="line"><span><em>Keep the business running.</em></span></span>
+        </h1>
+        <p class="lede fade" style="--d:.35s">Technical Lead and Solution Architect with nearly 10 years of professional experience.<span class="lede__more"> I modernize legacy systems without disrupting the business, and design integration-heavy platforms for catalog, search, payments, credit and partner services.</span></p>
+        <div class="cta fade" style="--d:.45s">
+          <a class="btn btn--heat" href="#work">Selected work <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn--line" href="https://www.linkedin.com/in/pouryamansouri/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="now mono fade" style="--d:.55s"><i aria-hidden="true"></i>Now: Technical Lead at GSM Group</p>
+      </div>
+
+      <figure class="portrait">
+        <span class="portrait__shadow" aria-hidden="true"></span>
+        <div class="portrait__frame">
+          <img src="assets/portrait-studio.jpg" width="640" height="640" alt="Portrait of Pourya Mansouri against an orange backdrop">
+          <span class="portrait__glare" aria-hidden="true"></span>
+        </div>
+        <figcaption class="mono"><span>Pourya Mansouri</span><span>Tehran, IR</span></figcaption>
+      </figure>
+    </div>
+
+    <ul class="stats" aria-label="Key results">
+      <li class="stat">
+        <p class="stat__num"><span data-count="7">7</span><span class="u">M+</span></p>
+        <p class="stat__label">daily active users</p>
+        <p class="stat__src mono">MyIrancell<span class="x-s"> · MTN Irancell</span></p>
+      </li>
+      <li class="stat">
+        <p class="stat__num"><span data-count="3">3</span><span class="u">M+</span></p>
+        <p class="stat__label">financial transactions per day</p>
+        <p class="stat__src mono">MyIrancell<span class="x-s"> · MTN Irancell</span></p>
+      </li>
+      <li class="stat">
+        <p class="stat__num"><span data-count="10">10</span><span class="u">×</span></p>
+        <p class="stat__label">product variety within six months</p>
+        <p class="stat__src mono"><span class="x-s">Marketplace · </span>GSM Group</p>
+      </li>
+      <li class="stat">
+        <p class="stat__num"><span data-count="30000">30,000</span><span class="u">+</span></p>
+        <p class="stat__label">new users in one month</p>
+        <p class="stat__src mono">GSM World Cup<span class="x-s"> · GSM Group</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================== APPROACH ========================== -->
+<section class="sec approach" id="approach">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker">01 / Approach</p>
+        <h2>From business requirement to running platform.</h2>
+      </div>
+      <p>I combine hands-on architecture with team leadership, delivery process design and close collaboration with business and product stakeholders. These are the five parts of how I work.</p>
+    </div>
+
+    <div class="ways">
+      <div class="ways__visual">
+        <div class="pstack" id="pstack" aria-hidden="true">
+          <div class="pstack__inner"></div>
+          <p class="pstack__tag mono">Five layers · one vanishing point</p>
+        </div>
+      </div>
+      <ol class="steps">
+      <li class="step" data-short="Business requirement">
+        <span class="step__n mono" aria-hidden="true">01</span>
+        <h3>Start from the business requirement.</h3>
+        <p>Before any design, I work with business and product stakeholders to pin down what the business actually needs, so engineering delivery lines up with commercial priorities.</p>
+        <ul class="chips" aria-label="Related skills">
+          <li class="chip">Executive and stakeholder communication</li><li class="chip">Cross-functional alignment</li><li class="chip">Technology strategy and roadmap</li><li class="chip">Digital transformation of business processes</li>
+        </ul>
+      </li>
+      <li class="step" data-short="Best solution">
+        <span class="step__n mono" aria-hidden="true">02</span>
+        <h3>Find the best solution.</h3>
+        <p>I weigh the options, build versus buy included, then define the architecture: service interactions, data flows, API contracts and non-functional requirements.</p>
+        <ul class="chips" aria-label="Related skills">
+          <li class="chip">Solution architecture</li><li class="chip">Build-vs-buy decisions</li><li class="chip">Domain-driven design</li><li class="chip">API strategy and integration</li><li class="chip">Scalability and high availability</li>
+        </ul>
+      </li>
+      <li class="step" data-short="Build the team">
+        <span class="step__n mono" aria-hidden="true">03</span>
+        <h3>Build the team.</h3>
+        <p>I build and lead the engineering team that delivers it, using the coaching practices I developed as a mentor: hands-on work, code reviews and structured feedback.</p>
+        <ul class="chips" aria-label="Related skills">
+          <li class="chip">Engineering team leadership and mentoring</li><li class="chip">Agile/Scrum delivery</li><li class="chip">Code reviews and structured feedback</li>
+        </ul>
+      </li>
+      <li class="step" data-short="Refactor, don't rewrite">
+        <span class="step__n mono" aria-hidden="true">04</span>
+        <h3>Refactor, don't rewrite.</h3>
+        <p>I modernize legacy platforms through incremental refactoring instead of a rewrite. New capabilities launch as standalone services, so the core product never has to be frozen. <a class="step__link" href="#stage">See it in 3D ↓</a></p>
+        <ul class="chips" aria-label="Related skills">
+          <li class="chip">Incremental legacy modernization</li><li class="chip">Microservices</li><li class="chip">Distributed and event-driven systems</li>
+        </ul>
+      </li>
+      <li class="step" data-short="Deliver predictably">
+        <span class="step__n mono" aria-hidden="true">05</span>
+        <h3>Deliver predictably.</h3>
+        <p>Design reviews, technical grooming, release-readiness checks and risk-based testing took lead time from months per task to sprint-by-sprint delivery.</p>
+        <ul class="chips" aria-label="Related skills">
+          <li class="chip">CI/CD pipelines</li><li class="chip">Risk-based testing</li><li class="chip">Observability (Prometheus, Grafana, ELK)</li><li class="chip">Incident management</li><li class="chip">Production stabilization</li>
+        </ul>
+      </li>
+      </ol>
+    </div>
+
+    <div class="illus reveal">
+      <div>
+        <p class="kicker">Approach 04 in 3D</p>
+        <h3 class="illus__title">Refactor, don't rewrite.</h3>
+      </div>
+      <p>Platforms get revived through incremental refactoring instead of a rewrite, so the business stays live and revenue keeps flowing throughout the transformation.</p>
+    </div>
+
+    <div class="stage reveal" id="stage" data-layout="wide">
+      <div class="stage__view">
+        <svg role="img" aria-labelledby="stage-title stage-desc" viewBox="0 0 1200 490"></svg>
+        <canvas class="stage__gl" role="img" aria-label="3D model of a legacy platform being split into five standalone services while live traffic keeps flowing"></canvas>
+        <div class="stage__labels" aria-hidden="true"></div>
+        <p class="stage__hint mono" aria-hidden="true">Drag to orbit</p>
+      </div>
+      <p class="stage__fallback">A legacy platform connected to live traffic. Catalog, search, payments, credit and partner capabilities are extracted one at a time into standalone services while traffic keeps flowing and the core product stays in place.</p>
+      <div class="stage__progress" aria-hidden="true"><span></span></div>
+      <div class="stage__bar">
+        <ol class="phases" aria-hidden="true">
+          <li data-phase="change">Extract</li>
+          <li data-phase="hold">Hold</li>
+          <li data-phase="return">Return</li>
+        </ol>
+        <p class="stage__cap" id="stage-cap"></p>
+        <button class="stage__toggle" type="button" aria-label="Pause animation">Pause</button>
+      </div>
+    </div>
+    <p class="stage__note mono">Illustrative diagram of the approach, not a map of a production system.</p>
+    <p class="clipsig mono" aria-hidden="true"><span>Pourya Mansouri</span><span>Technical Lead &amp; Solution Architect</span></p>
+
+  </div>
+</section>
+
+<!-- ============================ WORK ============================ -->
+<section class="sec sec--paper" id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker">02 / Selected work</p>
+        <h2>Before and after.</h2>
+      </div>
+      <p>Outcomes from two platforms: a marketplace rebuilt while it kept selling, and a telecom platform at national scale.</p>
+    </div>
+
+    <div class="group">
+      <div class="group__head reveal">
+        <h3 class="group__name">GSM Group</h3>
+        <p class="group__meta mono">Technical Lead · Jan 2026 – Present · gsm.ir</p>
+      </div>
+      <div class="cards">
+        <article class="card card--ink c7 t12 reveal">
+          <p class="card__kicker">Marketplace transformation</p>
+          <p class="metric">10×</p>
+          <p class="metric__label">product variety within six months</p>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>Hard-coded, mobile-phone-only sales platform</dd></div>
+            <div class="ba__after"><dt>After</dt><dd>A real multi-category marketplace for any product type</dd></div>
+          </dl>
+          <p>Led the transformation through incremental refactoring instead of a rewrite, keeping the business live and revenue flowing throughout.</p>
+        </article>
+
+        <article class="card c5 reveal" style="--d:90ms">
+          <p class="card__kicker">Partner-store contracting</p>
+          <h3>Contracts closed in a few clicks and a few days.</h3>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>Traditional contract process, ~2 months</dd></div>
+            <div class="ba__after"><dt>After</dt><dd>Online platform: a few clicks and a few days</dd></div>
+          </dl>
+          <p>Launched as a standalone service, so the core product never had to be frozen.</p>
+        </article>
+
+        <article class="card c5 reveal">
+          <p class="card__kicker">GSM World Cup</p>
+          <p class="metric metric--md">30,000+</p>
+          <p class="metric__label">new users acquired in one month</p>
+          <p>Launched the campaign and owned 7 capabilities:</p>
+          <ul class="chips">
+            <li class="chip">Predictions</li><li class="chip">Scoring</li><li class="chip">Leaderboard</li><li class="chip">Missions</li><li class="chip">Check-ins</li><li class="chip">Knockout rules</li><li class="chip">Admin operations</li>
+          </ul>
+        </article>
+
+        <article class="card c4 reveal" style="--d:90ms">
+          <p class="card__kicker">Delivery process</p>
+          <h3>From months per task to sprint-by-sprint.</h3>
+          <dl class="ba">
+            <div><dt>Before</dt><dd>Months per task</dd></div>
+            <div class="ba__after"><dt>After</dt><dd>Sprint-by-sprint delivery</dd></div>
+          </dl>
+          <p>Fixed a chronic gap between business needs and technical delivery with design reviews, technical grooming, release-readiness checks and risk-based testing.</p>
+        </article>
+
+        <article class="card c3 t12 reveal" style="--d:180ms">
+          <p class="card__kicker">Payments &amp; credit</p>
+          <h3>New sales and financing models.</h3>
+          <p>Designed the payment and credit integrations that enabled them.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group__head reveal">
+        <h3 class="group__name">MTN Irancell</h3>
+        <p class="group__meta mono">Technical Lead · Solution Architect · Backend Engineer · May 2023 – Jan 2026</p>
+      </div>
+      <div class="cards">
+        <article class="card card--ink c7 t12 reveal">
+          <p class="card__kicker">MyIrancell</p>
+          <ul class="trio">
+            <li><b>7M+</b><span>daily active users</span></li>
+            <li><b>3M+</b><span>financial transactions per day</span></li>
+            <li><b>~30</b><span>microservices</span></li>
+          </ul>
+          <p>Designed APIs and integrations for account, billing, usage, packages and partner-service journeys. Defined service interactions, data flows, API contracts and non-functional requirements at national scale.</p>
+          <p>Led high-level design, technical planning, production diagnosis and release coordination across product, engineering, infrastructure and operations. Promoted twice in 2.5 years.</p>
+        </article>
+
+        <article class="card c5 reveal" style="--d:90ms">
+          <p class="card__kicker">YelloMart</p>
+          <p class="metric metric--md">~10</p>
+          <p class="metric__label">microservices, architected end to end</p>
+          <p>A product-search platform directing users to merchant websites.</p>
+          <ul class="chips push">
+            <li class="chip">Merchant product-creation engine</li><li class="chip">Approval workflow</li><li class="chip">Staging-based preview</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PATH ============================ -->
+<section class="sec" id="path">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker">03 / Path</p>
+        <h2>From backend engineer to technical lead.</h2>
+      </div>
+      <p>A software career built from backend engineering since 2022, on top of four years leading technical teams in a safety-critical industrial environment.</p>
+    </div>
+
+    <div class="timeline">
+      <span class="timeline__fill" aria-hidden="true"></span>
+      <ol>
+      <li class="tl">
+        <p class="tl__date mono">Jan 2026 – Present</p>
+        <div class="tl__rail" aria-hidden="true"><span class="tl__dot"></span></div>
+        <div class="tl__body">
+          <h3>Technical Lead</h3>
+          <p class="tl__org mono">GSM Group · gsm.ir · Tehran</p>
+          <p>Turning a hard-coded, mobile-phone-only sales platform into a multi-category marketplace, with partner contracting, payment and credit integrations, and the GSM World Cup launch.</p>
+        </div>
+      </li>
+      <li class="tl">
+        <p class="tl__date mono">May 2023 – Jan 2026</p>
+        <div class="tl__rail" aria-hidden="true"><span class="tl__dot"></span></div>
+        <div class="tl__body">
+          <h3>Technical Lead · Solution Architect · Backend Engineer</h3>
+          <p class="tl__org mono">MTN Irancell · MyIrancell &amp; YelloMart · Tehran</p>
+          <p>Promoted twice in 2.5 years on MyIrancell, a ~30-microservice platform serving 7M+ daily active users. Architected YelloMart end to end.</p>
+        </div>
+      </li>
+      <li class="tl">
+        <p class="tl__date mono">Sep 2022 – Mar 2023</p>
+        <div class="tl__rail" aria-hidden="true"><span class="tl__dot"></span></div>
+        <div class="tl__body">
+          <h3>Backend Engineer</h3>
+          <p class="tl__org mono">RAD Holdings · Tehran</p>
+          <p>Designed containerized backend services for authentication, data access and asynchronous processing using FastAPI, PostgreSQL, MongoDB, Redis and RabbitMQ. Contributed to decomposing a monolithic backend into modules with clearer ownership boundaries and lower coupling.</p>
+        </div>
+      </li>
+      <li class="tl">
+        <p class="tl__date mono">May 2022 – Nov 2023</p>
+        <div class="tl__rail" aria-hidden="true"><span class="tl__dot"></span></div>
+        <div class="tl__body">
+          <h3>Programming Educator &amp; Mentor</h3>
+          <p class="tl__org mono">Maktab Sharif · Tehran</p>
+          <p>Mentored and coached junior Python/Django developers through hands-on projects, code reviews and structured feedback, growing their skills in clean code, testing, data modeling and query optimization.</p>
+        </div>
+      </li>
+      <li class="tl">
+        <p class="tl__date mono">Jun 2017 – Sep 2021</p>
+        <div class="tl__rail" aria-hidden="true"><span class="tl__dot"></span></div>
+        <div class="tl__body">
+          <h3>Blast Furnace Electrical Engineer</h3>
+          <p class="tl__org mono">MIDHCO · Kerman</p>
+          <p>Led a 16-person technical team for 4+ years in a safety-critical, 24/7 industrial environment, owning maintenance priorities, incident response and operational continuity.</p>
+        </div>
+      </li>
+      <li class="tl">
+        <p class="tl__date mono">2010 – 2014</p>
+        <div class="tl__rail" aria-hidden="true"><span class="tl__dot"></span></div>
+        <div class="tl__body">
+          <h3>B.Eng., Electrical and Electronics Engineering</h3>
+          <p class="tl__org mono">Shahid Bahonar University of Kerman</p>
+        </div>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== SKILLS =========================== -->
+<section class="sec skills" id="skills">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="kicker">04 / Skills</p>
+        <h2>Hands-on architecture, plus the room it gets decided in.</h2>
+      </div>
+      <p>Architecture, team leadership and delivery process design, with close collaboration across business and product.</p>
+    </div>
+
+    <div class="skillgrid">
+      <div class="skill reveal">
+        <h3>Leadership &amp; Management</h3>
+        <ul class="chips">
+          <li class="chip">Technology strategy and roadmap</li><li class="chip">Engineering team leadership and mentoring</li><li class="chip">Agile/Scrum delivery</li><li class="chip">Build-vs-buy decisions</li><li class="chip">Executive and stakeholder communication</li><li class="chip">Cross-functional alignment</li>
+        </ul>
+      </div>
+      <div class="skill reveal" style="--d:80ms">
+        <h3>Architecture</h3>
+        <ul class="chips">
+          <li class="chip">Solution architecture</li><li class="chip">Microservices</li><li class="chip">Distributed and event-driven systems</li><li class="chip">Domain-driven design</li><li class="chip">API strategy and integration</li><li class="chip">Incremental legacy modernization</li><li class="chip">Scalability and high availability</li>
+        </ul>
+      </div>
+      <div class="skill reveal" style="--d:160ms">
+        <h3>Business &amp; Commerce</h3>
+        <ul class="chips">
+          <li class="chip">B2B and marketplace platforms</li><li class="chip">Merchant onboarding and contracting</li><li class="chip">Payment and credit systems</li><li class="chip">Digital transformation of business processes</li><li class="chip">Product catalog and search</li>
+        </ul>
+      </div>
+      <div class="skill reveal">
+        <h3>Backend &amp; Data</h3>
+        <ul class="chips">
+          <li class="chip">Python (FastAPI, Django)</li><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li><li class="chip">Redis</li><li class="chip">Elasticsearch</li><li class="chip">RabbitMQ</li>
+        </ul>
+      </div>
+      <div class="skill reveal" style="--d:80ms">
+        <h3>Cloud-Native &amp; DevOps</h3>
+        <ul class="chips">
+          <li class="chip">Docker</li><li class="chip">Kubernetes</li><li class="chip">Helm</li><li class="chip">CI/CD pipelines</li><li class="chip">Observability (Prometheus, Grafana, ELK)</li>
+        </ul>
+      </div>
+      <div class="skill reveal" style="--d:160ms">
+        <h3>Security &amp; Reliability</h3>
+        <ul class="chips">
+          <li class="chip">Identity and access management (OAuth2)</li><li class="chip">Audit logging</li><li class="chip">Incident management</li><li class="chip">Production stabilization</li><li class="chip">Risk-based testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ABOUT =========================== -->
+<section class="sec sec--paper" id="about">
+  <div class="wrap about__grid">
+    <figure class="about__photo reveal">
+      <img src="assets/portrait-desk.jpg" width="640" height="640" loading="lazy" alt="Pourya Mansouri seated at a desk with a laptop, city buildings behind the window">
+      <figcaption class="mono">Tehran</figcaption>
+    </figure>
+    <div class="about__body">
+      <p class="kicker reveal">05 / About</p>
+      <h2 class="reveal">Architecture for platforms that can't stop.</h2>
+      <p class="big reveal">I design and lead microservice platforms at national scale, most recently a ~30-microservice platform serving 7M+ daily active users and 3M+ financial transactions per day.</p>
+      <p class="reveal">Today I'm Technical Lead at GSM Group, where I led the transformation of a hard-coded, mobile-phone-only sales platform into a multi-category marketplace through incremental refactoring instead of a rewrite. Before that, at MTN Irancell, I was promoted twice in 2.5 years to Technical Lead and Solution Architect.</p>
+      <p class="reveal">I combine hands-on architecture with team leadership, delivery process design and close collaboration with business and product stakeholders. I work with Python (FastAPI, Django), PostgreSQL, MongoDB, Redis, Elasticsearch and RabbitMQ, on Docker and Kubernetes.</p>
+      <p class="reveal">Before software, I spent four years leading a 16-person technical team in a safety-critical, 24/7 industrial environment. That is where my habits of root-cause analysis, risk ownership and controlled execution come from.</p>
+      <dl class="facts">
+        <div class="fact reveal">
+          <dt class="mono">Education</dt>
+          <dd>B.Eng., Electrical and Electronics Engineering. Shahid Bahonar University of Kerman, 2010 – 2014.</dd>
+        </div>
+        <div class="fact reveal" style="--d:90ms">
+          <dt class="mono">Teaching</dt>
+          <dd>Programming Educator &amp; Mentor at Maktab Sharif, coaching junior Python/Django developers.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== CONTACT ========================== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="kicker reveal">06 / Contact</p>
+    <h2 class="reveal">Have a platform that can't afford to stop?</h2>
+    <p class="reveal">Let's talk about modernizing it while it keeps running.</p>
+    <div class="cta reveal">
+      <a class="btn btn--ink" href="mailto:pourya.mansouri@hotmail.com">pourya.mansouri@hotmail.com</a>
+      <a class="btn btn--inkline" href="https://www.linkedin.com/in/pouryamansouri/" target="_blank" rel="noopener">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© 2026 Pourya Mansouri</span>
+    <span>Tehran, Iran</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   Signature loop: "Refactor, don't rewrite"
+   8 s clock: move 0–2.2 · hold 2.2–6.6 · return 6.6–8 (seek(0) equals seek(8))
+   window.seek(seconds) renders an exact frame and pauses.
+   Reduced motion shows the held frame (t = 4.4 s) and does not autoplay.
+------------------------------------------------------------------- */
+(function () {
+  var stage = document.getElementById('stage');
+  if (!stage) return;
+  var svg = stage.querySelector('svg');
+  var NS = 'http://www.w3.org/2000/svg';
+  var DUR = 8, HELD = 4.4, PULSE = 0.75;
+  var RENDER = new URLSearchParams(location.search).has('render');
+  var NAMES = ['Catalog', 'Search', 'Payments', 'Credit', 'Partners'];
+  var START_END = 0.15, STEP = 0.27, MOVE = 0.95, HOLD_END = 6.6, RET_STAG = 0.07;
+  var CHANGE_END = START_END + STEP * 4 + MOVE;
+  var CREAM = '246,239,228', HEAT = '253,127,45';
+
+  var LAYOUTS = {
+    wide: {
+      W: 1200, H: 490, fs: 16, fsS: 12,
+      bus: [40, 84, 1160, 84], dots: 14,
+      busLabel: { x: 66, y: 52, rot: 0, anchor: 'start' }, live: { x: 48, y: 48 },
+      note: { x: 1160, y: 52 },
+      frame: { x: 130, y: 322, w: 1010, h: 128 }, frameLabel: { x: 150, y: 349 },
+      slab: function (k) { return { x: 150 + k * 164, y: 366, w: 150, h: 56 }; },
+      slot: function (i) { return { x: 140 + i * 206, y: 160, w: 176, h: 92 }; },
+      core: [[84, 84], [84, 394], [130, 394]],
+      conn: function (s) { var cx = s.x + s.w / 2; return [[cx, 84], [cx, s.y]]; },
+      nameUp: 11, statusDown: 17
+    },
+    tall: {
+      W: 600, H: 680, fs: 21, fsS: 14,
+      bus: [44, 24, 44, 656], dots: 8,
+      busLabel: { x: 22, y: 340, rot: -90, anchor: 'middle' }, live: { x: 22, y: 418 },
+      note: null,
+      frame: { x: 96, y: 30, w: 480, h: 238 }, frameLabel: { x: 114, y: 60 },
+      slab: function (k) { return { x: 114 + (k % 2) * 230, y: 76 + Math.floor(k / 2) * 62, w: 214, h: 50 }; },
+      slot: function (i) { return { x: 96, y: 306 + i * 70, w: 480, h: 56 }; },
+      core: [[44, 101], [96, 101]],
+      conn: function (s) { var cy = s.y + s.h / 2; return [[44, cy], [s.x, cy]]; },
+      nameUp: 10, statusDown: 14
+    }
+  };
+
+  function set(n, a) { for (var k in a) n.setAttribute(k, a[k]); return n; }
+  function mk(name, a, parent) { var n = document.createElementNS(NS, name); if (a) set(n, a); (parent || svg).appendChild(n); return n; }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function frac(x) { return x - Math.floor(x); }
+  function along(pts, f) {
+    var total = 0, segs = [], i;
+    for (i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); total += d; }
+    var target = f * total;
+    for (i = 0; i < segs.length; i++) {
+      if (target <= segs[i] || i === segs.length - 1) {
+        var u = segs[i] ? target / segs[i] : 0;
+        return [lerp(pts[i][0], pts[i + 1][0], u), lerp(pts[i][1], pts[i + 1][1], u)];
+      }
+      target -= segs[i];
+    }
+    return pts[0];
+  }
+
+  /* ---- build once ---- */
+  var title = mk('title'); title.id = 'stage-title'; title.textContent = 'Incremental refactoring, illustrated';
+  var desc = mk('desc'); desc.id = 'stage-desc';
+  desc.textContent = 'A legacy platform connected to a line of live traffic. Catalog, search, payments, credit and partner capabilities are extracted one at a time into standalone services while traffic keeps flowing. The core product stays in place.';
+
+  var N = { ghostSlots: [], conns: [], ghostSlabs: [], slabs: [], dots: [], pulses: [], pings: [] };
+  var i;
+  for (i = 0; i < 5; i++) N.ghostSlots.push(mk('rect', { rx: 6, fill: 'none', stroke: 'rgba(' + CREAM + ',.3)', 'stroke-dasharray': '5 6' }));
+  N.coreConn = mk('polyline', { fill: 'none', stroke: 'rgba(' + HEAT + ',.75)', 'stroke-width': 2 });
+  for (i = 0; i < 5; i++) N.conns.push(mk('line', { stroke: 'rgba(' + HEAT + ',.75)', 'stroke-width': 2 }));
+  N.busGlow = mk('line', { stroke: 'rgba(' + HEAT + ',.16)', 'stroke-width': 12, 'stroke-linecap': 'round' });
+  N.bus = mk('line', { stroke: 'rgb(' + HEAT + ')', 'stroke-width': 2 });
+  N.arrow = mk('path', { fill: 'rgb(' + HEAT + ')' });
+  N.frame = mk('rect', { rx: 8, fill: 'rgba(' + CREAM + ',.025)', stroke: 'rgba(' + CREAM + ',.34)', 'stroke-width': 1.5 });
+  N.frameLabel = mk('text', { fill: 'rgba(' + CREAM + ',.6)', 'letter-spacing': 2 }); N.frameLabel.textContent = 'LEGACY PLATFORM';
+  for (i = 0; i < 5; i++) N.ghostSlabs.push(mk('rect', { rx: 6, fill: 'none', stroke: 'rgba(' + CREAM + ',.3)', 'stroke-dasharray': '5 6' }));
+  N.coreRect = mk('rect', { rx: 6, fill: '#2A1A12', stroke: 'rgba(' + CREAM + ',.5)', 'stroke-width': 1.5 });
+  N.coreText = mk('text', { fill: 'rgb(' + CREAM + ')', 'text-anchor': 'middle', 'dominant-baseline': 'central' }); N.coreText.textContent = 'Core product';
+  for (i = 0; i < 5; i++) {
+    var g = mk('g');
+    var s = { rect: mk('rect', { rx: 6, 'stroke-width': 1.5 }, g), name: mk('text', { fill: 'rgb(' + CREAM + ')', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g), status: mk('text', { fill: 'rgb(' + HEAT + ')', 'text-anchor': 'middle', 'dominant-baseline': 'central', 'letter-spacing': 1.5 }, g) };
+    s.name.textContent = NAMES[i]; s.status.textContent = 'STANDALONE';
+    N.slabs.push(s);
+  }
+  for (i = 0; i < 14; i++) N.dots.push(mk('circle', { r: 3.5, fill: '#FFC08F' }));
+  for (i = 0; i < 6; i++) N.pulses.push(mk('circle', { r: 3.5, fill: '#FFC08F' }));
+  for (i = 0; i < 5; i++) N.pings.push(mk('circle', { fill: 'none', stroke: 'rgb(' + HEAT + ')', 'stroke-width': 2 }));
+  N.busLabel = mk('text', { fill: 'rgb(' + CREAM + ')', 'letter-spacing': 2, 'dominant-baseline': 'central' }); N.busLabel.textContent = 'LIVE TRAFFIC';
+  N.live = mk('circle', { r: 4.5, fill: 'rgb(' + HEAT + ')' });
+  N.note = mk('text', { fill: 'rgba(' + CREAM + ',.6)', 'letter-spacing': 2, 'text-anchor': 'end', 'dominant-baseline': 'central' }); N.note.textContent = 'BUSINESS STAYS LIVE';
+
+  var phaseEls = stage.querySelectorAll('.phases li');
+  var capEl = document.getElementById('stage-cap');
+  var progEl = stage.querySelector('.stage__progress span');
+  var btn = stage.querySelector('.stage__toggle');
+  var lastPhase = '', lastCap = '';
+
+  var L = null, layoutName = '';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var playing = !reduce.matches && !RENDER, inView = true, cur = reduce.matches ? HELD : 0, last = 0, raf = 0;
+
+  /* Hook for the optional 3D renderer (scene3d.js). The SVG stays as the fallback. */
+  var subs = [];
+  var api = window.__refactor = {
+    DUR: DUR, PULSE: PULSE, NAMES: NAMES, LAYOUTS: LAYOUTS, stage: stage, use3d: false,
+    state: function (t) { return progress(t); },
+    subscribe: function (fn) { subs.push(fn); },
+    time: function () { return cur; },
+    layoutName: function () { return layoutName; },
+    running: function () { return playing && inView; },
+    redraw: function () { render(cur); }
+  };
+
+  function applyLayout() {
+    svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H);
+    var b = L.bus, vertical = b[0] === b[2];
+    set(N.bus, { x1: b[0], y1: b[1], x2: b[2], y2: b[3] });
+    set(N.busGlow, { x1: b[0], y1: b[1], x2: b[2], y2: b[3] });
+    N.arrow.setAttribute('d', vertical
+      ? 'M' + (b[2] - 6) + ' ' + b[3] + 'L' + b[2] + ' ' + (b[3] + 11) + 'L' + (b[2] + 6) + ' ' + b[3] + 'Z'
+      : 'M' + b[2] + ' ' + (b[3] - 6) + 'L' + (b[2] + 11) + ' ' + b[3] + 'L' + b[2] + ' ' + (b[3] + 6) + 'Z');
+    set(N.frame, { x: L.frame.x, y: L.frame.y, width: L.frame.w, height: L.frame.h });
+    set(N.frameLabel, { x: L.frameLabel.x, y: L.frameLabel.y, 'font-size': L.fsS });
+    var c = L.slab(0);
+    set(N.coreRect, { x: c.x, y: c.y, width: c.w, height: c.h });
+    set(N.coreText, { x: c.x + c.w / 2, y: c.y + c.h / 2, 'font-size': L.fs });
+    N.coreConn.setAttribute('points', L.core.map(function (p) { return p.join(','); }).join(' '));
+    for (var i = 0; i < 5; i++) {
+      var sl = L.slot(i), sb = L.slab(i + 1);
+      set(N.ghostSlots[i], { x: sl.x, y: sl.y, width: sl.w, height: sl.h });
+      set(N.ghostSlabs[i], { x: sb.x, y: sb.y, width: sb.w, height: sb.h });
+      N.slabs[i].name.setAttribute('font-size', L.fs);
+      N.slabs[i].status.setAttribute('font-size', L.fsS);
+    }
+    for (var j = 0; j < N.dots.length; j++) N.dots[j].style.display = j < L.dots ? '' : 'none';
+    set(N.busLabel, { x: L.busLabel.x, y: L.busLabel.y, 'font-size': L.fsS, 'text-anchor': L.busLabel.anchor,
+      transform: L.busLabel.rot ? 'rotate(' + L.busLabel.rot + ' ' + L.busLabel.x + ' ' + L.busLabel.y + ')' : '' });
+    set(N.live, { cx: L.live.x, cy: L.live.y });
+    if (L.note) { N.note.style.display = ''; set(N.note, { x: L.note.x, y: L.note.y, 'font-size': L.fsS }); }
+    else N.note.style.display = 'none';
+    render(cur);
+  }
+
+  /* e = how far each capability has moved out (0..1), c = how far it has docked,
+     q = dock "ping" progress (or -1). Pure function of time, so seek() is exact. */
+  function progress(t) {
+    var e = [], c = [], q = [];
+    for (var i = 0; i < 5; i++) {
+      var a = clamp((t - (START_END + i * STEP)) / MOVE);
+      var b = clamp((t - (HOLD_END + (4 - i) * RET_STAG)) / MOVE);
+      e[i] = ease(a) * (1 - ease(b));
+      c[i] = clamp((e[i] - 0.86) / 0.14);
+      var qq = (t - (START_END + i * STEP + MOVE - 0.14)) / 0.6;
+      q[i] = (qq > 0 && qq < 1 && t < HOLD_END) ? qq : -1;
+    }
+    return { e: e, c: c, q: q };
+  }
+
+  function drawSvg(t, e, c) {
+    var i;
+    for (i = 0; i < 5; i++) {
+      var from = L.slab(i + 1), to = L.slot(i), ei = e[i], ci = c[i];
+      var x = lerp(from.x, to.x, ei), y = lerp(from.y, to.y, ei), w = lerp(from.w, to.w, ei), h = lerp(from.h, to.h, ei);
+      var s = N.slabs[i];
+      set(s.rect, { x: x.toFixed(2), y: y.toFixed(2), width: w.toFixed(2), height: h.toFixed(2),
+        fill: 'rgb(' + Math.round(lerp(42, 62, ei)) + ',' + Math.round(lerp(26, 29, ei)) + ',' + Math.round(lerp(18, 12, ei)) + ')',
+        stroke: 'rgba(' + Math.round(lerp(246, 253, ei)) + ',' + Math.round(lerp(239, 127, ei)) + ',' + Math.round(lerp(228, 45, ei)) + ',' + lerp(0.3, 1, ei).toFixed(3) + ')' });
+      var cx = x + w / 2, cy = y + h / 2;
+      set(s.name, { x: cx.toFixed(2), y: (cy - L.nameUp * ei).toFixed(2) });
+      set(s.status, { x: cx.toFixed(2), y: (cy + L.statusDown).toFixed(2), opacity: ci.toFixed(3) });
+      N.ghostSlabs[i].setAttribute('opacity', (0.9 * ei).toFixed(3));
+      N.ghostSlots[i].setAttribute('opacity', (0.75 * (1 - ei)).toFixed(3));
+
+      var p = L.conn(to);
+      set(N.conns[i], { x1: p[0][0], y1: p[0][1], x2: lerp(p[0][0], p[1][0], ci).toFixed(2), y2: lerp(p[0][1], p[1][1], ci).toFixed(2), opacity: ci > 0 ? 1 : 0 });
+      var ph = frac(t * PULSE + (i + 1) * 0.17);
+      set(N.pulses[i + 1], { cx: lerp(p[0][0], p[1][0], ph).toFixed(2), cy: lerp(p[0][1], p[1][1], ph).toFixed(2), opacity: (ci * Math.sin(Math.PI * ph)).toFixed(3) });
+
+      var q = (t - (START_END + i * STEP + MOVE - 0.14)) / 0.6;
+      if (q > 0 && q < 1 && t < HOLD_END) set(N.pings[i], { cx: p[0][0], cy: p[0][1], r: (5 + 18 * q).toFixed(2), opacity: ((1 - q) * 0.9).toFixed(3) });
+      else N.pings[i].setAttribute('opacity', 0);
+    }
+
+    /* core connector pulse, always live */
+    var cp = along(L.core, frac(t * PULSE));
+    set(N.pulses[0], { cx: cp[0].toFixed(2), cy: cp[1].toFixed(2), opacity: Math.sin(Math.PI * frac(t * PULSE)).toFixed(3) });
+
+    /* traffic on the bus never stops; 8 whole spacings per loop so the seam is exact */
+    var bus = L.bus, len = Math.hypot(bus[2] - bus[0], bus[3] - bus[1]), sp = len / L.dots, shift = (t / DUR) * sp * 8;
+    for (i = 0; i < L.dots; i++) {
+      var d = (i * sp + shift) % len, f = d / len;
+      set(N.dots[i], { cx: lerp(bus[0], bus[2], f).toFixed(2), cy: lerp(bus[1], bus[3], f).toFixed(2), opacity: Math.min(1, d / 40, (len - d) / 40).toFixed(3) });
+    }
+    N.live.setAttribute('opacity', (0.55 + 0.45 * Math.cos(2 * Math.PI * t * PULSE)).toFixed(3));
+
+  }
+
+  function render(t) {
+    if (!L) return;
+    var st = progress(t), i;
+    if (!api.use3d) drawSvg(t, st.e, st.c);
+
+    /* caption, phase chips, progress */
+    var phase, cap;
+    if (t < CHANGE_END) { phase = 'change'; cap = 'Capabilities move out one at a time. Traffic never stops.'; }
+    else if (t < HOLD_END) { phase = 'hold'; cap = 'Five standalone services. The business stayed live throughout.'; }
+    else { phase = 'return'; cap = 'Back to the start. The loop repeats.'; }
+    if (phase !== lastPhase) { lastPhase = phase; for (i = 0; i < phaseEls.length; i++) phaseEls[i].classList.toggle('is-on', phaseEls[i].getAttribute('data-phase') === phase); }
+    if (cap !== lastCap) { lastCap = cap; capEl.textContent = cap; }
+    progEl.style.transform = 'scaleX(' + (t / DUR).toFixed(4) + ')';
+    for (i = 0; i < subs.length; i++) subs[i](t);
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!(playing && inView)) return;
+    if (last) cur = (cur + (now - last) / 1000) % DUR;
+    last = now;
+    render(cur);
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { last = 0; if (playing && inView && !raf) raf = requestAnimationFrame(frame); }
+  function setPlaying(p) {
+    playing = p;
+    btn.textContent = p ? 'Pause' : 'Play';
+    btn.setAttribute('aria-label', p ? 'Pause animation' : 'Play animation');
+    if (p) kick();
+  }
+  btn.addEventListener('click', function () { setPlaying(!playing); });
+
+  window.seek = function (seconds) {
+    setPlaying(false);
+    cur = ((Number(seconds) % DUR) + DUR) % DUR;
+    render(cur);
+    return cur;
+  };
+  window.play = function () { setPlaying(true); };
+
+  function pick() {
+    var name = stage.clientWidth < 900 ? 'tall' : 'wide';
+    if (name !== layoutName) { layoutName = name; L = LAYOUTS[name]; stage.setAttribute('data-layout', name); applyLayout(); }
+  }
+  pick();
+  if ('ResizeObserver' in window) new ResizeObserver(pick).observe(stage); else window.addEventListener('resize', pick);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; if (inView) kick(); }, { rootMargin: '80px' }).observe(stage);
+  }
+  setPlaying(playing);
+})();
+
+/* ------------------------------------------------------------------
+   Page motion: scroll reveals, stat count-up, timeline heat line
+------------------------------------------------------------------- */
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  var reveals = [].slice.call(document.querySelectorAll('.reveal'));
+
+  if (reduced || !hasIO) {
+    reveals.forEach(function (n) { n.classList.remove('reveal'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var n = en.target; io.unobserve(n);
+        n.classList.add('is-in');
+        var delay = parseFloat(getComputedStyle(n).getPropertyValue('--d')) || 0;
+        setTimeout(function () { n.classList.remove('reveal', 'is-in'); }, delay + 950);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (n) { io.observe(n); });
+  }
+
+  /* Count-up always lands on the exact figure written in the HTML */
+  var stats = document.querySelector('.stats');
+  if (stats && !reduced && hasIO) {
+    var nums = [].slice.call(stats.querySelectorAll('[data-count]'));
+    nums.forEach(function (n) { n.setAttribute('data-final', n.textContent); n.textContent = '0'; });
+    var sio = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      sio.disconnect();
+      nums.forEach(function (n, idx) {
+        var target = Number(n.getAttribute('data-count')), start = 0, wait = 350 + idx * 110, dur = 1200;
+        function step(now) {
+          if (!start) start = now;
+          var k = Math.min(1, Math.max(0, (now - start - wait) / dur));
+          var v = Math.round(target * (1 - Math.pow(1 - k, 3)));
+          n.textContent = k < 1 ? v.toLocaleString('en-US') : n.getAttribute('data-final');
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.3 });
+    sio.observe(stats);
+  }
+
+  /* Portrait card tilts toward the pointer (CSS 3D, fine pointers only) */
+  var por = document.querySelector('.portrait'), heroEl = document.querySelector('.hero');
+  if (por && heroEl && !reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    var tx = 0, ty = 0, px = 0, py = 0, tr = 0;
+    var tilt = function () {
+      tr = 0;
+      px += (tx - px) * 0.08; py += (ty - py) * 0.08;
+      por.style.setProperty('--ry', (-7 + px * 11).toFixed(2) + 'deg');
+      por.style.setProperty('--rx', (2 - py * 8).toFixed(2) + 'deg');
+      por.style.setProperty('--gx', (28 + px * 34).toFixed(1) + '%');
+      por.style.setProperty('--gy', (18 + py * 30).toFixed(1) + '%');
+      if (Math.abs(tx - px) + Math.abs(ty - py) > 0.002) tr = requestAnimationFrame(tilt);
+    };
+    heroEl.addEventListener('pointermove', function (ev) {
+      var r = por.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5)));
+      ty = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.5)));
+      if (!tr) tr = requestAnimationFrame(tilt);
+    }, { passive: true });
+    heroEl.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!tr) tr = requestAnimationFrame(tilt); });
+  }
+
+  /* Phone: the tab bar shows which section you are in; the top bar slides away on the way down */
+  var tabs = [].slice.call(document.querySelectorAll('.tabbar a'));
+  if (tabs.length && hasIO) {
+    var tio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        tabs.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    [].slice.call(document.querySelectorAll('main > section[id]')).forEach(function (sec) { tio.observe(sec); });
+  }
+  var navEl = document.querySelector('.nav'), lastY = window.scrollY, navTick = false;
+  if (navEl) {
+    window.addEventListener('scroll', function () {
+      if (navTick) return;
+      navTick = true;
+      requestAnimationFrame(function () {
+        navTick = false;
+        var y = window.scrollY;
+        if (window.innerWidth > 1000 || y < 120) navEl.classList.remove('is-away');
+        else if (y > lastY + 6) navEl.classList.add('is-away');
+        else if (y < lastY - 6) navEl.classList.remove('is-away');
+        lastY = y;
+      });
+    }, { passive: true });
+  }
+
+  /* Timeline heat line fills as you scroll */
+  var tl = document.querySelector('.timeline');
+  if (tl) {
+    var items = [].slice.call(tl.querySelectorAll('.tl'));
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = tl.getBoundingClientRect();
+      var p = reduced ? 1 : Math.min(1, Math.max(0, (window.innerHeight * 0.62 - r.top) / r.height));
+      tl.style.setProperty('--p', p.toFixed(4));
+      items.forEach(function (it) {
+        var d = it.querySelector('.tl__dot').getBoundingClientRect();
+        it.classList.toggle('is-lit', p >= (d.top + d.height / 2 - r.top) / r.height - 0.001);
+      });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+})();
+</script>
+<script>
+/* ------------------------------------------------------------------
+   Approach layers: "perspective shift"
+   The five approaches start as one flat page and pull apart in depth
+   toward a single vanishing point.
+   8 s clock: move 0–2.2 · hold 2.2–6.6 · return 6.6–8.
+   On the live page the move plays once and the stack stays in the hold,
+   following the approach you are reading. window.seek(seconds) draws the
+   exact loop frame (seek(0) equals seek(8)); ?render stops autoplay.
+------------------------------------------------------------------- */
+(function () {
+  var host = document.getElementById('pstack');
+  if (!host) return;
+  var ways = host.closest('.ways');
+  var steps = [].slice.call(ways.querySelectorAll('.step'));
+  var list = ways.querySelector('.steps');
+  var inner = host.querySelector('.pstack__inner');
+  if (steps.length !== 5 || !inner) return;
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var RENDER = new URLSearchParams(location.search).has('render');
+  var DUR = 8, MOVE_END = 2.2, HOLD_END = 6.6, HOLD = HOLD_END - MOVE_END;
+  var TH = 11 * Math.PI / 180;   /* how far each layer turns toward the vanishing point */
+  var SIG0 = -0.6;               /* depth slot of the front layer; the flat page sits at slot 0 */
+  var CFG = {
+    wide: { W: 600, H: 512, p: 1100, ox: 250, oy: 302, px: 56, py: 208, pw: 380, ph: 250, dx: 39.5, dy: 36.8, dz: 150, row0: 30, rowStep: 44, fs: 18, pad: 22 },
+    narrow: { W: 400, H: 372, p: 900, ox: 166, oy: 225, px: 36, py: 150, pw: 262, ph: 180, dx: 27, dy: 22, dz: 110, row0: 20, rowStep: 33, fs: 15, pad: 16 }
+  };
+  var C = CFG.wide;
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function frac(x) { return x - Math.floor(x); }
+  function el(name, attrs) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); svg.appendChild(n); return n; }
+
+  /* guides, ghost of the flat page, vanishing point and the travelling pulse */
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'pstack__svg');
+  inner.appendChild(svg);
+  var ghost = el('rect', { rx: 10, fill: 'none', stroke: 'rgba(246,239,228,.5)', 'stroke-width': 1, 'stroke-dasharray': '5 6' });
+  var guides = [0, 1, 2, 3].map(function () { return el('line', { stroke: 'rgb(253,127,45)', 'stroke-width': 1.3, 'stroke-dasharray': '4 7' }); });
+  var vpRing = el('circle', { fill: 'none', stroke: 'rgba(253,127,45,.7)', 'stroke-width': 1 });
+  var vpDot = el('circle', { r: 3.5, fill: 'rgb(253,127,45)' });
+  var vpLabel = el('text', { fill: 'rgba(246,239,228,.7)', 'font-size': 9, 'letter-spacing': 1.5, 'text-anchor': 'end' });
+  vpLabel.textContent = 'VANISHING POINT';
+  vpLabel.style.fontFamily = 'var(--mono)';
+  var halo = el('circle', { r: 11, fill: 'rgba(253,127,45,.28)' });
+  var pulse = el('circle', { r: 3.5, fill: '#FFC08F' });
+
+  /* one glass layer per approach. Approach 01 is the deepest layer, 05 the front one. */
+  var plates = [];   /* indexed by depth slot: 0 = front (05) ... 4 = back (01) */
+  steps.forEach(function (li, n) {
+    var d = document.createElement('div'), row = document.createElement('div');
+    d.className = 'plate';
+    row.className = 'plate__row';
+    row.innerHTML = '<span class="plate__n"></span><span class="plate__t"></span>';
+    row.firstChild.textContent = '0' + (n + 1);
+    row.lastChild.textContent = li.getAttribute('data-short') || li.querySelector('h3').textContent;
+    d.appendChild(row);
+    inner.appendChild(d);   /* appended back to front, so paint order is depth order */
+    plates[4 - n] = { el: d, row: row, n: n };
+  });
+
+  var focus = [0, 0, 0, 0, 0], activeIdx = -1, activeSlot = -1;
+  var tPhase = (reduce && !RENDER) ? 4.4 : 0;
+
+  function layout() {
+    var w = host.clientWidth;
+    if (!w) return;
+    C = w < 400 ? CFG.narrow : CFG.wide;
+    host.style.aspectRatio = C.W + ' / ' + C.H;
+    inner.style.width = C.W + 'px';
+    inner.style.height = C.H + 'px';
+    inner.style.perspective = C.p + 'px';
+    inner.style.transform = 'scale(' + (w / C.W).toFixed(4) + ')';
+    svg.setAttribute('width', C.W); svg.setAttribute('height', C.H);
+    svg.setAttribute('viewBox', '0 0 ' + C.W + ' ' + C.H);
+    vpLabel.textContent = C === CFG.narrow ? 'VP' : 'VANISHING POINT';
+    ghost.setAttribute('x', C.px); ghost.setAttribute('y', C.py);
+    ghost.setAttribute('width', C.pw); ghost.setAttribute('height', C.ph);
+    plates.forEach(function (P) {
+      P.el.style.left = C.px + 'px'; P.el.style.top = C.py + 'px';
+      P.el.style.width = C.pw + 'px'; P.el.style.height = C.ph + 'px';
+      P.row.style.left = C.pad + 'px';
+      P.row.style.top = (C.row0 + P.n * C.rowStep) + 'px';
+      P.row.style.fontSize = C.fs + 'px';
+    });
+    draw(tPhase);
+  }
+
+  /* where a layer corner lands on screen: the same projection CSS perspective uses */
+  function corner(sig, amt, th, sx, sy, oy) {
+    var X = C.px + C.pw / 2 + amt * sig * C.dx + sx * (C.pw / 2) * Math.cos(th);
+    var Y = C.py + C.ph / 2 - amt * sig * C.dy + sy * C.ph / 2;
+    var Z = -amt * sig * C.dz - sx * (C.pw / 2) * Math.sin(th);
+    var k = C.p / (C.p - Z);
+    return [C.ox + (X - C.ox) * k, oy + (Y - oy) * k];
+  }
+
+  function draw(t) {
+    var a = [], E = 0, s;
+    for (s = 0; s < 5; s++) {
+      /* layers separate back to front, each a beat behind the last; they return together */
+      var e = ease(clamp((t - (4 - s) * 0.2) / 1.3)), r = ease(clamp((t - HOLD_END - s * 0.05) / 1.2));
+      a[s] = e * (1 - r);
+      E += a[s] / 5;
+    }
+    var G = clamp((t - 0.9) / 0.6) * (1 - clamp((t - HOLD_END) / 0.5));
+    var hp = (t - MOVE_END) / HOLD;
+    /* through the hold the vanishing point drifts, so the whole stack breathes */
+    var oy = C.oy + (reduce ? 0 : 14 * Math.sin(2 * Math.PI * hp) * G);
+    var th = TH * E;
+    inner.style.perspectiveOrigin = C.ox + 'px ' + oy.toFixed(2) + 'px';
+
+    /* a pulse runs from the deepest layer (01) to the front (05), twice per hold */
+    var inHold = t >= MOVE_END && t < HOLD_END, u = frac(hp * 2);
+    var pulseA = inHold && !reduce ? Math.sin(Math.PI * u) : 0;
+    var sigP = lerp(4.5 + SIG0, SIG0 - 0.4, u);
+    var anyFocus = Math.max.apply(null, focus);
+
+    for (s = 0; s < 5; s++) {
+      var P = plates[s], am = a[s], sig = (s + SIG0) - 0.38 * focus[s];
+      var tx = am * sig * C.dx + (1 - am) * s * 2.2;
+      var ty = -(am * sig * C.dy) - (1 - am) * s * 2.2;
+      var tz = -(am * sig * C.dz) - (1 - am) * s * 0.5;
+      P.el.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,' + tz.toFixed(2) + 'px) rotateY(' + th.toFixed(4) + 'rad)';
+      var lit = pulseA * Math.max(0, 1 - Math.abs(sigP - (s + SIG0)) / 0.75) * (anyFocus > 0.05 ? 0.7 : 1);
+      var g = Math.max(lit, focus[s]);
+      P.el.style.borderColor = 'rgba(' + Math.round(lerp(246, 253, g)) + ',' + Math.round(lerp(239, 127, g)) + ',' + Math.round(lerp(228, 45, g)) + ',' + lerp(0.3, 1, g).toFixed(3) + ')';
+      P.el.style.boxShadow = g > 0.01 ? '0 0 ' + (36 * g).toFixed(1) + 'px rgba(253,127,45,' + (0.34 * g).toFixed(3) + '), inset 0 0 ' + (46 * g).toFixed(1) + 'px rgba(253,127,45,' + (0.12 * g).toFixed(3) + ')' : 'none';
+      P.el.style.opacity = (1 - 0.22 * anyFocus * (1 - g)).toFixed(3);
+      P.row.style.opacity = lerp(0.88, 1, g).toFixed(3);
+    }
+
+    /* dashed guides run from the front layer's corners to the vanishing point */
+    var vp = [C.ox + C.p * C.dx / C.dz, oy - C.p * C.dy / C.dz];
+    var fs = SIG0 - 0.38 * focus[0], sx = [-1, 1, 1, -1], sy = [-1, -1, 1, 1];
+    for (var i = 0; i < 4; i++) {
+      var c = corner(fs, a[0], th, sx[i], sy[i], oy);
+      guides[i].setAttribute('x1', c[0].toFixed(2)); guides[i].setAttribute('y1', c[1].toFixed(2));
+      guides[i].setAttribute('x2', vp[0].toFixed(2)); guides[i].setAttribute('y2', vp[1].toFixed(2));
+      guides[i].setAttribute('opacity', (G * 0.8).toFixed(3));
+    }
+    vpDot.setAttribute('cx', vp[0].toFixed(2)); vpDot.setAttribute('cy', vp[1].toFixed(2)); vpDot.setAttribute('opacity', G.toFixed(3));
+    vpRing.setAttribute('cx', vp[0].toFixed(2)); vpRing.setAttribute('cy', vp[1].toFixed(2));
+    vpRing.setAttribute('r', (9 + 3 * Math.sin(2 * Math.PI * hp * 2)).toFixed(2)); vpRing.setAttribute('opacity', (G * 0.8).toFixed(3));
+    vpLabel.setAttribute('x', (vp[0] - 16).toFixed(2)); vpLabel.setAttribute('y', (vp[1] + 3).toFixed(2)); vpLabel.setAttribute('opacity', G.toFixed(3));
+    ghost.setAttribute('opacity', (E * 0.55).toFixed(3));
+
+    var pp = corner(sigP, 1, TH, -1, -1, oy);
+    pulse.setAttribute('cx', pp[0].toFixed(2)); pulse.setAttribute('cy', pp[1].toFixed(2)); pulse.setAttribute('opacity', (pulseA * G).toFixed(3));
+    halo.setAttribute('cx', pp[0].toFixed(2)); halo.setAttribute('cy', pp[1].toFixed(2)); halo.setAttribute('opacity', (pulseA * G).toFixed(3));
+  }
+
+  /* live playback: play the move once, then stay inside the hold */
+  var tLive = 0, running = false, seeking = false, inView = false, raf = 0, last = 0;
+  function tick(now) {
+    raf = 0;
+    if (!running) return;
+    var dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
+    tLive += dt;
+    last = now;
+    tPhase = tLive < MOVE_END ? tLive : MOVE_END + ((tLive - MOVE_END) % HOLD);
+    /* phone: once the layers have opened, step through the five approaches on their own
+       until the visitor swipes or taps, then leave the pace to them */
+    if (auto && mode === 'swipe' && tLive > MOVE_END) {
+      autoT += dt;
+      if (autoT >= STEP_SEC) { autoT = 0; goTo(activeIdx + 1); }
+    }
+    /* desktop: while nobody is scrolling or pointing at a row, light the layers one after another.
+       The page itself never moves; scrolling or hovering hands control straight back. */
+    if (auto && mode === 'scroll' && tLive > MOVE_END) {
+      idleT += dt;
+      if (hover < 0 && idleT > IDLE_SEC) {
+        cycleT += dt;
+        if (cycleT >= DESK_STEP) { cycleT = 0; setActive((activeIdx + 1) % 5); }
+      }
+    }
+    showProgress();
+    for (var s = 0; s < 5; s++) {
+      var d = (s === activeSlot ? 1 : 0) - focus[s];
+      focus[s] = Math.abs(d) > 0.002 ? focus[s] + d * 0.14 : focus[s] + d;
+    }
+    draw(tPhase);
+    raf = requestAnimationFrame(tick);
+  }
+  function run() {
+    running = inView && !reduce && !seeking && !RENDER;
+    last = 0;
+    if (running && !raf) raf = requestAnimationFrame(tick);
+  }
+
+  /* the layer for the approach being read steps forward and lights up.
+     Desktop: the row nearest the middle of the screen (or under the pointer).
+     Phone: the card you have swiped to. */
+  var mq = window.matchMedia('(min-width: 1001px)'), mode = 'none', hover = -1, ticking = false;
+  var dots = document.createElement('div');
+  dots.className = 'steps__dots';
+  var dotBtns = steps.map(function (li, k) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Show approach ' + (k + 1) + ' of 5');
+    b.addEventListener('click', function () { takeOver(); goTo(k); });
+    dots.appendChild(b);
+    return b;
+  });
+  list.parentNode.insertBefore(dots, list.nextSibling);
+
+  var STEP_SEC = 5, auto = !reduce && !RENDER, autoT = 0;
+  var IDLE_SEC = 2, DESK_STEP = 2.8, idleT = 0, cycleT = 0;
+  function takeOver() { auto = false; showProgress(); }
+  function showProgress() {
+    if (activeIdx < 0) return;
+    var p = (auto && mode === 'swipe') ? Math.min(1, autoT / STEP_SEC) : 1;
+    dotBtns[activeIdx].style.setProperty('--p', p.toFixed(3));
+  }
+  /* bring approach k forward: slide the cards on a phone, scroll to its row on desktop */
+  function goTo(k) {
+    k = ((k % 5) + 5) % 5;
+    var r = steps[k].getBoundingClientRect();
+    if (mode === 'swipe') {
+      var lr = list.getBoundingClientRect();
+      list.scrollTo({ left: list.scrollLeft + (r.left + r.width / 2) - (lr.left + lr.width / 2), behavior: reduce ? 'auto' : 'smooth' });
+    } else if (mode === 'scroll') {
+      window.scrollTo({ top: window.scrollY + (r.top + r.bottom) / 2 - window.innerHeight * 0.45, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  /* the stack itself is a control: tap a layer's title to go to it, tap anywhere else for the next one */
+  host.addEventListener('click', function (ev) {
+    if (mode === 'none') return;
+    if (mode === 'swipe') takeOver();
+    idleT = 0; cycleT = 0;
+    var hit = -1;
+    plates.forEach(function (P) {
+      var r = P.row.getBoundingClientRect();
+      if (ev.clientX >= r.left - 14 && ev.clientX <= r.right + 14 && ev.clientY >= r.top - 10 && ev.clientY <= r.bottom + 10) hit = P.n;
+    });
+    goTo(hit >= 0 ? hit : activeIdx + 1);
+  });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (type) {
+    list.addEventListener(type, takeOver, { passive: true });
+  });
+
+  function setActive(i) {
+    if (i === activeIdx) return;
+    autoT = 0;
+    activeIdx = i;
+    activeSlot = i < 0 ? -1 : 4 - i;
+    steps.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
+    dotBtns.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
+    if (reduce && !seeking) { for (var s = 0; s < 5; s++) focus[s] = s === activeSlot ? 1 : 0; draw(tPhase); }
+  }
+  function pick() {
+    ticking = false;
+    if (mode === 'none') return;
+    if (mode === 'scroll' && hover >= 0) { setActive(hover); return; }
+    var lr = list.getBoundingClientRect();
+    var mid = mode === 'scroll' ? window.innerHeight * 0.45 : lr.left + lr.width / 2, best = 0, bd = 1e9;
+    steps.forEach(function (li, k) {
+      var r = li.getBoundingClientRect();
+      var d = Math.abs((mode === 'scroll' ? (r.top + r.bottom) / 2 : (r.left + r.right) / 2) - mid);
+      if (d < bd) { bd = d; best = k; }
+    });
+    setActive(best);
+  }
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }
+  function relink() {
+    mode = RENDER ? 'none' : (mq.matches ? 'scroll' : 'swipe');
+    ways.classList.toggle('is-linked', mode === 'scroll');
+    if (mode === 'none') { hover = -1; setActive(-1); } else pick();
+  }
+  steps.forEach(function (li, k) {
+    li.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'touch') { hover = k; pick(); } });
+    li.addEventListener('pointerleave', function () { hover = -1; idleT = 0; cycleT = 0; });
+    li.addEventListener('focusin', function () { hover = k; pick(); });
+    li.addEventListener('focusout', function () { hover = -1; pick(); });
+  });
+  window.addEventListener('scroll', function () { idleT = 0; cycleT = 0; queue(); }, { passive: true });
+  list.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', relink);
+  if (mq.addEventListener) mq.addEventListener('change', relink);
+
+  /* one seek for the whole Approach section */
+  var prevSeek = window.seek, prevPlay = window.play;
+  window.seek = function (seconds) {
+    var out = prevSeek ? prevSeek(seconds) : seconds;
+    seeking = true; run();
+    for (var s = 0; s < 5; s++) focus[s] = 0;
+    tPhase = ((Number(seconds) % DUR) + DUR) % DUR;
+    draw(tPhase);
+    return out;
+  };
+  window.play = function () {
+    if (prevPlay) prevPlay();
+    seeking = false;
+    tLive = tPhase < HOLD_END ? tPhase : 0;
+    run();
+  };
+
+  layout();
+  relink();
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(host); else window.addEventListener('resize', layout);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { inView = en[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(host);
+  } else { inView = true; run(); }
+})();
+</script>
+<script type="module" src="scene3d.js"></script>
+</body>
+</html>
