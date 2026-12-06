@@ -1,3 +1,86 @@
+# Motion brief 2: the Approach deck
+
+## Part 1. Summary
+
+The five approaches become a deck of solid cards on rails that run back into the distance, and each step the whole deck travels one place toward you: the front card leaves past the camera and comes round again at the back. Beside it, a compact stepper shows the five titles, fills a progress line while a step is in front, and shows that step's description and skills underneath. Every word comes from the page; colours are the proposed palette sampled from the studio portrait (not a confirmed brand) and the typeface is Geist, which you chose.
+
+## Part 2. Build prompt
+
+```text
+Rebuild the "01 / Approach" motion as a travelling deck of five step cards.
+
+SIZE AND LENGTH
+- Stage: 600 x 512 px design space on desktop, 400 x 372 px on narrow screens,
+  scaled as one drawing to the width it is given.
+- Clip length 8.0 seconds, loops. On the live page the deck opens once, then
+  advances on its own every 5.2 s (6.5 s on phones).
+
+FOUR STATES (8 s clock)
+1. Start, 0.0 s. One card: step 01. The other four sit exactly behind it.
+2. Change, 0.0 to 2.2 s. The deck fans out backward along four dashed rails.
+   Far cards get smaller, dimmer and slightly soft. Each card behind shows its
+   number and title in the strip that peeks above the card in front.
+3. Hold, 2.2 to 6.6 s. Five advances, 0.88 s each. On every advance all cards
+   travel one slot toward the viewer; the front card slides forward and
+   down-left, tilts 5 degrees and fades out past the camera, then fades in
+   small at the back. The arriving front card gets an orange border and glow,
+   a band of light crosses it, its title grows into a headline, and its skills
+   and a large outlined numeral fade in. After five advances step 01 is in
+   front again.
+4. Return, 6.6 to 8.0 s. The deck closes back into one card.
+   The frame at 8.0 s must match the frame at 0.0 s exactly.
+
+FIXED TEXT (do not change, add to, or invent)
+- Stage tag: FIVE STEPS · MOVING FORWARD
+- Card titles: 01 Business requirement / 02 Best solution / 03 Build the team /
+  04 Refactor, don't rewrite / 05 Deliver predictably
+- Skills on each card: the first four skills listed for that approach on the
+  page, read from the page at run time so they cannot drift.
+- Stepper titles and descriptions: exactly the five headings, paragraphs and
+  skill lists already in the Approach list. No numbers other than 01 to 05.
+
+COLOURS (proposed palette sampled from portrait-studio.jpg.
+Neutral default, replace with your brand)
+- Page #120B08, stage #1A110C, card #35231A to #1E140E
+- Text #F6EFE4, muted text #B3A396
+- Accent #FD7F2D for the front card, rails, numerals and progress line
+
+FONT
+- Geist for titles and text, Geist Mono for numbers, tags and skill pills.
+
+ASSETS
+- None.
+
+BUILD
+- Part of index.html, no build step. The deck position is one number; every
+  card's place, size, dimness, blur and opacity is computed from it.
+- window.seek(seconds) draws the exact frame and pauses; seek(8) equals seek(0).
+  ?render in the URL stops autoplay so an exporter can drive seek().
+- Live page: the position follows its target on a spring (about 0.7 s, no
+  bounce), integrated in small time steps so it looks the same at 60 or 120 Hz.
+- Desktop: clicking a stepper title or a card brings that step to the front;
+  clicking the front card means "next"; the deck pauses while the pointer is
+  over the section and leans slightly toward the pointer.
+- Phone: the cards under the deck are swiped; the deck follows them. The first
+  touch stops the automatic advance for good.
+- Reduced motion: show the open deck with the current step in front, no
+  autoplay, no idle movement; choosing a step switches without animation.
+
+AFTER THE BUILD
+- Capture frames at 0.0, 1.0, 2.2, 3.2, 5.0, 7.2 and 8.0 s, plus real-speed
+  captures of one advance on desktop and on phone.
+- Check for overlapping titles, cut-off cards and changed words. Fix what is
+  real. Keep the earlier version (index.v4-before-deck.html).
+
+RULES
+- No installs, spending, sending or publishing without asking me.
+- Optional export: use tools/export-clips.mjs, tools/encode-mp4.swift and
+  tools/make-gif.py, which need only Chrome, Swift and Python already on this
+  Mac. State the real formats and sizes produced.
+```
+
+---
+
 # Motion brief: "Refactor, don't rewrite"
 
 ## Part 1. Summary

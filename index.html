@@ -157,40 +157,49 @@ h1 em{font-style:normal;color:var(--heat)}
 .stage__toggle{flex:none;background:none;border:1px solid rgba(246,239,228,.32);border-radius:6px;padding:7px 14px;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-width:74px}
 .stage__toggle:hover{border-color:var(--cream)}
 .stage__note{margin-top:12px;color:var(--ash);font-size:.68rem}
-/* approach: five layers in depth ("perspective shift") beside the five approaches */
+/* approach: a deck of five step cards that travels toward the viewer, with a stepper beside it */
 .ways{margin-top:clamp(36px,5vw,64px)}
 .ways__visual{display:none}
 .js .ways__visual{display:block;margin-bottom:26px}
-.pstack{position:relative;width:100%;max-width:calc((100vh - 124px) * 1.17);aspect-ratio:600/512;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(120% 90% at 88% 6%,#2C1B11 0%,var(--ink-2) 58%)}
-.pstack{cursor:pointer}
+.pstack{position:relative;width:100%;max-width:calc((100vh - 124px) * 1.17);aspect-ratio:600/512;overflow:hidden;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:radial-gradient(110% 80% at 86% 0%,#33200F 0%,var(--ink-2) 60%)}
 .pstack__inner{position:absolute;left:0;top:0;transform-origin:0 0}
 .pstack__svg{position:absolute;left:0;top:0;overflow:visible}
 .pstack__tag{position:absolute;left:16px;top:14px;color:var(--ash);font-size:.62rem;pointer-events:none}
-.plate{position:absolute;border:1px solid rgba(246,239,228,.3);border-radius:10px;will-change:transform,opacity;background:
-  linear-gradient(rgba(246,239,228,.045) 1px,transparent 1px) 0 0/100% 26px,
-  linear-gradient(90deg,rgba(246,239,228,.045) 1px,transparent 1px) 0 0/26px 100%,
-  linear-gradient(160deg,rgba(246,239,228,.1),rgba(246,239,228,.02))}
-.plate__row{position:absolute;display:flex;align-items:baseline;gap:.7em;white-space:nowrap;line-height:1}
-.plate__n{font-family:var(--mono);font-size:.66em;letter-spacing:.08em;color:var(--heat)}
-.plate__t{font-weight:650;letter-spacing:-.03em;color:var(--cream)}
+.dcard{position:absolute;box-sizing:border-box;overflow:hidden;border:1px solid rgba(246,239,228,.2);border-radius:14px;color:var(--cream);background:
+  linear-gradient(rgba(246,239,228,.035) 1px,transparent 1px) 0 0/100% 28px,
+  linear-gradient(90deg,rgba(246,239,228,.035) 1px,transparent 1px) 0 0/28px 100%,
+  linear-gradient(165deg,#35231A 0%,#1E140E 62%)}
+.dcard__top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:.75em;white-space:nowrap;line-height:1;transform-origin:left center}
+.dcard__n{font-family:var(--mono);font-size:.64em;letter-spacing:.1em;color:var(--heat)}
+.dcard__t{font-weight:650;letter-spacing:-.03em}
+.dcard__body{position:absolute}
+.dcard__chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.dcard__chips li{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono);letter-spacing:.02em;line-height:1.2;padding:5px 9px;border:1px solid rgba(246,239,228,.24);border-radius:999px;white-space:nowrap;background:rgba(18,11,8,.45)}
+.dcard__num{position:absolute;line-height:.8;font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(253,127,45,.45);pointer-events:none}
+.dcard__sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,236,214,0) 38%,rgba(255,236,214,.17) 50%,rgba(255,236,214,0) 62%) no-repeat;background-size:260% 100%}
 .steps{border-top:1px solid var(--line)}
-.step{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px 0;align-items:start;padding:26px 0;border-bottom:1px solid var(--line);transition:opacity .4s}
+.step{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;padding:26px 0;border-bottom:1px solid var(--line)}
 .step>:not(.step__n){grid-column:2}
-.step::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:2px;background:var(--heat);transform:scaleX(0);transform-origin:left center;transition:transform .6s var(--ease)}
-.step:hover::before,.step:focus-within::before,.step.is-active::before{transform:scaleX(1)}
-.ways.is-linked .step{transition:background .5s}
-.ways.is-linked .step h3{color:var(--ash);transition:color .4s}
-.ways.is-linked .step .step__n{opacity:.55;transition:opacity .4s}
-.ways.is-linked .step.is-active{background:linear-gradient(90deg,rgba(253,127,45,.09),rgba(253,127,45,0) 72%)}
-.ways.is-linked .step.is-active h3{color:var(--cream)}
-.ways.is-linked .step.is-active .step__n{opacity:1}
 .step__n{color:var(--heat);padding-top:7px}
-.step h3{font-size:clamp(1.3rem,2.1vw,1.75rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.step h3{font-size:clamp(1.3rem,2.1vw,1.75rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:12px}
+.step h3 button{all:unset;display:block;width:100%;cursor:pointer}
+.step h3 button:focus-visible{outline:2px solid var(--heat);outline-offset:4px;border-radius:2px}
+.step__detail>.chips{margin-top:14px}
 .step p{color:var(--ash);font-size:.98rem}
 .step__link{color:var(--heat);white-space:nowrap;text-underline-offset:3px}
 @media (min-width:1001px){
-  .js .ways{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,64px);align-items:start}
-  .js .ways__visual{position:sticky;top:88px;margin-bottom:0}
+  .js .ways{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:start}
+  .js .ways__visual{margin-bottom:0}
+  /* compact stepper: five titles, and one shared detail area under them for the active step */
+  .js .steps{position:relative;padding-bottom:var(--detail-h,240px)}
+  .js .step{position:static;padding:15px 0 14px;cursor:pointer;background:linear-gradient(var(--heat),var(--heat)) left bottom/calc(var(--p,0) * 100%) 2px no-repeat}
+  .js .step__n{padding-top:5px;opacity:.5;transition:opacity .35s}
+  .js .step h3{margin-bottom:0;font-size:clamp(1.1rem,1.55vw,1.32rem);color:var(--ash);transition:color .35s}
+  .js .step:hover h3{color:#D9CEC1}
+  .js .step.is-active h3{color:var(--cream)}
+  .js .step.is-active .step__n{opacity:1}
+  .js .step__detail{position:absolute;left:44px;right:0;top:calc(100% - var(--detail-h,240px));padding-top:24px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .5s var(--ease);pointer-events:none}
+  .js .step.is-active .step__detail{opacity:1;transform:none;pointer-events:auto;transition-delay:.14s}
 }
 .illus{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px clamp(24px,5vw,80px);align-items:end;margin-top:clamp(56px,8vw,104px)}
 .illus__title{font-size:clamp(1.7rem,3.4vw,2.8rem);font-weight:700;letter-spacing:-.045em;line-height:1.02}
@@ -300,7 +309,7 @@ html.clip-layers .head h2{font-size:52px;max-width:none}
 html.clip-layers .ways{display:block;margin-top:30px}
 html.clip-layers .ways__visual{position:static;margin:0}
 html.clip-layers .pstack{max-width:none;width:852px;margin-inline:auto}
-html.clip .plate{will-change:auto}
+html.clip .dcard{will-change:auto}
 html.clip-layers .clipsig{margin-top:auto}
 html.clip-diagram #approach .wrap{display:grid;grid-template-columns:560px minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:48px}
 html.clip-diagram .head,html.clip-diagram .ways,html.clip-diagram .stage__toggle,html.clip-diagram .stage__hint{display:none!important}
@@ -574,49 +583,59 @@ html.clip-diagram .clipsig{grid-column:1 / -1;grid-row:3;margin-top:22px}
       <div class="ways__visual">
         <div class="pstack" id="pstack" aria-hidden="true">
           <div class="pstack__inner"></div>
-          <p class="pstack__tag mono">Five layers · one vanishing point</p>
+          <p class="pstack__tag mono">Five steps<span class="x-s"> · moving forward</span></p>
         </div>
       </div>
       <ol class="steps">
       <li class="step" data-short="Business requirement">
         <span class="step__n mono" aria-hidden="true">01</span>
         <h3>Start from the business requirement.</h3>
-        <p>Before any design, I work with business and product stakeholders to pin down what the business actually needs, so engineering delivery lines up with commercial priorities.</p>
-        <ul class="chips" aria-label="Related skills">
-          <li class="chip">Executive and stakeholder communication</li><li class="chip">Cross-functional alignment</li><li class="chip">Technology strategy and roadmap</li><li class="chip">Digital transformation of business processes</li>
-        </ul>
+        <div class="step__detail">
+          <p>Before any design, I work with business and product stakeholders to pin down what the business actually needs, so engineering delivery lines up with commercial priorities.</p>
+          <ul class="chips" aria-label="Related skills">
+            <li class="chip">Executive and stakeholder communication</li><li class="chip">Cross-functional alignment</li><li class="chip">Technology strategy and roadmap</li><li class="chip">Digital transformation of business processes</li>
+          </ul>
+        </div>
       </li>
       <li class="step" data-short="Best solution">
         <span class="step__n mono" aria-hidden="true">02</span>
         <h3>Find the best solution.</h3>
-        <p>I weigh the options, build versus buy included, then define the architecture: service interactions, data flows, API contracts and non-functional requirements.</p>
-        <ul class="chips" aria-label="Related skills">
-          <li class="chip">Solution architecture</li><li class="chip">Build-vs-buy decisions</li><li class="chip">Domain-driven design</li><li class="chip">API strategy and integration</li><li class="chip">Scalability and high availability</li>
-        </ul>
+        <div class="step__detail">
+          <p>I weigh the options, build versus buy included, then define the architecture: service interactions, data flows, API contracts and non-functional requirements.</p>
+          <ul class="chips" aria-label="Related skills">
+            <li class="chip">Solution architecture</li><li class="chip">Build-vs-buy decisions</li><li class="chip">Domain-driven design</li><li class="chip">API strategy and integration</li><li class="chip">Scalability and high availability</li>
+          </ul>
+        </div>
       </li>
       <li class="step" data-short="Build the team">
         <span class="step__n mono" aria-hidden="true">03</span>
         <h3>Build the team.</h3>
-        <p>I build and lead the engineering team that delivers it, using the coaching practices I developed as a mentor: hands-on work, code reviews and structured feedback.</p>
-        <ul class="chips" aria-label="Related skills">
-          <li class="chip">Engineering team leadership and mentoring</li><li class="chip">Agile/Scrum delivery</li><li class="chip">Code reviews and structured feedback</li>
-        </ul>
+        <div class="step__detail">
+          <p>I build and lead the engineering team that delivers it, using the coaching practices I developed as a mentor: hands-on work, code reviews and structured feedback.</p>
+          <ul class="chips" aria-label="Related skills">
+            <li class="chip">Engineering team leadership and mentoring</li><li class="chip">Agile/Scrum delivery</li><li class="chip">Code reviews and structured feedback</li>
+          </ul>
+        </div>
       </li>
       <li class="step" data-short="Refactor, don't rewrite">
         <span class="step__n mono" aria-hidden="true">04</span>
         <h3>Refactor, don't rewrite.</h3>
-        <p>I modernize legacy platforms through incremental refactoring instead of a rewrite. New capabilities launch as standalone services, so the core product never has to be frozen. <a class="step__link" href="#stage">See it in 3D ↓</a></p>
-        <ul class="chips" aria-label="Related skills">
-          <li class="chip">Incremental legacy modernization</li><li class="chip">Microservices</li><li class="chip">Distributed and event-driven systems</li>
-        </ul>
+        <div class="step__detail">
+          <p>I modernize legacy platforms through incremental refactoring instead of a rewrite. New capabilities launch as standalone services, so the core product never has to be frozen. <a class="step__link" href="#stage">See it in 3D ↓</a></p>
+          <ul class="chips" aria-label="Related skills">
+            <li class="chip">Incremental legacy modernization</li><li class="chip">Microservices</li><li class="chip">Distributed and event-driven systems</li>
+          </ul>
+        </div>
       </li>
       <li class="step" data-short="Deliver predictably">
         <span class="step__n mono" aria-hidden="true">05</span>
         <h3>Deliver predictably.</h3>
-        <p>Design reviews, technical grooming, release-readiness checks and risk-based testing took lead time from months per task to sprint-by-sprint delivery.</p>
-        <ul class="chips" aria-label="Related skills">
-          <li class="chip">CI/CD pipelines</li><li class="chip">Risk-based testing</li><li class="chip">Observability (Prometheus, Grafana, ELK)</li><li class="chip">Incident management</li><li class="chip">Production stabilization</li>
-        </ul>
+        <div class="step__detail">
+          <p>Design reviews, technical grooming, release-readiness checks and risk-based testing took lead time from months per task to sprint-by-sprint delivery.</p>
+          <ul class="chips" aria-label="Related skills">
+            <li class="chip">CI/CD pipelines</li><li class="chip">Risk-based testing</li><li class="chip">Observability (Prometheus, Grafana, ELK)</li><li class="chip">Incident management</li><li class="chip">Production stabilization</li>
+          </ul>
+        </div>
       </li>
       </ol>
     </div>
@@ -1300,13 +1319,14 @@ html.clip-diagram .clipsig{grid-column:1 / -1;grid-row:3;margin-top:22px}
 </script>
 <script>
 /* ------------------------------------------------------------------
-   Approach layers: "perspective shift"
-   The five approaches start as one flat page and pull apart in depth
-   toward a single vanishing point.
-   8 s clock: move 0–2.2 · hold 2.2–6.6 · return 6.6–8.
-   On the live page the move plays once and the stack stays in the hold,
-   following the approach you are reading. window.seek(seconds) draws the
-   exact loop frame (seek(0) equals seek(8)); ?render stops autoplay.
+   Approach deck
+   Five step cards sit on rails that run back into the distance. Each
+   step, the whole deck travels one place toward the viewer: the front
+   card leaves past the camera and comes round again at the back.
+
+   8 s clock for window.seek(seconds): open 0–2.2 · five advances in the
+   hold 2.2–6.6 · close 6.6–8 (seek(0) equals seek(8)). On the live page
+   the deck opens once and then advances on its own; ?render stops autoplay.
 ------------------------------------------------------------------- */
 (function () {
   var host = document.getElementById('pstack');
@@ -1320,51 +1340,48 @@ html.clip-diagram .clipsig{grid-column:1 / -1;grid-row:3;margin-top:22px}
   var NS = 'http://www.w3.org/2000/svg';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RENDER = new URLSearchParams(location.search).has('render');
-  var DUR = 8, MOVE_END = 2.2, HOLD_END = 6.6, HOLD = HOLD_END - MOVE_END;
-  var TH = 11 * Math.PI / 180;   /* how far each layer turns toward the vanishing point */
-  var SIG0 = -0.6;               /* depth slot of the front layer; the flat page sits at slot 0 */
+  var N = 5, DUR = 8, MOVE_END = 2.2, HOLD_END = 6.6, HOLD = HOLD_END - MOVE_END;
+  var EXIT = 0.95, ENTER = 1.3;      /* how far a card travels past the front / starts beyond the back, in slots */
+  var DWELL = 5.2;                   /* seconds each step stays in front before the deck advances (longer on phones) */
   var CFG = {
-    wide: { W: 600, H: 512, p: 1100, ox: 250, oy: 302, px: 56, py: 208, pw: 380, ph: 250, dx: 39.5, dy: 36.8, dz: 150, row0: 30, rowStep: 44, fs: 18, pad: 22 },
-    narrow: { W: 400, H: 372, p: 900, ox: 166, oy: 225, px: 36, py: 150, pw: 262, ph: 180, dx: 27, dy: 22, dz: 110, row0: 20, rowStep: 33, fs: 15, pad: 16 }
+    wide: { W: 600, H: 512, p: 1200, ox: 300, oy: 140, px: 110, py: 205, pw: 400, ph: 275, dx: 44, dy: 40, dz: 170, band: 42, pad: 22, fs: 17, chip: 10.5, num: 118, chips: true },
+    narrow: { W: 400, H: 372, p: 900, ox: 200, oy: 96, px: 62, py: 142, pw: 276, ph: 200, dx: 30, dy: 28, dz: 125, band: 31, pad: 15, fs: 14, chip: 9, num: 112, chips: false }
   };
   var C = CFG.wide;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function frac(x) { return x - Math.floor(x); }
-  function el(name, attrs) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); svg.appendChild(n); return n; }
+  function svgEl(name, attrs, parent) { var n = document.createElementNS(NS, name); for (var k in attrs) n.setAttribute(k, attrs[k]); (parent || svg).appendChild(n); return n; }
 
-  /* guides, ghost of the flat page, vanishing point and the travelling pulse */
+  /* rails and the empty front slot, drawn behind the cards */
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('class', 'pstack__svg');
   inner.appendChild(svg);
-  var ghost = el('rect', { rx: 10, fill: 'none', stroke: 'rgba(246,239,228,.5)', 'stroke-width': 1, 'stroke-dasharray': '5 6' });
-  var guides = [0, 1, 2, 3].map(function () { return el('line', { stroke: 'rgb(253,127,45)', 'stroke-width': 1.3, 'stroke-dasharray': '4 7' }); });
-  var vpRing = el('circle', { fill: 'none', stroke: 'rgba(253,127,45,.7)', 'stroke-width': 1 });
-  var vpDot = el('circle', { r: 3.5, fill: 'rgb(253,127,45)' });
-  var vpLabel = el('text', { fill: 'rgba(246,239,228,.7)', 'font-size': 9, 'letter-spacing': 1.5, 'text-anchor': 'end' });
-  vpLabel.textContent = 'VANISHING POINT';
-  vpLabel.style.fontFamily = 'var(--mono)';
-  var halo = el('circle', { r: 11, fill: 'rgba(253,127,45,.28)' });
-  var pulse = el('circle', { r: 3.5, fill: '#FFC08F' });
+  var defs = svgEl('defs', {});
+  var rails = [0, 1, 2, 3].map(function (k) {
+    var g = svgEl('linearGradient', { id: 'deck-rail-' + k, gradientUnits: 'userSpaceOnUse' }, defs);
+    svgEl('stop', { offset: 0, 'stop-color': 'rgb(253,127,45)', 'stop-opacity': 0.9 }, g);
+    svgEl('stop', { offset: 1, 'stop-color': 'rgb(253,127,45)', 'stop-opacity': 0 }, g);
+    return { g: g, line: svgEl('line', { stroke: 'url(#deck-rail-' + k + ')', 'stroke-width': 1.3, 'stroke-dasharray': '4 7' }) };
+  });
+  var slot0 = svgEl('polygon', { fill: 'none', stroke: 'rgba(246,239,228,.55)', 'stroke-width': 1, 'stroke-dasharray': '5 6', 'stroke-linejoin': 'round' });
 
-  /* one glass layer per approach. Approach 01 is the deepest layer, 05 the front one. */
-  var plates = [];   /* indexed by depth slot: 0 = front (05) ... 4 = back (01) */
-  steps.forEach(function (li, n) {
-    var d = document.createElement('div'), row = document.createElement('div');
-    d.className = 'plate';
-    row.className = 'plate__row';
-    row.innerHTML = '<span class="plate__n"></span><span class="plate__t"></span>';
-    row.firstChild.textContent = '0' + (n + 1);
-    row.lastChild.textContent = li.getAttribute('data-short') || li.querySelector('h3').textContent;
-    d.appendChild(row);
-    inner.appendChild(d);   /* appended back to front, so paint order is depth order */
-    plates[4 - n] = { el: d, row: row, n: n };
+  /* one solid card per approach, built from the list so the words stay in one place */
+  var cards = steps.map(function (li, i) {
+    var d = document.createElement('div'), no = '0' + (i + 1);
+    d.className = 'dcard';
+    d.innerHTML = '<div class="dcard__top"><span class="dcard__n"></span><span class="dcard__t"></span></div><div class="dcard__body"><ul class="dcard__chips"></ul></div><span class="dcard__num"></span><span class="dcard__sheen"></span>';
+    d.querySelector('.dcard__n').textContent = no;
+    d.querySelector('.dcard__t').textContent = li.getAttribute('data-short') || li.querySelector('h3').textContent;
+    d.querySelector('.dcard__num').textContent = no;
+    var ul = d.querySelector('.dcard__chips');
+    [].slice.call(li.querySelectorAll('.chip')).slice(0, 4).forEach(function (c) { var x = document.createElement('li'); x.textContent = c.textContent; ul.appendChild(x); });
+    inner.appendChild(d);
+    return { el: d, top: d.querySelector('.dcard__top'), body: d.querySelector('.dcard__body'), num: d.querySelector('.dcard__num'), sheen: d.querySelector('.dcard__sheen'), i: i };
   });
 
-  var focus = [0, 0, 0, 0, 0], activeIdx = -1, activeSlot = -1;
-  var tPhase = (reduce && !RENDER) ? 4.4 : 0;
+  var parX = 0, parY = 0;            /* pointer parallax, in design px */
 
   function layout() {
     var w = host.clientWidth;
@@ -1377,113 +1394,130 @@ html.clip-diagram .clipsig{grid-column:1 / -1;grid-row:3;margin-top:22px}
     inner.style.transform = 'scale(' + (w / C.W).toFixed(4) + ')';
     svg.setAttribute('width', C.W); svg.setAttribute('height', C.H);
     svg.setAttribute('viewBox', '0 0 ' + C.W + ' ' + C.H);
-    vpLabel.textContent = C === CFG.narrow ? 'VP' : 'VANISHING POINT';
-    ghost.setAttribute('x', C.px); ghost.setAttribute('y', C.py);
-    ghost.setAttribute('width', C.pw); ghost.setAttribute('height', C.ph);
-    plates.forEach(function (P) {
-      P.el.style.left = C.px + 'px'; P.el.style.top = C.py + 'px';
-      P.el.style.width = C.pw + 'px'; P.el.style.height = C.ph + 'px';
-      P.row.style.left = C.pad + 'px';
-      P.row.style.top = (C.row0 + P.n * C.rowStep) + 'px';
-      P.row.style.fontSize = C.fs + 'px';
+    cards.forEach(function (c) {
+      c.el.style.left = C.px + 'px'; c.el.style.top = C.py + 'px';
+      c.el.style.width = C.pw + 'px'; c.el.style.height = C.ph + 'px';
+      c.top.style.height = C.band + 'px'; c.top.style.paddingLeft = C.pad + 'px'; c.top.style.fontSize = C.fs + 'px';
+      c.body.style.left = C.pad + 'px'; c.body.style.right = C.pad + 'px'; c.body.style.bottom = Math.round(C.pad * 0.9) + 'px';
+      c.body.style.display = C.chips ? '' : 'none'; c.body.style.fontSize = C.chip + 'px';
+      c.num.style.fontSize = C.num + 'px'; c.num.style.right = Math.round(C.pad * 0.7) + 'px'; c.num.style.top = Math.round(C.band + C.pad * 0.55) + 'px';
     });
-    draw(tPhase);
+    redraw();
   }
 
-  /* where a layer corner lands on screen: the same projection CSS perspective uses */
-  function corner(sig, amt, th, sx, sy, oy) {
-    var X = C.px + C.pw / 2 + amt * sig * C.dx + sx * (C.pw / 2) * Math.cos(th);
-    var Y = C.py + C.ph / 2 - amt * sig * C.dy + sy * C.ph / 2;
-    var Z = -amt * sig * C.dz - sx * (C.pw / 2) * Math.sin(th);
-    var k = C.p / (C.p - Z);
-    return [C.ox + (X - C.ox) * k, oy + (Y - oy) * k];
+  /* where a slot corner lands on screen: the same projection CSS perspective uses */
+  function corner(sig, sx, sy) {
+    var ox = C.ox + parX, oy = C.oy + parY;
+    var X = C.px + C.pw / 2 + sig * C.dx + sx * C.pw / 2, Y = C.py + C.ph / 2 - sig * C.dy + sy * C.ph / 2;
+    var k = C.p / (C.p + sig * C.dz);
+    return [ox + (X - ox) * k, oy + (Y - oy) * k];
   }
 
-  function draw(t) {
-    var a = [], E = 0, s;
-    for (s = 0; s < 5; s++) {
-      /* layers separate back to front, each a beat behind the last; they return together */
-      var e = ease(clamp((t - (4 - s) * 0.2) / 1.3)), r = ease(clamp((t - HOLD_END - s * 0.05) / 1.2));
-      a[s] = e * (1 - r);
-      E += a[s] / 5;
+  /* pos: which step is in front (it may be fractional while the deck travels)
+     a:   how far the deck has opened (0 = one card, 1 = fully fanned out)
+     G:   0..1, lets the small idle float in only once the deck is open
+     life: running seconds, for the idle float */
+  function draw(pos, a, G, life) {
+    inner.style.perspectiveOrigin = (C.ox + parX).toFixed(2) + 'px ' + (C.oy + parY).toFixed(2) + 'px';
+    for (var n = 0; n < N; n++) {
+      var c = cards[n];
+      var sg = (((c.i - pos) % N) + N) % N, se, op = 1, out = 0;
+      if (sg <= N - 1) se = sg;                                /* on the rails, slot 0 (front) to 4 (back) */
+      else {
+        var u = sg - (N - 1);
+        if (u > 0.5) { out = (1 - u) * 2; se = -EXIT * out * out; op = 1 - out; }   /* leaving past the camera */
+        else { var en = u * 2; se = (N - 1) + ENTER * en; op = 1 - en; }             /* arriving from far away */
+      }
+      var sig = se * a, front = clamp(1 - Math.abs(se)), depth = clamp(se / (N - 1)) * a;
+      var bob = reduce ? 0 : Math.sin(life * 1.25 + c.i * 1.3) * 2.2 * G * (0.4 + depth);
+      var tx = sig * C.dx - 30 * out * out, ty = -sig * C.dy + 38 * out * out + bob, tz = -sig * C.dz;
+      c.el.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,' + tz.toFixed(2) + 'px) rotateZ(' + (-5 * out * out).toFixed(2) + 'deg)';
+      c.el.style.zIndex = String(200 - Math.round(se * 20));
+      c.el.style.opacity = op.toFixed(3);
+      /* depth: far cards are dimmer and very slightly soft, like a shallow depth of field */
+      var blur = 1.4 * depth;
+      c.el.style.filter = 'brightness(' + (1 - 0.46 * depth).toFixed(3) + ')' + (blur > 0.12 ? ' blur(' + blur.toFixed(2) + 'px)' : '');
+      c.el.style.borderColor = 'rgba(' + Math.round(lerp(246, 253, front)) + ',' + Math.round(lerp(239, 127, front)) + ',' + Math.round(lerp(228, 45, front)) + ',' + lerp(0.2, 1, front).toFixed(3) + ')';
+      c.el.style.boxShadow = '0 26px 54px -20px rgba(0,0,0,.85), inset 0 1px 0 rgba(246,239,228,.12), 0 0 ' + (46 * front).toFixed(1) + 'px rgba(253,127,45,' + (0.3 * front).toFixed(3) + ')';
+      c.top.style.opacity = lerp(0.74, 1, front).toFixed(3);
+      /* in front, the title grows into a headline */
+      c.top.style.transform = 'translateY(' + (C.band * 0.2 * front).toFixed(2) + 'px) scale(' + (1 + 0.36 * front).toFixed(3) + ')';
+      var show = front * front;
+      c.body.style.opacity = show.toFixed(3);
+      c.num.style.opacity = show.toFixed(3);
+      /* a band of light crosses the card as it arrives in front */
+      c.sheen.style.opacity = (front < 1 ? front : 0).toFixed(3);
+      c.sheen.style.backgroundPositionX = lerp(135, -35, front).toFixed(1) + '%';
     }
-    var G = clamp((t - 0.9) / 0.6) * (1 - clamp((t - HOLD_END) / 0.5));
-    var hp = (t - MOVE_END) / HOLD;
-    /* through the hold the vanishing point drifts, so the whole stack breathes */
-    var oy = C.oy + (reduce ? 0 : 14 * Math.sin(2 * Math.PI * hp) * G);
-    var th = TH * E;
-    inner.style.perspectiveOrigin = C.ox + 'px ' + oy.toFixed(2) + 'px';
 
-    /* a pulse runs from the deepest layer (01) to the front (05), twice per hold */
-    var inHold = t >= MOVE_END && t < HOLD_END, u = frac(hp * 2);
-    var pulseA = inHold && !reduce ? Math.sin(Math.PI * u) : 0;
-    var sigP = lerp(4.5 + SIG0, SIG0 - 0.4, u);
-    var anyFocus = Math.max.apply(null, focus);
-
-    for (s = 0; s < 5; s++) {
-      var P = plates[s], am = a[s], sig = (s + SIG0) - 0.38 * focus[s];
-      var tx = am * sig * C.dx + (1 - am) * s * 2.2;
-      var ty = -(am * sig * C.dy) - (1 - am) * s * 2.2;
-      var tz = -(am * sig * C.dz) - (1 - am) * s * 0.5;
-      P.el.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,' + tz.toFixed(2) + 'px) rotateY(' + th.toFixed(4) + 'rad)';
-      var lit = pulseA * Math.max(0, 1 - Math.abs(sigP - (s + SIG0)) / 0.75) * (anyFocus > 0.05 ? 0.7 : 1);
-      var g = Math.max(lit, focus[s]);
-      P.el.style.borderColor = 'rgba(' + Math.round(lerp(246, 253, g)) + ',' + Math.round(lerp(239, 127, g)) + ',' + Math.round(lerp(228, 45, g)) + ',' + lerp(0.3, 1, g).toFixed(3) + ')';
-      P.el.style.boxShadow = g > 0.01 ? '0 0 ' + (36 * g).toFixed(1) + 'px rgba(253,127,45,' + (0.34 * g).toFixed(3) + '), inset 0 0 ' + (46 * g).toFixed(1) + 'px rgba(253,127,45,' + (0.12 * g).toFixed(3) + ')' : 'none';
-      P.el.style.opacity = (1 - 0.22 * anyFocus * (1 - g)).toFixed(3);
-      P.row.style.opacity = lerp(0.88, 1, g).toFixed(3);
+    var sxs = [-1, 1, 1, -1], sys = [-1, -1, 1, 1], pts = '';
+    for (var k = 0; k < 4; k++) {
+      var p0 = corner(0, sxs[k], sys[k]), p1 = corner(5.6 * a, sxs[k], sys[k]), r = rails[k];
+      r.line.setAttribute('x1', p0[0].toFixed(2)); r.line.setAttribute('y1', p0[1].toFixed(2));
+      r.line.setAttribute('x2', p1[0].toFixed(2)); r.line.setAttribute('y2', p1[1].toFixed(2));
+      r.g.setAttribute('x1', p0[0].toFixed(2)); r.g.setAttribute('y1', p0[1].toFixed(2));
+      r.g.setAttribute('x2', (p1[0] + 0.01).toFixed(2)); r.g.setAttribute('y2', (p1[1] + 0.01).toFixed(2));
+      r.line.setAttribute('opacity', (0.7 * a).toFixed(3));
+      pts += p0[0].toFixed(2) + ',' + p0[1].toFixed(2) + ' ';
     }
-
-    /* dashed guides run from the front layer's corners to the vanishing point */
-    var vp = [C.ox + C.p * C.dx / C.dz, oy - C.p * C.dy / C.dz];
-    var fs = SIG0 - 0.38 * focus[0], sx = [-1, 1, 1, -1], sy = [-1, -1, 1, 1];
-    for (var i = 0; i < 4; i++) {
-      var c = corner(fs, a[0], th, sx[i], sy[i], oy);
-      guides[i].setAttribute('x1', c[0].toFixed(2)); guides[i].setAttribute('y1', c[1].toFixed(2));
-      guides[i].setAttribute('x2', vp[0].toFixed(2)); guides[i].setAttribute('y2', vp[1].toFixed(2));
-      guides[i].setAttribute('opacity', (G * 0.8).toFixed(3));
-    }
-    vpDot.setAttribute('cx', vp[0].toFixed(2)); vpDot.setAttribute('cy', vp[1].toFixed(2)); vpDot.setAttribute('opacity', G.toFixed(3));
-    vpRing.setAttribute('cx', vp[0].toFixed(2)); vpRing.setAttribute('cy', vp[1].toFixed(2));
-    vpRing.setAttribute('r', (9 + 3 * Math.sin(2 * Math.PI * hp * 2)).toFixed(2)); vpRing.setAttribute('opacity', (G * 0.8).toFixed(3));
-    vpLabel.setAttribute('x', (vp[0] - 16).toFixed(2)); vpLabel.setAttribute('y', (vp[1] + 3).toFixed(2)); vpLabel.setAttribute('opacity', G.toFixed(3));
-    ghost.setAttribute('opacity', (E * 0.55).toFixed(3));
-
-    var pp = corner(sigP, 1, TH, -1, -1, oy);
-    pulse.setAttribute('cx', pp[0].toFixed(2)); pulse.setAttribute('cy', pp[1].toFixed(2)); pulse.setAttribute('opacity', (pulseA * G).toFixed(3));
-    halo.setAttribute('cx', pp[0].toFixed(2)); halo.setAttribute('cy', pp[1].toFixed(2)); halo.setAttribute('opacity', (pulseA * G).toFixed(3));
+    slot0.setAttribute('points', pts);
+    slot0.setAttribute('opacity', (0.5 * a).toFixed(3));
   }
 
-  /* live playback: play the move once, then stay inside the hold */
-  var tLive = 0, running = false, seeking = false, inView = false, raf = 0, last = 0;
+  /* the clip: open, five advances, close. A pure function of t. */
+  function clipState(t) {
+    var a = ease(clamp(t / 1.7)) * (1 - ease(clamp((t - HOLD_END) / 1.3))), pos = 0;
+    if (t >= MOVE_END) {
+      var q = Math.min(t, HOLD_END) - MOVE_END, len = HOLD / N, j = Math.min(N, Math.floor(q / len + 1e-9));
+      pos = Math.min(N, j + ease(clamp((q - j * len) / 0.56)));
+    }
+    return { a: a, pos: pos, G: clamp((t - 0.9) / 0.6) * (1 - clamp((t - HOLD_END) / 0.5)) };
+  }
+
+  /* ---------------- live state ---------------- */
+  var mq = window.matchMedia('(min-width: 1001px)'), mode = 'none';   /* 'deck' on desktop, 'swipe' on phones */
+  var activeIdx = -1, target = 0, pos = 0, vel = 0;
+  var tLive = 0, tClip = (reduce && !RENDER) ? 4.4 : 0, seeking = false, inView = false, running = false, raf = 0, last = 0;
+  var auto = !reduce && !RENDER, autoT = 0, paused = false, holdT = 0;
+  var SPRING_K = 62, SPRING_D = 13.5;   /* one step takes about 0.7 s and lands without a bounce */
+  var parTX = 0, parTY = 0;
+
+  function dwell() { return mode === 'swipe' ? DWELL + 1.3 : DWELL; }
+  function redraw() {
+    if (seeking || RENDER) { var st = clipState(tClip); draw(st.pos, st.a, st.G, tClip); return; }
+    if (reduce) { draw(target, 1, 0, 0); return; }
+    var op = clipState(Math.min(tLive, MOVE_END));
+    draw(pos, op.a, tLive >= MOVE_END ? 1 : op.G, tLive);
+  }
+
+  function showProgress() {
+    var p = (auto && !reduce) ? Math.min(1, autoT / dwell()) : 1;
+    steps.forEach(function (li, k) { li.style.setProperty('--p', k === activeIdx ? p.toFixed(3) : '0'); });
+    if (activeIdx >= 0 && dotBtns[activeIdx]) dotBtns[activeIdx].style.setProperty('--p', p.toFixed(3));
+  }
+
   function tick(now) {
     raf = 0;
     if (!running) return;
     var dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
-    tLive += dt;
     last = now;
-    tPhase = tLive < MOVE_END ? tLive : MOVE_END + ((tLive - MOVE_END) % HOLD);
-    /* phone: once the layers have opened, step through the five approaches on their own
-       until the visitor swipes or taps, then leave the pace to them */
-    if (auto && mode === 'swipe' && tLive > MOVE_END) {
-      autoT += dt;
-      if (autoT >= STEP_SEC) { autoT = 0; goTo(activeIdx + 1); }
-    }
-    /* desktop: while nobody is scrolling or pointing at a row, light the layers one after another.
-       The page itself never moves; scrolling or hovering hands control straight back. */
-    if (auto && mode === 'scroll' && tLive > MOVE_END) {
-      idleT += dt;
-      if (hover < 0 && idleT > IDLE_SEC) {
-        cycleT += dt;
-        if (cycleT >= DESK_STEP) { cycleT = 0; setActive((activeIdx + 1) % 5); }
+    tLive += dt;
+    var open = tLive >= MOVE_END - 0.1;
+    /* advance on its own while nobody is steering */
+    if (auto && open && !paused) {
+      if (holdT > 0) holdT -= dt;
+      else {
+        autoT += dt;
+        if (autoT >= dwell()) { autoT = 0; goTo(activeIdx + 1); }
       }
     }
+    /* the deck position follows its target on a spring, in small steps so it is the same at any frame rate */
+    var n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n, goal = open ? target : 0;
+    for (var j = 0; j < n; j++) { vel += (SPRING_K * (goal - pos) - SPRING_D * vel) * h; pos += vel * h; }
+    if (Math.abs(goal - pos) < 0.0006 && Math.abs(vel) < 0.002) { pos = goal; vel = 0; }
+    parX += (parTX - parX) * Math.min(1, dt * 6); parY += (parTY - parY) * Math.min(1, dt * 6);
     showProgress();
-    for (var s = 0; s < 5; s++) {
-      var d = (s === activeSlot ? 1 : 0) - focus[s];
-      focus[s] = Math.abs(d) > 0.002 ? focus[s] + d * 0.14 : focus[s] + d;
-    }
-    draw(tPhase);
+    redraw();
     raf = requestAnimationFrame(tick);
   }
   function run() {
@@ -1492,111 +1526,126 @@ html.clip-diagram .clipsig{grid-column:1 / -1;grid-row:3;margin-top:22px}
     if (running && !raf) raf = requestAnimationFrame(tick);
   }
 
-  /* the layer for the approach being read steps forward and lights up.
-     Desktop: the row nearest the middle of the screen (or under the pointer).
-     Phone: the card you have swiped to. */
-  var mq = window.matchMedia('(min-width: 1001px)'), mode = 'none', hover = -1, ticking = false;
+  /* ---------------- choosing a step ---------------- */
   var dots = document.createElement('div');
   dots.className = 'steps__dots';
   var dotBtns = steps.map(function (li, k) {
     var b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', 'Show approach ' + (k + 1) + ' of 5');
-    b.addEventListener('click', function () { takeOver(); goTo(k); });
+    b.addEventListener('click', function () { userChose(); goTo(k); });
     dots.appendChild(b);
     return b;
   });
   list.parentNode.insertBefore(dots, list.nextSibling);
 
-  var STEP_SEC = 5, auto = !reduce && !RENDER, autoT = 0;
-  var IDLE_SEC = 2, DESK_STEP = 2.8, idleT = 0, cycleT = 0;
-  function takeOver() { auto = false; showProgress(); }
-  function showProgress() {
-    if (activeIdx < 0) return;
-    var p = (auto && mode === 'swipe') ? Math.min(1, autoT / STEP_SEC) : 1;
-    dotBtns[activeIdx].style.setProperty('--p', p.toFixed(3));
-  }
-  /* bring approach k forward: slide the cards on a phone, scroll to its row on desktop */
-  function goTo(k) {
-    k = ((k % 5) + 5) % 5;
-    var r = steps[k].getBoundingClientRect();
-    if (mode === 'swipe') {
-      var lr = list.getBoundingClientRect();
-      list.scrollTo({ left: list.scrollLeft + (r.left + r.width / 2) - (lr.left + lr.width / 2), behavior: reduce ? 'auto' : 'smooth' });
-    } else if (mode === 'scroll') {
-      window.scrollTo({ top: window.scrollY + (r.top + r.bottom) / 2 - window.innerHeight * 0.45, behavior: reduce ? 'auto' : 'smooth' });
-    }
-  }
-  /* the stack itself is a control: tap a layer's title to go to it, tap anywhere else for the next one */
-  host.addEventListener('click', function (ev) {
-    if (mode === 'none') return;
-    if (mode === 'swipe') takeOver();
-    idleT = 0; cycleT = 0;
-    var hit = -1;
-    plates.forEach(function (P) {
-      var r = P.row.getBoundingClientRect();
-      if (ev.clientX >= r.left - 14 && ev.clientX <= r.right + 14 && ev.clientY >= r.top - 10 && ev.clientY <= r.bottom + 10) hit = P.n;
+  /* each title becomes a real button, so the stepper works from the keyboard too */
+  steps.forEach(function (li, k) {
+    var h = li.querySelector('h3'), b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = h.textContent;
+    h.textContent = '';
+    h.appendChild(b);
+    li.addEventListener('click', function (ev) {
+      if (mode !== 'deck' || ev.target.closest('a')) return;
+      userChose(); goTo(k);
     });
-    goTo(hit >= 0 ? hit : activeIdx + 1);
-  });
-  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (type) {
-    list.addEventListener(type, takeOver, { passive: true });
   });
 
   function setActive(i) {
     if (i === activeIdx) return;
-    autoT = 0;
+    /* take the shortest way round, so going from 05 to 01 is one step forward */
+    var cur = ((target % N) + N) % N, diff = (((i - cur) % N) + N) % N;
+    if (diff > N / 2) diff -= N;
+    target += diff;
     activeIdx = i;
-    activeSlot = i < 0 ? -1 : 4 - i;
-    steps.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
-    dotBtns.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
-    if (reduce && !seeking) { for (var s = 0; s < 5; s++) focus[s] = s === activeSlot ? 1 : 0; draw(tPhase); }
-  }
-  function pick() {
-    ticking = false;
-    if (mode === 'none') return;
-    if (mode === 'scroll' && hover >= 0) { setActive(hover); return; }
-    var lr = list.getBoundingClientRect();
-    var mid = mode === 'scroll' ? window.innerHeight * 0.45 : lr.left + lr.width / 2, best = 0, bd = 1e9;
+    autoT = 0;
     steps.forEach(function (li, k) {
-      var r = li.getBoundingClientRect();
-      var d = Math.abs((mode === 'scroll' ? (r.top + r.bottom) / 2 : (r.left + r.right) / 2) - mid);
-      if (d < bd) { bd = d; best = k; }
+      li.classList.toggle('is-active', k === i);
+      var b = li.querySelector('h3 button');
+      if (b) b.setAttribute('aria-current', k === i ? 'step' : 'false');
     });
+    dotBtns.forEach(function (b, k) { b.classList.toggle('is-on', k === i); });
+    showProgress();
+    if (reduce || RENDER) { pos = target; vel = 0; if (!seeking) redraw(); }
+  }
+  /* bring approach k to the front: on a phone the cards under the deck slide, and the deck follows them */
+  function goTo(k) {
+    k = ((k % N) + N) % N;
+    if (mode === 'swipe') {
+      var lr = list.getBoundingClientRect(), r = steps[k].getBoundingClientRect();
+      list.scrollTo({ left: list.scrollLeft + (r.left + r.width / 2) - (lr.left + lr.width / 2), behavior: reduce ? 'auto' : 'smooth' });
+    } else if (mode === 'deck') setActive(k);
+  }
+  function userChose() {
+    if (mode === 'swipe') auto = false;      /* on a phone, the first touch hands the pace to the visitor for good */
+    else holdT = 6;                          /* on desktop, wait a while before carrying on */
+    autoT = 0;
+    showProgress();
+  }
+  var ticking = false;
+  function pickFromCarousel() {
+    ticking = false;
+    if (mode !== 'swipe') return;
+    var lr = list.getBoundingClientRect(), mid = lr.left + lr.width / 2, best = 0, bd = 1e9;
+    steps.forEach(function (li, k) { var r = li.getBoundingClientRect(), d = Math.abs((r.left + r.right) / 2 - mid); if (d < bd) { bd = d; best = k; } });
     setActive(best);
   }
-  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }
-  function relink() {
-    mode = RENDER ? 'none' : (mq.matches ? 'scroll' : 'swipe');
-    ways.classList.toggle('is-linked', mode === 'scroll');
-    if (mode === 'none') { hover = -1; setActive(-1); } else pick();
-  }
-  steps.forEach(function (li, k) {
-    li.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'touch') { hover = k; pick(); } });
-    li.addEventListener('pointerleave', function () { hover = -1; idleT = 0; cycleT = 0; });
-    li.addEventListener('focusin', function () { hover = k; pick(); });
-    li.addEventListener('focusout', function () { hover = -1; pick(); });
+  list.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(pickFromCarousel); } }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (type) {
+    list.addEventListener(type, function () { if (mode === 'swipe') userChose(); }, { passive: true });
   });
-  window.addEventListener('scroll', function () { idleT = 0; cycleT = 0; queue(); }, { passive: true });
-  list.addEventListener('scroll', queue, { passive: true });
+  /* the deck is a control too: the front card means "next", any other card means "this one" */
+  host.addEventListener('click', function (ev) {
+    if (mode === 'none') return;
+    userChose();
+    var el = ev.target.closest('.dcard'), hit = -1;
+    cards.forEach(function (c) { if (c.el === el) hit = c.i; });
+    goTo(hit < 0 || hit === activeIdx ? activeIdx + 1 : hit);
+  });
+  /* desktop: pause while the pointer is over the section, and let the deck lean toward the pointer */
+  ways.addEventListener('pointerenter', function (ev) { if (ev.pointerType !== 'touch') paused = true; });
+  ways.addEventListener('pointerleave', function () { paused = false; parTX = 0; parTY = 0; });
+  ways.addEventListener('pointermove', function (ev) {
+    if (ev.pointerType === 'touch' || reduce) return;
+    var r = host.getBoundingClientRect();
+    parTX = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / r.width)) * 18;
+    parTY = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / r.height)) * 12;
+  }, { passive: true });
+
+  function measure() {
+    /* the shared detail area is as tall as the longest description, so nothing jumps when the step changes */
+    var hMax = 0;
+    steps.forEach(function (li) { var d = li.querySelector('.step__detail'); if (d) hMax = Math.max(hMax, d.scrollHeight); });
+    if (hMax) list.style.setProperty('--detail-h', (hMax + 8) + 'px');
+  }
+  function relink() {
+    mode = RENDER ? 'none' : (mq.matches ? 'deck' : 'swipe');
+    measure();
+    if (mode === 'none') return;
+    if (activeIdx < 0) setActive(0);
+    if (mode === 'swipe') pickFromCarousel();
+  }
   window.addEventListener('resize', relink);
   if (mq.addEventListener) mq.addEventListener('change', relink);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
   /* one seek for the whole Approach section */
   var prevSeek = window.seek, prevPlay = window.play;
   window.seek = function (seconds) {
     var out = prevSeek ? prevSeek(seconds) : seconds;
     seeking = true; run();
-    for (var s = 0; s < 5; s++) focus[s] = 0;
-    tPhase = ((Number(seconds) % DUR) + DUR) % DUR;
-    draw(tPhase);
+    parX = parY = parTX = parTY = 0;
+    tClip = ((Number(seconds) % DUR) + DUR) % DUR;
+    redraw();
     return out;
   };
   window.play = function () {
     if (prevPlay) prevPlay();
     seeking = false;
-    tLive = tPhase < HOLD_END ? tPhase : 0;
+    tLive = Math.max(tLive, MOVE_END);
     run();
+    if (reduce) redraw();
   };
 
   layout();
