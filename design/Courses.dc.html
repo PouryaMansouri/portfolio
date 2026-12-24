@@ -16,115 +16,103 @@ body{margin:0;background:#F6EFE4}
 a{color:var(--acc)}a:hover{color:var(--acc2)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
-.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease !important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease}
 .press:active{transform:scale(.97)}
-.stage{height:580px}.fit{scale:1}
-@media (max-width:1100px){.fit{scale:.7}.stage{height:440px}}
-@media (max-width:620px){.fit{scale:.38}.stage{height:290px}}
-@keyframes mail{from{transform:translateX(0)}to{transform:translateX(100%)}}
-@keyframes spin{to{rotate:360deg}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:no-preference){
-.mail{animation:mail 2s linear infinite}
-.spin{animation:spin 2.6s linear infinite}
-.in{animation:rise .6s cubic-bezier(.23,1,.32,1) both}
-.in2{animation:rise .6s cubic-bezier(.23,1,.32,1) 70ms both}
-}
+.mono{font-family:'Geist Mono',monospace}
+.kick{font-family:'Geist Mono',monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+.stage{position:relative;aspect-ratio:4/3;max-height:660px;width:100%;overflow:hidden;background:#17100C;border-radius:14px;perspective:1600px}
+.scene{position:absolute;inset:0;will-change:transform}
+.loopbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#FD7F2D;transform-origin:left;transform:scaleX(0)}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes loop{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){.flow{animation:flow 1s linear infinite}.loopbar{animation:loop 9s linear infinite}}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none !important}}
+.navbtn{display:none}
+.xcode{margin:0;padding:14px 0;background:#17100C;border-radius:10px;overflow-x:auto;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.65;color:#F6EFE4}
+.xcode div{padding:0 16px;white-space:pre;border-left:3px solid transparent;min-height:1.65em}
+.xcode .hi{background:rgba(253,127,45,.2);border-left-color:#FD7F2D}
+.xtab{width:100%;border-collapse:collapse;font-size:15px}
+.xtab th{text-align:left;padding:8px 10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line2)}
+.xtab td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.xtab tr.hi td{background:rgba(253,127,45,.14);font-weight:600}
+.xcap{margin:10px 0 0;font-size:14.5px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.player:focus-visible{outline:1px dashed var(--line2);outline-offset:10px}
+@media (max-width:620px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{aspect-ratio:1/.92}.cap{font-size:18px !important}}
+@media (max-width:980px){.navbtn{display:flex}.navlist{display:none}.navlist.open{display:block}.side{max-width:none !important}}
 </style>
 </helmet>
 <div class="light" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
 <header style="border-bottom:1px solid var(--line)">
-<div style="max-width:1440px; margin:0 auto; padding:10px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px">
-<a href="Main.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase"><span aria-hidden="true">←</span> Pourya Mansouri</a>
+<div style="max-width:1480px; margin:0 auto; padding:10px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px">
+<a href="Main.dc.html" class="kick" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none"><span aria-hidden="true">←</span> Pourya Mansouri</a>
 <div style="font-size:20px; font-weight:600; letter-spacing:-.01em">Platform, visualized</div>
-<div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ doneLabel }}</div>
+<div style="display:flex; align-items:center; gap:12px"><div aria-hidden="true" style="width:120px; height:6px; border-radius:3px; background:var(--line)"><div style="height:6px; border-radius:3px; background:#FD7F2D; width:{{ donePct }}"></div></div><div class="mono" style="font-size:13px; color:var(--mute)">{{ doneLabel }}</div></div>
 </div>
 </header>
-<div style="max-width:1440px; margin:0 auto; padding:24px 28px 72px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:28px 36px">
+<div style="max-width:1480px; margin:0 auto; padding:22px 28px 72px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:24px 32px">
 
-<nav aria-label="Lessons" style="flex:1 1 250px; max-width:300px; min-width:0">
-<p style="margin:0 0 18px; font-size:15.5px; color:var(--mute)">Sixteen short animated lessons on how large systems stay up. Four steps each, about two minutes.</p>
+<nav class="side" aria-label="Lessons" style="flex:1 1 236px; max-width:264px; min-width:0">
+<button class="press navbtn" onClick="{{ toggleNav }}" aria-expanded="{{ navOpen }}" style="align-items:center; justify-content:space-between; width:100%; min-height:48px; padding:0 14px; border:1px solid var(--line2); border-radius:10px; background:var(--card); font-weight:600">All 16 lessons <span aria-hidden="true">{{ navIcon }}</span></button>
+<div class="{{ navClass }}">
+<p style="margin:0 0 16px; font-size:15px; color:var(--mute)">Sixteen animated lessons on how large systems stay up. Four steps each.</p>
 <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="8">
-<div style="margin-bottom:16px">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); padding:0 0 6px">{{ t.n }} · {{ t.name }}</div>
+<div style="margin-bottom:14px">
+<div class="kick" style="color:var(--mute); padding:0 0 5px; font-size:11.5px">{{ t.n }} · {{ t.name }}</div>
 <sc-for list="{{ t.lessons }}" as="l" hint-placeholder-count="2">
-<button class="press" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="display:flex; align-items:center; gap:10px; width:100%; min-height:46px; margin-bottom:4px; padding:6px 10px; border:0; border-left:4px solid {{ l.edge }}; background:{{ l.bg }}; color:{{ l.ink }}; text-align:left; font-size:15.5px; font-weight:{{ l.weight }}"><span style="font-family:'Geist Mono',monospace; font-size:12.5px; color:{{ l.numInk }}">{{ l.num }}</span><span style="flex:1 1 auto; min-width:0">{{ l.title }}</span><span aria-hidden="true" style="flex:0 0 14px; height:14px; border-radius:50%; box-sizing:border-box; border:2px solid {{ l.dotEdge }}; background:{{ l.dot }}"></span></button>
+<button class="press" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="display:flex; align-items:center; gap:10px; width:100%; min-height:44px; margin-bottom:3px; padding:6px 10px; border:0; border-radius:8px; border-left:4px solid {{ l.edge }}; background:{{ l.bg }}; color:{{ l.ink }}; text-align:left; font-size:15px; font-weight:{{ l.weight }}"><span class="mono" style="font-size:12px; color:{{ l.numInk }}">{{ l.num }}</span><span style="flex:1 1 auto; min-width:0">{{ l.title }}</span><span aria-hidden="true" style="flex:0 0 13px; height:13px; border-radius:50%; box-sizing:border-box; border:2px solid {{ l.dotEdge }}; background:{{ l.dot }}"></span></button>
 </sc-for>
 </div>
 </sc-for>
+</div>
 </nav>
 
-<main ref="{{ playerRef }}" tabIndex="0" onKeyDown="{{ onKey }}" aria-label="Lesson player" style="flex:999 1 640px; min-width:0; outline-offset:8px">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">{{ crumb }}</div>
-<h1 ref="{{ titleRef }}" style="margin:8px 0 0; font-size:clamp(34px,4.2vw,58px); line-height:1.02; letter-spacing:-.035em; font-weight:600; text-wrap:balance">{{ lessonTitle }}</h1>
-<div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; font-size:15.5px; color:var(--mute)"><span>4 steps · about 2 minutes</span><a href="{{ seenHref }}" style="display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:none">Where it mattered: {{ seenLabel }} →</a></div>
-<div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 24px">
+<main class="player" ref="{{ playerRef }}" tabIndex="0" onKeyDown="{{ onKey }}" aria-label="Lesson player" style="flex:999 1 660px; min-width:0">
+<div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 28px">
+<div style="flex:1 1 420px; min-width:0">
+<div class="kick" style="color:var(--acc)">{{ crumb }}</div>
+<h1 ref="{{ titleRef }}" style="margin:6px 0 0; font-size:clamp(32px,3.6vw,50px); line-height:1.04; letter-spacing:-.035em; font-weight:600; text-wrap:balance">{{ lessonTitle }}</h1>
+<p style="margin:8px 0 0; max-width:640px; font-size:17.5px; color:var(--ink2)">{{ lessonSum }}</p>
+</div>
+<a href="{{ seenHref }}" style="display:inline-flex; align-items:center; min-height:44px; font-size:15.5px; font-weight:600; text-decoration:none">Where it mattered: {{ seenLabel }} →</a>
+</div>
+<div style="margin-top:16px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 24px">
 
-<div style="flex:1.7 1 520px; min-width:0">
-<div class="stage dark" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="position:relative; perspective:2200px; overflow:hidden; background:#150D09">
-<div class="fit" style="position:absolute; left:50%; top:55%; width:0; height:0; transform-style:preserve-3d">
-<div ref="{{ stackRef }}" style="transform-style:preserve-3d; transform:rotateX(50deg) rotateZ(-24deg); will-change:transform">
-<div style="position:absolute; left:0; top:0; transform-style:preserve-3d; transform:translate3d(0,42px,0)">
-<div aria-hidden="true" style="position:absolute; left:-450px; top:-265px; width:900px; height:450px; background:linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 50px 50px; transform:translateZ(-2px)"></div>
-<sc-for list="{{ edges }}" as="e" hint-placeholder-count="13">
-<div aria-hidden="true" style="position:absolute; left:{{ e.x }}; top:{{ e.y }}; width:{{ e.len }}; height:14px; transform-origin:0 50%; transform:{{ e.tf }}; transform-style:preserve-3d; background:{{ e.bg }}; transition:background-color .3s ease">
-<div class="mail" style="position:absolute; left:0; top:0; width:100%; height:14px; transform-style:preserve-3d; opacity:{{ e.dots }}; animation-duration:{{ e.dur }}; transition:opacity .3s ease {{ e.delay }}"><span style="position:absolute; left:-12px; top:-2px; width:24px; height:17px; box-sizing:border-box; border:1px solid #120B08; background:linear-gradient(135deg, transparent 45%, #FD7F2D 45% 55%, transparent 55%), linear-gradient(45deg, transparent 45%, #FD7F2D 45% 55%, transparent 55%), #F6EFE4; transform:translateZ(9px)"></span></div>
-<div class="mail" style="position:absolute; left:0; top:0; width:100%; height:14px; transform-style:preserve-3d; opacity:{{ e.dots }}; animation-duration:{{ e.dur }}; animation-delay:{{ e.half }}; transition:opacity .3s ease {{ e.delay }}"><span style="position:absolute; left:-12px; top:-2px; width:24px; height:17px; box-sizing:border-box; border:1px solid #120B08; background:linear-gradient(135deg, transparent 45%, #FD7F2D 45% 55%, transparent 55%), linear-gradient(45deg, transparent 45%, #FD7F2D 45% 55%, transparent 55%), #F6EFE4; transform:translateZ(9px)"></span></div>
-</div>
-</sc-for>
-<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="11">
-<div style="position:absolute; left:0; top:0; transform-style:preserve-3d; transform:{{ n.tf }}; transition:transform .45s cubic-bezier(.23,1,.32,1) {{ n.delay }}">
-<sc-for list="{{ n.parts }}" as="b" hint-placeholder-count="4">
-<div class="{{ b.cls }}" aria-hidden="true" style="position:absolute; left:{{ b.x }}; top:{{ b.y }}; width:{{ b.w }}; height:{{ b.h }}; transform-style:preserve-3d; transform:translateZ({{ b.z }})">
-<div style="position:absolute; left:0; top:100%; width:100%; height:{{ b.d }}; transform-origin:top; transform:rotateX(-90deg); background:{{ b.front }}; transition:background-color .3s ease"></div>
-<div style="position:absolute; left:0; top:0; width:{{ b.d }}; height:100%; transform-origin:left; transform:rotateY(90deg); background:{{ b.side }}; transition:background-color .3s ease"></div>
-<div style="position:absolute; inset:0; border-radius:{{ b.r }}; background:{{ b.top }}; transition:background-color .3s ease"></div>
-</div>
-</sc-for>
-<div style="position:absolute; left:{{ n.lx }}; top:{{ n.ly }}; width:0; height:0; transform-style:preserve-3d; transform:translateZ({{ n.lz }}) rotateZ(24deg) rotateX(-50deg)">
-<div style="position:absolute; left:-70px; bottom:0; width:140px; text-align:center"><span style="display:inline-block; padding:3px 9px; background:{{ n.tagBg }}; color:{{ n.tagInk }}; border:1px solid {{ n.tagEdge }}; font-family:'Geist Mono',monospace; font-size:14px; font-weight:500; white-space:nowrap; transition:background-color .3s ease, color .3s ease">{{ n.name }}</span></div>
-</div>
-</div>
-</sc-for>
-<div aria-hidden="true" style="position:absolute; left:{{ badge.x }}; top:{{ badge.y }}; width:0; height:0; transform-style:preserve-3d; transform:translateZ({{ badge.z }}) rotateZ(24deg) rotateX(-50deg); opacity:{{ badge.o }}; transition:opacity .2s ease">
-<div ref="{{ badgeRef }}" style="position:absolute; left:-110px; bottom:0; width:220px; text-align:center"><span style="display:inline-block; padding:7px 14px; background:#F6EFE4; color:#120B08; font-weight:600; font-size:16px; white-space:nowrap; box-shadow:0 8px 22px rgba(0,0,0,.45); border-bottom:3px solid #FD7F2D">{{ badge.text }}</span></div>
-</div>
-</div>
-</div>
-</div>
+<div style="flex:1.8 1 520px; min-width:0">
+<div class="stage" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}">
+<div class="scene" ref="{{ sceneRef }}"></div>
 <div style="position:absolute; left:20px; right:20px; top:16px; pointer-events:none">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FFC08F">{{ stageStep }}</div>
-<div ref="{{ capRef }}" style="margin-top:4px; font-size:26px; font-weight:600; letter-spacing:-.015em; line-height:1.15; color:#F6EFE4">{{ cur.title }}</div>
+<div class="kick" style="color:#FFC08F">{{ stageStep }}</div>
+<div class="cap" ref="{{ capRef }}" style="margin-top:3px; font-size:24px; font-weight:600; letter-spacing:-.015em; line-height:1.15; color:#F6EFE4">{{ cur.title }}</div>
 </div>
-<div style="position:absolute; left:20px; bottom:12px; font-family:'Geist Mono',monospace; font-size:12.5px; color:#B3A396; pointer-events:none">Letters are requests. Lit parts are doing the work.</div>
-<div ref="{{ coverRef }}" aria-hidden="true" style="position:absolute; inset:0; display:grid; place-items:center; padding:24px; background:#150D09; opacity:0; pointer-events:none">
-<div style="text-align:center"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FFC08F">{{ kicker }}</div><div style="margin-top:10px; font-size:clamp(30px,4.4vw,60px); font-weight:600; letter-spacing:-.03em; line-height:1.05; color:#F6EFE4">{{ lessonTitle }}</div></div>
+<div ref="{{ coverRef }}" aria-hidden="true" style="position:absolute; inset:0; display:grid; place-items:center; padding:24px; background:#17100C; opacity:0; pointer-events:none">
+<div style="text-align:center"><div class="kick" style="color:#FFC08F">{{ kicker }}</div><div style="margin-top:10px; font-size:clamp(28px,4.2vw,56px); font-weight:600; letter-spacing:-.03em; line-height:1.05; color:#F6EFE4">{{ lessonTitle }}</div></div>
 </div>
 </div>
-<div aria-hidden="true" style="height:4px; background:var(--line)"><div ref="{{ barRef }}" style="height:4px; background:#FD7F2D; transform-origin:left; transform:scaleX(0)"></div></div>
-<div style="margin-top:12px; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px">
+<div class="chips" style="margin-top:12px">
 <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
-<button class="press" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-height:74px; padding:10px 12px; border:1px solid {{ c.edge }}; background:{{ c.bg }}; color:{{ c.ink }}; text-align:left"><span style="font-family:'Geist Mono',monospace; font-size:12.5px">{{ c.n }}</span><span style="font-size:15px; font-weight:600; line-height:1.2">{{ c.title }}</span></button>
+<button class="press" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:70px; padding:10px 12px; border:1px solid {{ c.edge }}; border-radius:10px; background:{{ c.bg }}; color:{{ c.ink }}; text-align:left"><span class="mono" style="font-size:12px">{{ c.n }}</span><span style="font-size:14.5px; font-weight:600; line-height:1.2">{{ c.title }}</span></button>
 </sc-for>
 </div>
 <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center">
-<button class="press" onClick="{{ back }}" disabled="{{ atStart }}" style="flex:0 1 96px; min-height:50px; border:1px solid var(--line2); background:transparent; font-weight:500">Back</button>
-<button class="press" onClick="{{ togglePlay }}" aria-pressed="{{ playOn }}" style="flex:0 1 110px; min-height:50px; border:1px solid var(--line2); background:transparent; font-weight:500">{{ playLabel }}</button>
-<button class="press" onClick="{{ next }}" style="flex:1 1 220px; min-height:50px; padding:0 16px; border:0; background:#FD7F2D; color:#120B08; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ nextLabel }}</button>
+<button class="press" onClick="{{ back }}" disabled="{{ atStart }}" style="flex:0 1 96px; min-height:50px; border:1px solid var(--line2); border-radius:10px; background:transparent; font-weight:500">Back</button>
+<button class="press" onClick="{{ togglePlay }}" aria-pressed="{{ playOn }}" style="flex:0 1 128px; min-height:50px; border:1px solid var(--line2); border-radius:10px; background:transparent; font-weight:500">{{ playLabel }}</button>
+<button class="press" onClick="{{ next }}" style="flex:1 1 220px; min-height:50px; padding:0 16px; border:0; border-radius:10px; background:#FD7F2D; color:#120B08; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ nextLabel }}</button>
 </div>
-<p style="margin:12px 0 0; font-size:14.5px; color:var(--mute)">Click the lesson, then use the arrow keys to step and Space to play. The map is a teaching model of a platform, not a diagram of any production system.</p>
+<p style="margin:12px 0 0; font-size:14.5px; color:var(--mute)">Each scene replays every nine seconds. Arrow keys step, Space plays the lesson. Scenes, code and numbers are teaching models, not diagrams or figures from a production system.</p>
 </div>
 
-<div aria-live="polite" style="flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:16px">
-<div ref="{{ panelRef }}" style="background:var(--card); border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; gap:16px">
-<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ stepLabel }}</span><span style="padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-family:'Geist Mono',monospace; font-size:12px; color:var(--acc2)">{{ cur.tag }}</span></div>
-<h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance">{{ cur.title }}</h2>
-<p style="margin:0; font-size:18.5px; min-height:118px">{{ cur.body }}</p>
-<div style="display:flex; align-items:flex-start; gap:12px; padding:16px 18px; background:rgba(253,127,45,.1); border:1px solid rgba(253,127,45,.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FD7F2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 20px; margin-top:3px"><path d="M10 2.5a5.5 5.5 0 0 0-3 10.1V14h6v-1.4a5.5 5.5 0 0 0-3-10.1zM7.5 17h5"/></svg><p style="margin:0; font-size:16px; min-height:76px"><strong style="font-weight:600">Insight.</strong> {{ cur.insight }}</p></div>
+<div aria-live="polite" style="flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:14px">
+<div ref="{{ panelRef }}" style="background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"><span class="mono" style="font-size:13px; color:var(--mute)">{{ stepLabel }}</span><span class="mono" style="padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-size:12px; color:var(--acc2)">{{ cur.tag }}</span></div>
+<h2 style="margin:0; font-size:27px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance">{{ cur.title }}</h2>
+<p style="margin:0; font-size:18px">{{ cur.body }}</p>
+<div ref="{{ extraRef }}"></div>
+<div style="display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-radius:10px; background:rgba(253,127,45,.1); border:1px solid rgba(253,127,45,.4)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FD7F2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 20px; margin-top:3px"><path d="M10 2.5a5.5 5.5 0 0 0-3 10.1V14h6v-1.4a5.5 5.5 0 0 0-3-10.1zM7.5 17h5"/></svg><p style="margin:0; font-size:16px"><strong style="font-weight:600">Insight.</strong> {{ cur.insight }}</p></div>
 </div>
 <sc-if value="{{ finished }}" hint-placeholder-val="{{ false }}">
-<div style="padding:20px 22px; background:var(--ink); color:var(--bg)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase">Lesson finished</div><div style="margin-top:6px; font-size:19px; font-weight:600">Up next: {{ nextTitle }}</div><button class="press" onClick="{{ goNext }}" style="margin-top:14px; min-height:48px; padding:0 20px; border:0; background:#FD7F2D; color:#120B08; font-weight:600">Start the next lesson →</button></div>
+<div style="padding:20px 22px; border-radius:14px; background:var(--ink); color:var(--bg)"><div class="kick">Lesson finished</div><div style="margin-top:6px; font-size:19px; font-weight:600">Up next: {{ nextTitle }}</div><button class="press" onClick="{{ goNext }}" style="margin-top:14px; min-height:48px; padding:0 20px; border:0; border-radius:10px; background:#FD7F2D; color:#120B08; font-weight:600">Start the next lesson →</button></div>
 </sc-if>
 </div>
 </div>
@@ -132,265 +120,766 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
 class Component extends DCLogic {
-  constructor(p) {
-    super(p);
+  constructor(props) {
+    super(props);
     this.TOURS = { M: ['MyIrancell tour', 'MyIrancell.dc.html'], G: ['GSM marketplace tour', 'GSM.dc.html'], W: ['World Cup tour', 'WorldCup.dc.html'] };
     this.TRACKS = ['Foundations', 'Services', 'Traffic', 'Concurrency', 'Memory', 'Data', 'Security', 'Operations'];
-    // lesson: [track, title, tour, steps]; step: [title, tag, body, insight, active nodes, flowing edges]
+    // ---------- scene engine: a small isometric drawing kit (SVG strings) ----------
+    const U = 26, KX = 0.866, KY = 0.5, TT = 9;
+    let bb = [0, 0, 0, 0], kf = '', uid = 0, kp = 'k', rc = 0;
+    const warn = [];
+    const fits = (spec, cap, what) => { (typeof spec === 'string' ? [[0, spec]] : spec).forEach((v) => { if (v[1].length > cap) warn.push(what + ' too long (' + v[1].length + '>' + Math.floor(cap) + '): ' + v[1]); }); };
+    const P = (x, y, z) => {
+      const sx = (x - y) * KX * U, sy = (x + y) * KY * U - (z || 0) * U;
+      if (sx < bb[0]) bb[0] = sx; if (sx > bb[2]) bb[2] = sx; if (sy < bb[1]) bb[1] = sy; if (sy > bb[3]) bb[3] = sy;
+      return [Math.round(sx * 10) / 10, Math.round(sy * 10) / 10];
+    };
+    const pts = (a) => a.map((p) => p[0] + ',' + p[1]).join(' ');
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // palettes: top, left face, right face, outline, ink
+    const PAL = {
+      slab: ['#EFE3D0', '#D6C4AA', '#C0AB8F', '#2B1B12', '#2B1B12'],
+      cream: ['#FBF4E8', '#E6D8C3', '#D0BFA6', '#2B1B12', '#2B1B12'],
+      hot: ['#FFA466', '#FD7F2D', '#D9601A', '#2B1B12', '#2B1B12'],
+      dark: ['#54402F', '#33251B', '#241912', '#0E0806', '#F6EFE4'],
+      bad: ['#F58A8D', '#E5565B', '#BE3D42', '#2B1B12', '#2B1B12'],
+      ok: ['#8BE3B8', '#4FC48F', '#379C6E', '#2B1B12', '#2B1B12'],
+      off: ['#8A7868', '#6B5B4E', '#574A3F', '#2B1B12', '#F6EFE4']
+    };
+    const INK = { '!': '#FD7F2D', '^': '#4FC48F', '`': '#F0666A', '~': '#9A8878' };
+    const pct = (t) => Math.max(0, Math.min(100, Math.round((t / TT) * 1000) / 10));
+    // visible only between t0 and t1 seconds of the loop; without motion, the end state shows
+    const fade = (t0, t1) => {
+      if (t0 <= 0 && t1 >= TT) return '';
+      const n = kp + uid++; let s = '';
+      s += t0 <= 0 ? '0%{opacity:1}' : '0%,' + pct(t0) + '%{opacity:0}' + pct(t0 + 0.3) + '%{opacity:1}';
+      s += t1 >= TT ? '100%{opacity:1}' : pct(t1 - 0.3) + '%{opacity:1}' + pct(t1) + '%,100%{opacity:0}';
+      kf += '@keyframes ' + n + '{' + s + '}';
+      return ' style="animation:' + n + ' ' + TT + 's linear infinite;opacity:' + (t1 >= TT ? 1 : 0) + '"';
+    };
+    const gOn = (o, s) => (o && o.on ? '<g' + fade(o.on[0], o.on[1]) + '>' + s + '</g>' : s);
+    const mL = (p) => 'matrix(.866,.5,0,1,' + p[0] + ',' + p[1] + ')';
+    const mR = (p) => 'matrix(.866,-.5,0,1,' + p[0] + ',' + p[1] + ')';
+    const mT = (p) => 'matrix(.866,.5,-.866,.5,' + p[0] + ',' + p[1] + ')';
+    // text that can change during the loop: 'text' or [[t, 'text'], ...]; first char may pick a colour
+    const txt = (spec, m, size, fill, o) => {
+      o = o || {};
+      const a = typeof spec === 'string' ? [[0, spec]] : spec;
+      return a.map((v, i) => {
+        let str = v[1], f = fill;
+        if (INK[str[0]]) { f = INK[str[0]]; str = str.slice(1); }
+        if (!str) return '';
+        return '<text transform="' + m + '" font-size="' + size + '" fill="' + f + '" font-weight="' + (o.w || 600) + '" text-anchor="' + (o.anchor || 'middle') + '" dominant-baseline="central" font-family="' + (o.mono ? "'Geist Mono',monospace" : "'Geist',sans-serif") + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#2B1B12" stroke-width="3" paint-order="stroke" stroke-linejoin="round"' : '') + (a.length > 1 || v[0] > 0 ? fade(v[0], i + 1 < a.length ? a[i + 1][0] : TT) : '') + '>' + esc(str) + '</text>';
+      }).join('');
+    };
+    const prism = (x, y, z, w, d, h, pal) => {
+      const c = PAL[pal];
+      const A = P(x, y, z + h), B = P(x + w, y, z + h), C = P(x + w, y + d, z + h), D = P(x, y + d, z + h), E = P(x, y + d, z), F = P(x + w, y + d, z), G = P(x + w, y, z);
+      return '<g stroke="' + c[3] + '" stroke-width="1.5" stroke-linejoin="round"><polygon points="' + pts([D, C, F, E]) + '" fill="' + c[1] + '"/><polygon points="' + pts([B, C, F, G]) + '" fill="' + c[2] + '"/><polygon points="' + pts([A, B, C, D]) + '" fill="' + c[0] + '"/></g>';
+    };
+    const fx = (o, draw) => ((o && o.fx) || []).map((f) => '<g' + fade(f[1], f[2]) + '>' + draw(f[0]) + '</g>').join('');
+    // a quad on a left-facing wall (the plane y = const)
+    const fq = (x0, x1, y, z0, z1, fill, stroke) => '<polygon points="' + pts([P(x0, y, z1), P(x1, y, z1), P(x1, y, z0), P(x0, y, z0)]) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="1.2"' : '') + '/>';
+    const item = (L, d, s, a, o) => ({ L: o && o.L != null ? o.L : L, d: o && o.d != null ? o.d : d, s: gOn(o, s), a: a });
+
+    // island: a labelled floor plate
+    const I = (x, y, w, d, label, side) => {
+      let s = prism(x, y, -0.8, w, d, 0.8, 'slab');
+      if (label) s += side === 'r' ? txt(label, mR(P(x + w, y + d / 2, -0.4)), 13.5, '#2B1B12', { w: 700 }) : txt(label, mL(P(x + w / 2, y + d, -0.4)), 13.5, '#2B1B12', { w: 700 });
+      return { L: 0, d: x + y + (w + d) / 2, s: s, x: x, y: y, cx: x + w / 2, cy: y + d / 2, a: [x + w / 2, y + d / 2, 0] };
+    };
+    // plain block; o.top / o.face / o.faceR are labels, o.fx recolours it for a while
+    const B = (x, y, z, w, d, h, pal, o) => {
+      o = o || {};
+      const ink = PAL[pal][4];
+      let s = prism(x, y, z, w, d, h, pal) + fx(o, (p) => prism(x, y, z, w, d, h, p));
+      if (o.top) s += txt(o.top, mT(P(x + w / 2, y + d / 2, z + h)), o.size || 12, ink, { w: 700 });
+      if (o.face) s += txt(o.face, mL(P(x + w / 2, y + d, z + h / 2)), o.size || 12, ink, { w: 700 });
+      if (o.faceR) s += txt(o.faceR, mR(P(x + w, y + d / 2, z + h / 2)), o.size || 12, ink, { w: 700 });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // server: name plate, two drive slots, status lights
+    const SV = (x, y, z, name, o) => {
+      o = o || {};
+      const w = 2.5, d = 2.2, h = 3.1, pal = o.pal || 'cream';
+      let s = prism(x, y, z, w, d, h, pal) + fx(o, (p) => prism(x, y, z, w, d, h, p));
+      s += txt(name, mL(P(x + w / 2, y + d, z + h - 0.55)), 12, PAL[pal][4], { w: 700 });
+      [1.55, 0.75].forEach((zz) => { s += fq(x + 0.25, x + w - 0.25, y + d, z + zz - 0.22, z + zz + 0.22, '#2B1B12'); const p = P(x + w - 0.5, y + d, z + zz); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.4" fill="' + (o.led || '#4FC48F') + '"/>'; });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // phone standing up, screen towards us: caption, big value, button
+    const PH = (x, y, z, cap, val, btn, o) => {
+      const w = 3.4, d = 0.4, h = 5.6;
+      let s = prism(x, y, z, w, d, h, 'dark') + fq(x + 0.16, x + w - 0.16, y + d, z + 0.45, z + h - 0.3, '#FFF7EC');
+      fits(cap, 15, 'phone cap'); fits(val, 10, 'phone val');
+      s += txt(cap, mL(P(x + w / 2, y + d, z + h - 1)), 10.5, '#65584D', { w: 600 });
+      s += txt(val, mL(P(x + w / 2, y + d, z + h - 1.85)), 15, '#120B08', { w: 700 });
+      if (btn) s += fq(x + 0.4, x + w - 0.4, y + d, z + 0.95, z + 1.75, '#FD7F2D', '#2B1B12') + txt(btn, mL(P(x + w / 2, y + d, z + 1.35)), 10.5, '#120B08', { w: 700 });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // board: an upright dark screen with a title and lines of text
+    const BD = (x, y, z, w, h, title, lines, o) => {
+      const d = 0.35;
+      let s = prism(x, y, z, w, d, h, 'dark') + fq(x + 0.14, x + w - 0.14, y + d, z + 0.14, z + h - 0.14, '#160E0A', '#6B5644');
+      if (title) fits(title, ((w - 0.84) * U) / 6.9, 'title');
+      (lines || []).forEach((ln) => fits(ln, ((w - 0.84) * U) / 7.5 + 1, 'line'));
+      if (title) s += txt(title, mL(P(x + 0.42, y + d, z + h - 0.58)), 10, '#FFB37A', { w: 500, anchor: 'start', mono: 1, ls: '.08em' });
+      (lines || []).forEach((ln, i) => { s += txt(ln, mL(P(x + 0.42, y + d, z + h - (title ? 1.3 : 0.62) - i * 0.7)), 12.5, '#F6EFE4', { w: 500, anchor: 'start', mono: 1 }); });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // database: a stack of discs
+    const DB = (cx, cy, z, label, o) => {
+      o = o || {};
+      const r = 1.25, h = 2.5, rx = Math.round(r * U * 1.2247 * 10) / 10, ry = Math.round(r * U * 0.7071 * 10) / 10;
+      P(cx - r, cy + r, z); P(cx + r, cy - r, z + h); P(cx + r, cy + r, z); P(cx - r, cy - r, z + h);
+      const b = P(cx, cy, z), t = P(cx, cy, z + h);
+      const draw = (pal) => {
+        const c = PAL[pal];
+        let g = '<g stroke="' + c[3] + '" stroke-width="1.5"><path d="M' + (t[0] - rx) + ',' + t[1] + 'V' + b[1] + 'A' + rx + ',' + ry + ' 0 0 0 ' + (b[0] + rx) + ',' + b[1] + 'V' + t[1] + 'Z" fill="' + c[1] + '"/>';
+        [1, 2].forEach((i) => { const yy = t[1] + ((b[1] - t[1]) * i) / 3; g += '<path d="M' + (t[0] - rx) + ',' + yy + 'A' + rx + ',' + ry + ' 0 0 0 ' + (t[0] + rx) + ',' + yy + '" fill="none"/>'; });
+        return g + '<ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="' + rx + '" ry="' + ry + '" fill="' + c[0] + '"/></g>';
+      };
+      let s = draw(o.pal || 'cream') + fx(o, draw);
+      if (label) s += txt(label, 'translate(' + t[0] + ',' + t[1] + ')', 11.5, '#2B1B12', { w: 700 });
+      return item(1, cx + cy + z * 0.01, s, [cx, cy, z + h], o);
+    };
+    // chip: a flat dark tile with its name on top
+    const CH = (x, y, z, label, o) => {
+      o = o || {};
+      const w = o.w || 2.3, d = o.dd || 2.3, h = 0.5;
+      const s = prism(x, y, z, w, d, h, o.pal || 'dark') + fx(o, (p) => prism(x, y, z, w, d, h, p)) + txt(label, mT(P(x + w / 2, y + d / 2, z + h)), 11.5, '#F6EFE4', { w: 700, halo: 1 });
+      return item(0.5, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // mast: an outside party (SMS provider, partner, data feed)
+    const TW = (x, y, z, name, o) => {
+      o = o || {};
+      const w = 1.5, d = 1.5, h = 3.6;
+      const t = P(x + w / 2, y + d / 2, z + h), u = P(x + w / 2, y + d / 2, z + h + 1.3);
+      let s = prism(x, y, z, w, d, h, o.pal || 'cream') + fx(o, (p) => prism(x, y, z, w, d, h, p));
+      s += '<path d="M' + t[0] + ',' + t[1] + 'L' + u[0] + ',' + u[1] + '" stroke="#F6EFE4" stroke-width="2"/><circle cx="' + u[0] + '" cy="' + u[1] + '" r="3.5" fill="#FD7F2D"/>';
+      s += '<path d="M' + (u[0] - 9) + ',' + (u[1] - 6) + 'a11,11 0 0 1 18,0M' + (u[0] - 15) + ',' + (u[1] - 10) + 'a19,19 0 0 1 30,0" fill="none" stroke="#FD7F2D" stroke-width="1.6" stroke-linecap="round"/>';
+      if (name) s += txt(name, 'translate(' + u[0] + ',' + (u[1] - 26) + ')', 12, '#F6EFE4', { w: 600 });
+      P(x + w / 2, y + d / 2, z + h + 2.6);
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // dashed road between islands, drawn under them; o.flow lights it up
+    const W = (list, o) => {
+      const d = 'M' + list.map((p) => P(p[0], p[1], -0.8).join(',')).join('L');
+      let s = '<path d="' + d + '" fill="none" stroke="rgba(246,239,228,.42)" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>';
+      if (o && o.flow) s += '<path class="flow" d="' + d + '" fill="none" stroke="#FD7F2D" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>';
+      return { L: -1, d: 0, s: gOn(o, s) };
+    };
+    // token: a request, reply or job that travels. way = [[t, [x, y, z]], ...]
+    const TK = (label, way, pal, o) => {
+      o = o || {};
+      const c = PAL[pal || 'hot'], q = 9, n = kp + uid++;
+      const cube = '<g stroke="#2B1B12" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,' + -q + ' ' + q + ',' + -q / 2 + ' 0,0 ' + -q + ',' + -q / 2 + '" fill="' + c[0] + '" transform="translate(0,' + -q + ')"/><polygon points="' + -q + ',' + -q * 1.5 + ' 0,' + -q + ' 0,0 ' + -q + ',' + -q / 2 + '" fill="' + c[1] + '"/><polygon points="' + q + ',' + -q * 1.5 + ' 0,' + -q + ' 0,0 ' + q + ',' + -q / 2 + '" fill="' + c[2] + '"/></g>';
+      let pill = '';
+      if (label) { const wd = label.length * 7.4 + 18; pill = '<rect x="' + -wd / 2 + '" y="-49" width="' + wd + '" height="22" rx="11" fill="#120B08" stroke="' + c[1] + '" stroke-width="1.6"/><text y="-37.5" font-size="12" fill="#F6EFE4" font-weight="500" text-anchor="middle" dominant-baseline="central" font-family="\'Geist Mono\',monospace">' + esc(label) + '</text>'; }
+      const pos = way.map((w) => [w[0], P(w[1][0], w[1][1], w[1][2])]);
+      P(way[0][1][0], way[0][1][1], way[0][1][2] + 1.8);
+      const at = (p, dy) => 'transform:translate(' + p[0] + 'px,' + (p[1] - (dy || 0)) + 'px)';
+      let s = '';
+      if (pos[0][0] > 0) s += '0%,' + pct(pos[0][0] - 0.3) + '%{opacity:0;' + at(pos[0][1]) + '}';
+      pos.forEach((w, i) => {
+        s += pct(w[0]) + '%{opacity:1;' + at(w[1]) + ';animation-timing-function:ease-in}';
+        const nx = pos[i + 1];
+        if (nx) { const dist = Math.hypot(nx[1][0] - w[1][0], nx[1][1] - w[1][1]); if (dist > 4 && o.hop !== 0) s += pct((w[0] + nx[0]) / 2) + '%{opacity:1;' + at([(w[1][0] + nx[1][0]) / 2, (w[1][1] + nx[1][1]) / 2], Math.min(34, dist * 0.2)) + ';animation-timing-function:ease-out}'; }
+      });
+      const last = pos[pos.length - 1];
+      if (o.stay) s += '100%{opacity:1;' + at(last[1]) + '}';
+      else if (last[0] + 0.3 < TT) s += pct(last[0] + 0.3) + '%,100%{opacity:0;' + at(last[1]) + '}';
+      kf += '@keyframes ' + n + '{' + s + '}';
+      return { L: 2, d: last[0], s: '<g style="animation:' + n + ' ' + TT + 's linear infinite;opacity:' + (o.stay ? 1 : 0) + ';' + at(last[1]) + '">' + cube + pill + '</g>' };
+    };
+    // note: a short caption pinned above a point for part of the loop
+    const NT = (pt, text, t0, t1, kind) => {
+      if (text.length > 38) warn.push('note too long: ' + text);
+      const p = P(pt[0], pt[1], (pt[2] || 0) + 1.5), wd = text.length * 7.3 + 24;
+      P(pt[0], pt[1], (pt[2] || 0) + 2.9);
+      const col = { bad: ['#F0666A', '#120B08'], ok: ['#4FC48F', '#120B08'], hot: ['#FD7F2D', '#120B08'] }[kind] || ['#FFFDF8', '#120B08'];
+      bb[0] = Math.min(bb[0], p[0] - wd / 2); bb[2] = Math.max(bb[2], p[0] + wd / 2);
+      const s = '<g' + fade(t0 == null ? 0 : t0, t1 == null ? TT : t1) + '><path d="M' + (p[0] - 6) + ',' + (p[1] - 1) + 'l6,9l6,-9z" fill="' + col[0] + '"/><rect x="' + (p[0] - wd / 2) + '" y="' + (p[1] - 27) + '" width="' + wd + '" height="27" rx="13.5" fill="' + col[0] + '"/><text x="' + p[0] + '" y="' + (p[1] - 13) + '" font-size="13" fill="' + col[1] + '" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="\'Geist\',sans-serif">' + esc(text) + '</text></g>';
+      return { L: 3, d: t0 || 0, s: s };
+    };
+    // draw one step of one lesson
+    const renderScene = (fn, k) => {
+      bb = [1e9, 1e9, -1e9, -1e9]; kf = ''; uid = 0; kp = 's' + (rc = (rc + 1) % 1000) + 'k';
+      const flat = (a, out) => { a.forEach((v) => { if (Array.isArray(v)) flat(v, out); else if (v && v.s != null) out.push(v); }); return out; };
+      const items = flat(fn(k), []);
+      items.sort((p, q) => p.L - q.L || p.d - q.d);
+      let x0 = bb[0] - 46, y0 = bb[1] - 96, x1 = bb[2] + 46, y1 = bb[3] + 54;
+      const mw = 660, mh = 490;
+      if (x1 - x0 < mw) { const e = (mw - (x1 - x0)) / 2; x0 -= e; x1 += e; }
+      if (y1 - y0 < mh) { const e = (mh - (y1 - y0)) / 2; y0 -= e; y1 += e; }
+      let grid = '';
+      for (let c = Math.floor((y0 - x1 * 0.5774) / 52) * 52; c < y1 - x0 * 0.5774; c += 52) grid += 'M' + x0 + ',' + (x0 * 0.5774 + c) + 'L' + x1 + ',' + (x1 * 0.5774 + c);
+      for (let c = Math.floor((y0 + x0 * 0.5774) / 52) * 52; c < y1 + x1 * 0.5774; c += 52) grid += 'M' + x0 + ',' + (-x0 * 0.5774 + c) + 'L' + x1 + ',' + (-x1 * 0.5774 + c);
+      const r = (v) => Math.round(v);
+      return '<svg viewBox="' + r(x0) + ' ' + r(y0) + ' ' + r(x1 - x0) + ' ' + r(y1 - y0) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated diagram for this step" style="display:block;width:100%;height:100%"><style>' + kf + '</style><path d="' + grid + '" stroke="rgba(246,239,228,.055)" stroke-width="1" fill="none"/>' + items.map((i) => i.s).join('') + '</svg>';
+    };
+    // ---------- shared pieces ----------
+    const run = (label, t0, dt, list, pal, o) => TK(label, list.map((p, i) => [t0 + i * dt, p]), pal, o);
+    const GW = (x, y, o) => {
+      const r = [B(x, y, 0, 0.7, 1.3, 2.9, 'cream'), B(x + 2.3, y, 0, 0.7, 1.3, 2.9, 'cream'), B(x, y, 2.9, 3, 1.3, 0.8, 'cream', Object.assign({ face: 'GATEWAY', size: 10.5, d: x + y + 4 }, o || {}))];
+      r.a = [x + 1.5, y + 0.65, 3.7]; return r;
+    };
+    const tray = (x, y, w) => B(x, y, 0, w, 1.8, 0.3, 'dark', { L: 0.5 });
+    const job = (x, y, t0, t1, pal) => B(x, y, 0.3, 0.8, 0.8, 0.6, pal || 'hot', { on: [t0, t1] });
+    const up = (p, dz) => [p[0], p[1], p[2] + (dz || 0)];
+
+    // lesson: { tr: track, title, sum, tour, steps: [[title, tag, body, insight, extra]], scene: (step) => items }
     this.LESSONS = [
-      [0, "What is a platform?", 'M', [
-        ["Meet the platform", "Concept", "An app on your phone is only a window. Behind it sits a platform: many small programs that each do one job and answer your taps together.", "MyIrancell answers 7M+ people a day with about 30 such programs.", "pgabd", ""],
-        ["The front door", "How it works", "Every request enters through a gateway. It checks who you are and points you to the right service, so no service ever faces the internet alone.", "One door means one place to lock.", "pg", "pg"],
-        ["Services with one job", "Concept", "Billing knows money. Packages knows offers. Neither knows what your screen looks like. Small jobs mean small failures.", "You can fix billing without touching packages, and ship both on different days.", "gab", "ga gb"],
-        ["Where the truth lives", "How it works", "Services forget everything between requests. What must be remembered goes to a database; what is asked often is kept close, in a cache.", "A service you can restart at any moment is a service you can copy ten times.", "adc", "ad ac"]]],
-      [0, "The life of one tap", 'M', [
-        ["A tap becomes a request", "Concept", "You tap \u201cbuy package\u201d. The app turns that into a small message with your identity attached, and sends it across the network.", "The network may deliver it late, twice or not at all. Everything after this assumes that.", "pg", "pg"],
-        ["Checked at the door", "How it works", "The gateway verifies your token and counts your requests. Too many in a short time and it refuses politely, before any service does work.", "Refusing early is the cheapest work a platform ever does.", "g", "pg"],
-        ["Work that answers now", "How it works", "The packages service checks the offer and writes the purchase to the database. That part has to finish before you see \u201cdone\u201d.", "Keep the must-finish part as small as you can.", "gbd", "gb bd"],
-        ["Work that can wait", "Pattern", "Activating the package with a partner and sending your confirmation go onto a queue. A worker picks them up a moment later.", "You got your answer in the time of one database write, not three outside calls.", "bqwx", "bq qw wx"]]],
-      [1, "Contracts between teams", 'M', [
-        ["A promise in writing", "Concept", "An API contract says: send me this, and I will always answer with that. Two teams can then build at the same time without meeting every day.", "On MyIrancell I defined the contracts behind account, billing, usage, package and partner journeys.", "gab", "ga gb"],
-        ["Change without breaking", "How it works", "A contract changes by adding, not by editing. Old apps in people\u2019s pockets keep working while new ones use the new field.", "You do not control when seven million phones update.", "pga", "pg ga"],
-        ["Time is part of the promise", "Trade-off", "\u201cI will answer\u201d needs \u201cwithin how long\u201d. A caller that waits forever for a slow service becomes slow itself, and the delay spreads.", "A timeout is a decision about who fails first.", "abd", "ad bd"],
-        ["The numbers before the code", "Practice", "How fast, how available, how much load: these non-functional requirements are agreed before a service is built, because they decide its shape.", "It is far cheaper to argue about a number in a document than in production.", "gabm", "am"]]],
-      [1, "Drawing service boundaries", 'G', [
-        ["Cut where the business cuts", "Concept", "Catalog is not search. Payment is not credit. A good boundary follows a line the business already draws, so a change in one rarely forces a change in the other.", "At GSM, a phone-only shop became a marketplace one boundary at a time.", "gab", "ga gb"],
-        ["One owner for each fact", "How it works", "Every piece of data has exactly one service allowed to change it. Others ask, or keep a copy they know may be slightly old.", "Two writers for one fact is how systems start to disagree with themselves.", "abd", "ad bd"],
-        ["Find the seam", "Practice", "In old code, a seam is a place where behaviour can change without editing everything around it. Refactoring starts by finding one, or making one.", "For a shop that only sold phones, the seam is the question \u201cwhat is a product?\u201d.", "bd", "bd"],
-        ["Move one piece at a time", "Pattern", "Route a little traffic to the new service, compare, then move the rest. The old system shrinks until only what deserves to stay is left.", "Ten times the product variety in six months, with the shop open the whole time.", "gabs", "ga gb bs"]]],
-      [2, "Queues and workers", 'M', [
-        ["Now, or in a moment?", "Concept", "Some work must finish before you get an answer. The rest can happen a second later without you noticing. Sorting the two is the whole skill.", "Most slow screens are doing \u201cin a moment\u201d work while you wait.", "bq", "bq"],
-        ["The line absorbs the rush", "How it works", "When everyone arrives at once, a queue lets work pile up safely. Workers drain it at the speed the rest of the system can bear.", "A queue turns a spike into a slope.", "bqw", "bq qw"],
-        ["Delivered at least once", "Trade-off", "Queues promise a message will arrive, not that it arrives only once. A worker may see the same job twice after a crash.", "So every worker must be safe to run twice. That rule shapes everything downstream.", "qwd", "qw wd"],
-        ["When the work keeps failing", "Practice", "A job that fails is retried with a growing delay. One that fails every time is moved aside for a person to read, so it stops blocking the line.", "Never let one poisoned message hold up a million healthy ones.", "qwx", "qw wx"]]],
-      [2, "Rate limits and backpressure", 'W', [
-        ["Why a platform says no", "Concept", "Capacity is finite. A system that accepts everything fails for everyone; one that refuses some requests keeps working for the rest.", "Saying no quickly is a feature.", "pg", "pg"],
-        ["Limits with a name on them", "How it works", "Count requests per user, per phone number and per IP address. The honest user never notices; the script that sends thousands hits a wall.", "In the World Cup game, SMS codes are limited per phone and per IP for exactly this reason.", "pgc", "pg"],
-        ["429 and Retry-After", "How it works", "A good refusal says when to come back. The reply \u201c429 Too Many Requests, retry after 30 seconds\u201d is an instruction, not an insult.", "The game\u2019s own client obeys that header when the football data service says it.", "wx", "wx"],
-        ["Back off, with jitter", "Pattern", "After a failure, wait longer each time, and add a little randomness. Otherwise every client retries on the same beat and causes the next failure.", "Without jitter, the retry is the outage.", "wx", "qw wx"]]],
-      [3, "Idempotency", 'W', [
-        ["The double tap", "Concept", "On a weak signal your phone resends the request. Now the server has two identical messages. Should you be charged twice?", "The network cannot tell you whether the first one arrived. Design as if both did.", "pg", "pg"],
-        ["A key that names the request", "How it works", "The app attaches one unique ID to the action. The server remembers the IDs it has handled and returns the first answer for any repeat.", "The same request, received twice, has one effect.", "pgb", "pg gb"],
-        ["Let the database decide", "How it works", "A uniqueness rule in the database is the strongest guard: one prediction per player per match, one payment per order. It holds even when two requests race.", "In the World Cup game, the loser of that race quietly becomes an edit.", "bd", "bd"],
-        ["Safe to repeat, everywhere", "Practice", "Once writes are idempotent, retries become free: the app can retry, the queue can redeliver, an admin can press the button again.", "Scoring a match twice gives the same totals and no duplicate notifications.", "bqwd", "bq qw wd"]]],
-      [3, "Locks and leaders", 'W', [
-        ["Two workers, one job", "Concept", "Run two copies of a service and both wake up for the same scheduled job. Without coordination, the job runs twice.", "More copies make you safer against crashes and less safe against duplicates.", "wd", "wd"],
-        ["A lock that expires", "How it works", "The first worker writes its name under a shared key with a time limit. The second sees the key taken and steps back.", "The expiry is the important part: a dead worker cannot hold the lock forever.", "wc", "wc"],
-        ["Renew, then release", "How it works", "While it works, the leader keeps extending the lock. When it finishes, it removes the key only if the name on it is still its own.", "Releasing someone else\u2019s lock is the classic bug.", "wcd", "wc wd"],
-        ["When the leader dies", "Trade-off", "If the leader crashes, its lock runs out and another worker takes over. For a short time nobody leads, and that gap is the price of safety.", "The World Cup game\u2019s match sync runs exactly this way: one pod leads, the others wait.", "wcx", "wx"]]],
-      [4, "Caching", 'M', [
-        ["Asked a million times", "Concept", "Your balance is read far more often than it changes. Asking the database every time wastes its effort on the same answer.", "The cheapest request is the one the database never sees.", "ad", "ad"],
-        ["Remember the answer", "How it works", "The service looks in the cache first. On a miss it asks the database, then leaves a copy in the cache for the next reader.", "Memory is fast because it is close and forgetful.", "acd", "ac ad"],
-        ["How wrong, for how long?", "Trade-off", "A cache is a promise to be slightly out of date. After a purchase, the old balance must be thrown away, or you will see money you no longer have.", "Decide what invalidates an entry before you add the cache, not after the first complaint.", "ac", "ac"],
-        ["When the cache is gone", "Practice", "Caches restart and lose everything. The system must still answer, only slower, by going back to the source of truth.", "If losing the cache breaks you, it was never a cache. It was a database you did not back up.", "acd", "ad"]]],
-      [4, "A live leaderboard", 'W', [
-        ["Counting is slow", "Concept", "To find your rank, a database counts everyone with more points than you. With every new player the count gets longer, for every viewer.", "The World Cup game gained 30,000+ players in a month. The table had to stay instant.", "bd", "bd"],
-        ["Keep it sorted", "How it works", "A sorted set in memory keeps players ordered by score at all times. Asking for a rank becomes a lookup, not a count.", "Do the sorting once when a score changes, not every time someone looks.", "bc", "ac"],
-        ["Update on change", "How it works", "When a match is scored, each player\u2019s new total is written to the database, then pushed into the sorted set.", "The database stays the truth; the sorted set is a fast view of it.", "bdc", "bd ac"],
-        ["Rebuild from the truth", "Practice", "If the fast view is lost or wrong, it is rebuilt from the database. Until then, the database answers rank questions directly.", "Slower for a moment, never wrong.", "bdc", "bd"]]],
-      [5, "Transactions", 'M', [
-        ["All or nothing", "Concept", "Taking your money and giving you a package are two changes. A transaction makes them one: both happen, or neither does.", "The dangerous state is the one in between.", "bd", "bd"],
-        ["Charge exactly once", "How it works", "The charge and the record of the charge are written together. A crash a millisecond later leaves either a complete purchase or none.", "At 3M+ financial transactions a day, \u201calmost always\u201d is a lot of support calls.", "abd", "ad"],
-        ["Write down what happened", "Practice", "Every step that touches money leaves an entry in an audit log. When a customer asks, there is a record to read.", "An audit log is a kindness to the engineer on call at 3 a.m.", "ad", "ad"],
-        ["One trip beats ten thousand", "Scale", "Updating many rows one by one spends most of the time travelling to the database. One batch does the same work in a single trip.", "The World Cup scoring run updates every player of a match in batches.", "wd", "wd"]]],
-      [5, "Search is a different shape", 'G', [
-        ["Why not just ask the shop?", "Concept", "The shop database is built to record orders safely. Search needs to match words, rank results and forgive typos. One shape cannot be good at both.", "Use each store for the question it is good at.", "bd", "bd"],
-        ["An index made for words", "How it works", "A search engine stores products by the words they contain, so \u201cred phone 256\u201d finds candidates in one step.", "It is the index at the back of a book, kept for every word.", "bs", "bs"],
-        ["Kept fresh by events", "How it works", "When the catalog changes, it announces the change. A worker hears it and updates the search copy.", "Search follows the catalog; it never writes to it.", "bqws", "bq qw"],
-        ["A little behind, on purpose", "Trade-off", "For a second or two, search may show the old price. Checkout always reads the real one. Choosing where to be exact is the design.", "Exact at the till, fast on the shelf.", "bsd", "bs bd"]]],
-      [6, "Signing in without a password", 'W', [
-        ["A code by SMS", "Concept", "You prove a phone number is yours by reading back a short code sent to it. Nothing to remember, nothing to leak.", "The code is only as safe as the rules around it.", "pgx", "pg wx"],
-        ["Short-lived and hashed", "How it works", "The server keeps only a scrambled form of the code, for a few minutes. Wrong guesses are counted, and the number locks.", "In the World Cup game the comparison is also done in constant time, so timing reveals nothing.", "gac", "ga ac"],
-        ["A signed token", "How it works", "After the code checks out, the server hands the phone a signed note saying who you are. Any service can verify the signature without asking anyone.", "No shared session to look up means any copy of the service can answer.", "pga", "pg ga"],
-        ["Revoke and refresh", "Practice", "Tokens expire quickly and are swapped for new ones in the background. Logging out puts that token on a short list of refused ones.", "The list only needs to remember a token until it would have expired anyway.", "pgac", "pg ac"]]],
-      [6, "Trust at the edge", 'M', [
-        ["Never trust the app", "Concept", "Anything the phone sends can be forged: a price, a user ID, a clock. The server decides those for itself from what it knows.", "The app hides the button. The server is what actually says no.", "pg", "pg"],
-        ["Partners get their own keys", "How it works", "Each outside partner has separate credentials, limits and timeouts. A problem with one cannot borrow the access of another.", "Least privilege: nobody holds more than their job needs.", "gwx", "wx"],
-        ["Leave a trail", "Practice", "Who did what, and when, is recorded for sensitive actions. It deters misuse and turns an investigation from guesswork into reading.", "You only regret the audit log you did not keep.", "adm", "ad am"],
-        ["Secrets stay out of code", "Practice", "Keys and passwords live in the environment the service runs in, never in the repository. Rotating one should not need a release.", "If a secret is in the code, everyone who ever read the code has it.", "abm", ""]]],
-      [7, "Shipping without stopping", 'G', [
-        ["The same box everywhere", "Concept", "A container packs a service with everything it needs. What ran on a laptop runs the same way in production.", "\u201cIt works on my machine\u201d stops being an argument.", "ab", ""],
-        ["Alive, or ready?", "How it works", "The platform asks each copy two questions: are you alive, and can you serve right now? Only ready copies receive traffic.", "Mix the two up and a short database blip restarts perfectly healthy services.", "gabd", "ga gb"],
-        ["Roll out a few at a time", "How it works", "A new version replaces old copies gradually. Users are always served by something, and a bad version shows itself on a fraction of traffic.", "The best release is the one nobody notices.", "gab", "ga gb"],
-        ["Rolling back is a feature", "Practice", "The previous version stays one command away. A release is only safe if undoing it is boring.", "Practise the rollback before you need it.", "gabm", "am"]]],
-      [7, "Seeing inside a running system", 'M', [
-        ["Three kinds of evidence", "Concept", "Metrics say how much and how fast. Logs say what happened. Traces follow one request across services. You need all three.", "You cannot diagnose in production what you never measured.", "abm", "am"],
-        ["One ID per request", "How it works", "The gateway stamps every request with an ID that every service repeats in its logs. One search then shows the whole journey.", "The World Cup API returns that ID to the client, so a support ticket points at one line.", "pgam", "pg ga am"],
-        ["Alert on symptoms", "Practice", "Wake someone when users are hurting: errors up, answers slow. A busy processor alone is a fact, not an emergency.", "Fewer, truer alerts get answered faster.", "gm", "am"],
-        ["Diagnose, then decide", "Practice", "In an incident, first stop the harm, then find the cause, then write it down. On MyIrancell I led production diagnosis across engineering, infrastructure and operations.", "The write-up is where the next incident gets shorter.", "abdm", "ad am"]]]
+      { tr: 0, title: "What is a platform?", tour: 'M', sum: "The app on your phone is a window. Behind it, many small programs answer each tap together.",
+        steps: [
+          ["Meet the platform", "Concept", "An app on your phone is only a window. Behind it sits a platform: many small programs that each do one job and answer your taps together.", "MyIrancell answers 7M+ people a day with about 30 such programs.",
+            { c: ["GET /balance            \u2192 gateway", "  gateway   \u2192 billing service", "  billing   \u2192 database", "\u2190 200  { \"data_left\": \"12.4 GB\" }"], h: [3], cap: "One tap, four hops, one answer." }],
+          ["The front door", "How it works", "Every request enters through a gateway. It checks who you are and points you to the right service, so no service ever faces the internet alone.", "One door means one place to lock.",
+            { c: ["GET /balance", "Authorization: Bearer eyJhbGciOi\u2026", "", "\u2190 200 OK          (token is valid)", "\u2190 401 Unauthorized (no token)"], h: [1, 4], cap: "The gateway answers 401 itself. No service did any work." }],
+          ["Services with one job", "Concept", "Billing knows money. Packages knows offers. Neither knows what your screen looks like. Small jobs mean small failures.", "You can fix billing without touching packages, and ship both on different days.",
+            { t: ["Service", "Owns", "If it stops"], r: [["Billing", "money", "bills wait"], ["Packages", "offers", "shop waits"], ["Usage", "counters", "charts wait"]], cap: "One job each, so one failure each." }],
+          ["Where the truth lives", "How it works", "Services forget everything between requests. What must be remembered goes to a database; what is asked often is kept close, in a cache.", "A service you can restart at any moment is a service you can copy ten times.",
+            { c: ["value = cache.get(\"balance:you\")", "if value is None:              # miss", "    value = db.read_balance(you)", "    cache.set(\"balance:you\", value, ttl=60)", "return value"], h: [1, 3], cap: "Teaching code: read the cache first, fall back to the database." }]],
+        scene: (k) => {
+          const iP = I(0, 10.5, 4.6, 3.6, 'Your phone'), iG = I(0.3, 4.6, 4.2, 3.6, 'Front door'), iS = I(0.2, -2.2, 10.6, 4.2, 'Services'), iD = I(8.4, 6.4, 6.5, 4.6, 'Data');
+          const ph = PH(0.6, 12.2, 0, 'Data left', k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [7.9, '12.4 GB']] : '12.4 GB', 'Refresh');
+          const gw = GW(0.9, 5.8, k === 1 ? { fx: [['hot', 1.7, 3.2], ['bad', 5.1, 6.4]] } : null);
+          const bill = SV(0.8, -1.2, 0, 'Billing', k === 2 ? { fx: [['bad', 3.2, TT]], led: '#F0666A' } : null), pack = SV(4.1, -1.2, 0, 'Packages'), use = SV(7.4, -1.2, 0, 'Usage');
+          const db = DB(10.2, 8.6, 0, 'DB'), ca = CH(12.1, 7, 0, 'CACHE', k === 3 ? { fx: [['hot', 7, TT]] } : null);
+          const base = [W([iP.a, iG.a, iS.a]), W([iS.a, iD.a]), iP, iG, iS, iD, ph, gw, bill, pack, use, db, ca];
+          if (k === 0) return base.concat([run('GET /balance', 0.5, 1.1, [ph.a, gw.a, bill.a, db.a]), run('12.4 GB', 4.5, 1.1, [db.a, bill.a, gw.a, ph.a], 'ok'), NT(pack.a, 'about 30 small programs', 2.6, 6.4)]);
+          if (k === 1) return base.concat([run('GET /balance', 0.5, 1.2, [ph.a, gw.a, bill.a]), NT(gw.a, 'token is valid', 1.7, 3.4, 'ok'), run('no token', 3.9, 1.2, [ph.a, gw.a], 'dark'), run('401', 5.4, 1.2, [gw.a, ph.a], 'bad'), NT(gw.a, 'stopped at the door', 5.1, TT, 'bad')]);
+          if (k === 2) return base.concat([run('GET /packages', 0.5, 1.1, [gw.a, pack.a]), run('200', 2, 1.1, [pack.a, gw.a], 'ok'), run('GET /bill', 3.4, 1.1, [gw.a, bill.a]), run('503', 4.8, 1.1, [bill.a, gw.a], 'bad'), NT(bill.a, 'billing is down', 3.2, TT, 'bad'), run('GET /packages', 5.6, 1.1, [gw.a, pack.a]), run('200', 7, 1.1, [pack.a, gw.a], 'ok'), NT(up(use.a, 1.4), 'the others keep answering', 6.2, TT, 'ok')]);
+          return base.concat([run('balance?', 0.4, 1, [bill.a, ca.a]), run('miss', 1.7, 0.9, [ca.a, bill.a], 'dark'), run('SELECT', 2.9, 1.1, [bill.a, db.a]), run('12.4 GB', 4.3, 1.1, [db.a, bill.a], 'ok'), run('SET', 5.8, 1.1, [bill.a, ca.a]), NT(ca.a, 'kept close for next time', 7, TT, 'hot')]);
+        } },
+
+      { tr: 0, title: "The life of one tap", tour: 'M', sum: "Follow a single \u201cbuy package\u201d from your thumb to the database and back, and see which work you wait for.",
+        steps: [
+          ["A tap becomes a request", "Concept", "You tap \u201cbuy package\u201d. The app turns that into a small message with your identity attached, and sends it across the network.", "The network may deliver it late, twice or not at all. Everything after this assumes that.",
+            { c: ["POST /purchases", "Authorization: Bearer eyJhbGciOi\u2026", "Idempotency-Key: 7f3a-91c2", "", "{ \"package\": \"5GB-30d\" }"], h: [2], cap: "The key on line 3 is what makes a resend safe." }],
+          ["Checked at the door", "How it works", "The gateway verifies your token and counts your requests. Too many in a short time and it refuses politely, before any service does work.", "Refusing early is the cheapest work a platform ever does."],
+          ["Work that answers now", "How it works", "The packages service checks the offer and writes the purchase to the database. That part has to finish before you see \u201cdone\u201d.", "Keep the must-finish part as small as you can.",
+            { t: ["Step", "You wait?", "Time"], r: [["Check token", "yes", "2 ms"], ["Write purchase", "yes", "30 ms"], ["Activate with partner", "no", "900 ms"], ["Send SMS", "no", "400 ms"]], h: 1, cap: "Example timings. You wait for the first two rows only." }],
+          ["Work that can wait", "Pattern", "Activating the package with a partner and sending your confirmation go onto a queue. A worker picks them up a moment later.", "You got your answer in the time of one database write, not three outside calls."]],
+        scene: (k) => {
+          const iP = I(0, 11, 4.6, 3.6, 'Your phone'), iG = I(0.3, 5.2, 4.2, 3.6, 'Front door'), iS = I(0.2, -1.6, 9, 4.4, 'Packages service'), iQ = I(6.4, 5.2, 9.6, 3.6, 'Queue and worker'), iX = I(17.6, 5.2, 3.6, 3.6, 'Partner');
+          const ph = PH(0.6, 12.7, 0, '5 GB \u00b7 30 days', k === 2 ? [[0, 'Buying\u2026'], [7, '^Done \u2713']] : k === 3 ? '^Done \u2713' : 'Buy?', 'Buy');
+          const gw = GW(0.9, 6.4, k === 1 ? { fx: [['hot', 1.6, 6.6]] } : null), sv = SV(0.9, -0.5, 0, 'Packages'), db = DB(6.9, 0.7, 0, 'DB', k === 2 ? { fx: [['hot', 3, 4.4]] } : null);
+          const tr = tray(6.9, 6.1, 4.6), wk = SV(12.6, 5.9, 0, 'Worker'), pa = TW(18.6, 6.2, 0, '');
+          const q0 = [8.6, 7, 0.9];
+          const base = [W([iP.a, iG.a, iS.a]), W([iS.a, iQ.a, iX.a]), iP, iG, iS, iQ, iX, ph, gw, sv, db, tr, wk, pa];
+          if (k === 0) return base.concat([run('POST /purchases', 0.5, 2.6, [ph.a, gw.a]), NT(up(ph.a, 1), 'late\u2026', 0.6, 3.1), run('POST /purchases', 3.9, 1.1, [ph.a, gw.a]), run('POST /purchases', 4.4, 1.1, [ph.a, gw.a]), NT(up(ph.a, 1), 'or twice\u2026', 3.6, 6), TK('POST /purchases', [[6.6, ph.a], [7.5, [0.6, 9.6, 5]]], 'dark'), NT(up(ph.a, 1), 'or never', 6.4, TT, 'bad')]);
+          if (k === 1) return base.concat([run('POST /purchases', 0.5, 1.1, [ph.a, gw.a]), NT(gw.a, 'token is valid', 1.7, 3.6, 'ok'), NT(gw.a, 'request 3 of 10 this minute', 3.8, 6.4), run('POST /purchases', 6.6, 1.2, [gw.a, sv.a])]);
+          if (k === 2) return base.concat([run('POST /purchases', 0.4, 1, [ph.a, gw.a, sv.a]), run('INSERT', 2.6, 1, [sv.a, db.a]), NT(db.a, 'the only part you wait for', 3, 6.4, 'hot'), run('saved', 4.2, 0.9, [db.a, sv.a], 'ok'), run('200 Done', 5.3, 0.9, [sv.a, gw.a, ph.a], 'ok')]);
+          return base.concat([NT(ph.a, 'you already have your answer', 0.3, 4.4, 'ok'), run('job: activate', 0.8, 1.2, [sv.a, q0]), job(8.2, 6.6, 2, 3.6), run('', 3.6, 1, [q0, wk.a]), run('activate 5 GB', 4.9, 1.3, [wk.a, pa.a]), run('ok', 6.5, 1.2, [pa.a, wk.a], 'ok'), NT(wk.a, 'done a second later', 6.4, TT)]);
+        } },
+
+      { tr: 1, title: "Contracts between teams", tour: 'M', sum: "A written promise between two teams: what you send, what you get back, and how long it may take.",
+        steps: [
+          ["A promise in writing", "Concept", "An API contract says: send me this, and I will always answer with that. Two teams can then build at the same time without meeting every day.", "On MyIrancell I defined the contracts behind account, billing, usage, package and partner journeys.",
+            { c: ["GET /balance", "", "200:", "  amount:  number", "  unit:    \"GB\" | \"MB\""], cap: "A contract, written before either team writes code." }],
+          ["Change without breaking", "How it works", "A contract changes by adding, not by editing. Old apps in people\u2019s pockets keep working while new ones use the new field.", "You do not control when seven million phones update.",
+            { c: ["200:", "  amount:      number", "  unit:        \"GB\" | \"MB\"", "+ expires_at:  date      # added, optional", "- unit:        removed   # never do this"], h: [3], cap: "Adding is safe. Removing or renaming breaks old apps." }],
+          ["Time is part of the promise", "Trade-off", "\u201cI will answer\u201d needs \u201cwithin how long\u201d. A caller that waits forever for a slow service becomes slow itself, and the delay spreads.", "A timeout is a decision about who fails first."],
+          ["The numbers before the code", "Practice", "How fast, how available, how much load: these non-functional requirements are agreed before a service is built, because they decide its shape.", "It is far cheaper to argue about a number in a document than in production.",
+            { t: ["Question", "Example answer"], r: [["How fast?", "95% under 300 ms"], ["How available?", "99.9% of the month"], ["How much load?", "2,000 requests a second"]], cap: "Example numbers, to show the shape of the agreement." }]],
+        scene: (k) => {
+          const iA = I(0, 9.6, 8.4, 3.8, 'App team'), iC = I(1.2, 3.4, 9, 2.6, 'The contract'), iB = I(6.2, -3.6, 8.6, 4.6, 'Billing team');
+          const p1 = PH(0.5, 11.4, 0, 'app 4.1', '12.4 GB', ''), p2 = PH(4.5, 11.4, 0, 'app 4.2', k === 1 ? [[0, '12.4 GB'], [7, '30 days']] : '12.4 GB', '');
+          const sv = SV(6.9, -2.4, 0, 'Billing', k === 2 ? { fx: [['hot', 1.5, 5]] } : k === 3 ? { on: [5.8, TT] } : null), db = DB(12.4, -1.2, 0, 'DB', k === 2 ? { fx: [['bad', 1.8, TT]] } : k === 3 ? { on: [5.8, TT] } : null);
+          const lines = k === 0 ? ['you send:   your number', 'I answer:   amount, unit', 'every time.']
+            : k === 1 ? ['amount', 'unit', [[0, ''], [2.6, '^+ expires_at   (new)']]]
+            : k === 2 ? ['answer within 800 ms', [[1.5, 'waiting  200 ms'], [2.7, 'waiting  500 ms'], [3.9, '`waiting  800 ms'], [5, '`timeout \u2192 503']]]
+            : [[[0.6, 'fast:    95% < 300 ms']], [[2.2, 'up:      99.9%']], [[3.8, 'load:    2,000 req/s']]];
+          const bd = BD(1.7, 4.4, 0, 8, k === 2 ? 2.9 : 3.6, k === 1 ? [[0, 'GET /BALANCE  V1'], [2.6, 'GET /BALANCE  V1.1']] : k === 3 ? 'AGREED FIRST' : 'GET /BALANCE', lines);
+          const base = [W([iA.a, iC.a, iB.a]), iA, iC, iB, p1, p2, bd, sv, db];
+          if (k === 0) return base.concat([run('GET /balance', 0.6, 1.6, [p1.a, sv.a]), run('{ amount, unit }', 2.8, 1.6, [sv.a, p1.a], 'ok'), run('GET /balance', 4.8, 1.6, [p2.a, sv.a]), run('{ amount, unit }', 7, 1.6, [sv.a, p2.a], 'ok')]);
+          if (k === 1) return base.concat([run('+ expires_at', 3.4, 1.4, [sv.a, p1.a], 'ok'), NT(p1.a, 'old app: still works', 4.8, 6.8, 'ok'), run('+ expires_at', 5.6, 1.4, [sv.a, p2.a], 'ok'), NT(p2.a, 'new app: uses the new field', 7, TT, 'hot')]);
+          if (k === 2) return base.concat([run('GET /balance', 0.3, 1.1, [p1.a, sv.a]), run('SELECT', 1.5, 1, [sv.a, db.a]), NT(db.a, 'slow today', 2.5, 5.4, 'bad'), run('503 try again', 5.2, 1.5, [sv.a, p1.a], 'bad'), NT(sv.a, 'fails fast, stays healthy', 6.2, TT, 'ok')]);
+          return base.concat([NT(up(bd.a, 0.2), 'argued on paper', 0.6, 5.4), NT(sv.a, 'then built to fit', 6.2, TT, 'ok')]);
+        } },
+
+      { tr: 1, title: "Drawing service boundaries", tour: 'G', sum: "Where to cut one big system into services, and how to move across the cut without closing the shop.",
+        steps: [
+          ["Cut where the business cuts", "Concept", "Catalog is not search. Payment is not credit. A good boundary follows a line the business already draws, so a change in one rarely forces a change in the other.", "At GSM, a phone-only shop became a marketplace one boundary at a time."],
+          ["One owner for each fact", "How it works", "Every piece of data has exactly one service allowed to change it. Others ask, or keep a copy they know may be slightly old.", "Two writers for one fact is how systems start to disagree with themselves.",
+            { t: ["Fact", "Owner", "Others"], r: [["Price", "Catalog", "copy, a moment old"], ["Stock", "Inventory", "ask when needed"], ["Paid?", "Payment", "told by event"]], h: 0, cap: "One writer per fact. Everyone else reads." }],
+          ["Find the seam", "Practice", "In old code, a seam is a place where behaviour can change without editing everything around it. Refactoring starts by finding one, or making one.", "For a shop that only sold phones, the seam is the question \u201cwhat is a product?\u201d.",
+            { c: ["# before: the shop only knows phones", "def price(phone): \u2026", "", "# after: one question, asked in one place", "def price(product): \u2026", "class Phone(Product): \u2026", "class Laptop(Product): \u2026"], h: [4], cap: "Teaching code. The seam is the single place that answers \u201cwhat is a product?\u201d." }],
+          ["Move one piece at a time", "Pattern", "Route a little traffic to the new service, compare, then move the rest. The old system shrinks until only what deserves to stay is left.", "Ten times the product variety in six months, with the shop open the whole time."]],
+        scene: (k) => {
+          const iO = I(0, 5, 8, 6, 'Old shop'), iC = I(10, -0.6, 6.4, 5.4, 'Catalog service'), iS = I(12.8, 8.6, 6.4, 5.4, 'Search'), iR = I(1.6, 13.6, 4, 4, 'Router');
+          const lab = k === 2 ? [[[0, 'Phones'], [4.6, 'Products']], 'Search', 'Payment'] : ['Catalog', 'Search', 'Payment'];
+          const fxs = k === 0 ? [[['hot', 0.8, 3.2]], [['hot', 3.6, 6]], [['hot', 6.4, TT]]] : k === 2 ? [[['hot', 4.6, TT]], null, null] : k === 3 ? [[['off', 6.4, TT]], null, null] : [null, null, null];
+          const old = [0, 1, 2].map((i) => B(0.7 + i * 2.2, 5.7, 0, 2.2, 4.6, 3.2, 'cream', { face: lab[i], size: 11, fx: fxs[i] }));
+          if (k === 0) return [iO, old, NT(old[0].a, 'catalog is not search', 0.8, 3.4), NT(old[1].a, 'search is not payment', 3.6, 6.2), NT(old[2].a, 'follow the lines the business draws', 6.4, TT, 'hot')];
+          if (k === 2) return [iO, old, NT(old[1].a, 'the shop only knows phones', 0.6, 4.2), NT(old[0].a, 'the seam: what is a product?', 4.6, TT, 'hot')];
+          const cat = SV(10.7, 0.1, 0, 'Catalog'), cb = BD(10.3, 3.9, 0, 5.8, 2.2, 'PRICE', [k === 1 ? [[0, '249'], [2, '!239']] : '239']);
+          if (k === 1) {
+            const se = SV(13.5, 9.3, 0, 'Search'), sb = BD(13.1, 13.1, 0, 5.8, 2.2, 'PRICE (COPY)', [[[0, '249'], [4.8, '!239']]]);
+            return [W([iC.a, iS.a]), iO, iC, iS, old, cat, cb, se, sb, TK('price = 239', [[0.8, [8.4, -1.4, 5]], [2, cat.a]]), NT(cat.a, 'the only writer', 1, 3.2, 'hot'), run('price changed', 3.4, 1.4, [cat.a, se.a]), NT(se.a, 'a copy, a moment behind', 3.6, 5.6), TK('price = 1', [[6, [11, 9.6, 5]], [7, se.a]], 'bad'), NT(se.a, 'search may not change it', 6.8, TT, 'bad')];
+          }
+          const ro = CH(2.4, 14.4, 0, 'ROUTER');
+          const toOld = (t) => run('', t, 1.1, [ro.a, old[0].a], 'dark'), toNew = (t) => run('', t, 1.3, [ro.a, cat.a]);
+          return [W([iR.a, iO.a]), W([iR.a, iC.a]), iO, iC, iR, old, cat, cb, ro, toOld(0.4), toOld(1), toNew(1.6), toOld(2.2), NT(ro.a, '10% to the new service', 0.4, 3), toNew(3.4), toOld(3.9), toNew(4.4), toOld(4.9), NT(ro.a, '50%: compare the answers', 3.2, 6.2), toNew(6.6), toNew(7.2), toNew(7.8), NT(ro.a, '100%: the old part retires', 6.4, TT, 'ok')];
+        } },
+
+      { tr: 2, title: "Queues and workers", tour: 'M', sum: "Answer the user now, do the slow work a moment later, and survive the rush in between.",
+        steps: [
+          ["Now, or in a moment?", "Concept", "Some work must finish before you get an answer. The rest can happen a second later without you noticing. Sorting the two is the whole skill.", "Most slow screens are doing \u201cin a moment\u201d work while you wait.",
+            { c: ["save_purchase(order)        # now", "queue.put(\"send_sms\", order) # later", "return 200                  # you are done"], h: [1], cap: "Teaching code: one line moves the slow work out of your wait." }],
+          ["The line absorbs the rush", "How it works", "When everyone arrives at once, a queue lets work pile up safely. Workers drain it at the speed the rest of the system can bear.", "A queue turns a spike into a slope."],
+          ["Delivered at least once", "Trade-off", "Queues promise a message will arrive, not that it arrives only once. A worker may see the same job twice after a crash.", "So every worker must be safe to run twice. That rule shapes everything downstream."],
+          ["When the work keeps failing", "Practice", "A job that fails is retried with a growing delay. One that fails every time is moved aside for a person to read, so it stops blocking the line.", "Never let one poisoned message hold up a million healthy ones.",
+            { t: ["Try", "Wait before it", "Result"], r: [["1", "none", "failed"], ["2", "1 s", "failed"], ["3", "4 s", "failed"], ["\u2014", "set aside", "a person reads it"]], h: 3, cap: "Example schedule. The delays grow so a sick partner gets room to recover." }]],
+        scene: (k) => {
+          const iP = I(0, 12.4, 4.6, 3.6, 'Your phone'), iA = I(0.3, 6.4, 4.2, 4, 'API'), iQ = I(5.8, 6.6, 8.4, 3.4, 'Queue'), iW = I(15.4, 3.4, 4.2, 9.8, 'Workers', 'r'), iD = I(7.6, 12, 5.4, 3.2, 'Set aside');
+          const ph = PH(0.6, 14.1, 0, 'Order', k === 0 ? [[0, 'Buying\u2026'], [3.4, '^Done \u2713']] : '^Done \u2713', ''), api = SV(1.1, 7.3, 0, 'API');
+          const tr = tray(6.3, 7.4, 7.4), w1 = SV(16.2, 4.2, 0, 'Worker 1', k === 2 ? { fx: [['bad', 3, TT]], led: '#F0666A' } : null), w2 = SV(16.2, 9.6, 0, 'Worker 2');
+          const slot = (i) => [12.5 - i * 1.15, 7.9], sa = (i) => [slot(i)[0] + 0.4, slot(i)[1] + 0.4, 0.9];
+          const base = [W([iP.a, iA.a, iQ.a, iW.a]), iP, iA, iQ, iW, ph, api, tr, w1, w2];
+          if (k === 0) return base.concat([run('POST /buy', 0.4, 1.1, [ph.a, api.a]), run('200 OK', 2.1, 1.2, [api.a, ph.a], 'ok'), run('job: send SMS', 2.3, 1.2, [api.a, sa(0)]), job(slot(0)[0], slot(0)[1], 3.5, 5.4), NT(ph.a, 'answered in 40 ms', 3.4, TT, 'ok'), run('', 5.4, 1.1, [sa(0), w1.a]), NT(w1.a, 'the SMS goes a second later', 6.5, TT)]);
+          if (k === 1) {
+            const out = base.concat([NT(api.a, 'a rush arrives', 0.3, 2.6, 'hot'), NT(sa(2), '6 waiting', 2.6, 4.2), NT(sa(2), '3 waiting', 5.2, 6.6), NT(sa(2), 'empty again', 8, TT, 'ok')]);
+            for (let i = 0; i < 6; i++) out.push(run('', 0.4 + i * 0.3, 0.9, [api.a, sa(i)]), job(slot(i)[0], slot(i)[1], 1.3 + i * 0.3, 3 + i * 0.95), run('', 3 + i * 0.95, 0.85, [sa(i), i % 2 ? w2.a : w1.a]));
+            return out;
+          }
+          if (k === 2) return base.concat([job(slot(0)[0], slot(0)[1], 0, 1.4), run('job 41', 1.4, 1.1, [sa(0), w1.a]), NT(w1.a, 'crashed before saying \u201cdone\u201d', 3, 5.4, 'bad'), job(slot(0)[0], slot(0)[1], 4.2, 5.8), NT(sa(0), 'back in the line', 4.2, 5.8), run('job 41', 5.8, 1.1, [sa(0), w2.a]), NT(w2.a, 'the same job, a second time', 6.9, TT, 'hot')]);
+          const dt = tray(8.1, 12.7, 4.4), dd = [10, 13.6, 0.9];
+          return base.concat([iD, dt, W([iQ.a, iD.a]), job(slot(0)[0], slot(0)[1], 0, 0.8), run('job 41', 0.8, 0.9, [sa(0), w1.a]), run('failed', 1.9, 0.9, [w1.a, sa(0)], 'bad'), NT(sa(0), 'retry in 1 s', 2.8, 3.8), run('job 41', 3.8, 0.9, [sa(0), w1.a]), run('failed', 4.9, 0.9, [w1.a, sa(0)], 'bad'), NT(sa(0), 'retry in 4 s', 5.8, 6.7), run('failed again', 6.8, 1.3, [sa(0), dd], 'bad'), job(9.6, 13.2, 8.1, TT, 'bad'), NT(dd, 'set aside for a person', 8.1, TT, 'bad')]);
+        } },
+
+      { tr: 2, title: "Rate limits and backpressure", tour: 'W', sum: "Why a healthy platform refuses some requests, how it says so, and how polite clients come back.",
+        steps: [
+          ["Why a platform says no", "Concept", "Capacity is finite. A system that accepts everything fails for everyone; one that refuses some requests keeps working for the rest.", "Saying no quickly is a feature."],
+          ["Limits with a name on them", "How it works", "Count requests per user, per phone number and per IP address. The honest user never notices; the script that sends thousands hits a wall.", "In the World Cup game, SMS codes are limited per phone and per IP for exactly this reason.",
+            { t: ["Counted by", "Stops"], r: [["Phone number", "one number asking for codes all day"], ["IP address", "one machine trying many numbers"], ["Account", "one user hammering an endpoint"]], cap: "Each counter stops a different kind of abuse." }],
+          ["429 and Retry-After", "How it works", "A good refusal says when to come back. The reply \u201c429 Too Many Requests, retry after 30 seconds\u201d is an instruction, not an insult.", "The game\u2019s own client obeys that header when the football data service says it.",
+            { c: ["HTTP/1.1 429 Too Many Requests", "Retry-After: 30", "", "{ \"error\": \"slow down\" }"], h: [1], cap: "Line 2 tells a polite client exactly how long to wait." }],
+          ["Back off, with jitter", "Pattern", "After a failure, wait longer each time, and add a little randomness. Otherwise every client retries on the same beat and causes the next failure.", "Without jitter, the retry is the outage.",
+            { c: ["wait = min(cap, base * 2 ** attempt)", "wait = wait * random(0.5, 1.5)   # jitter", "sleep(wait)"], h: [1], cap: "Teaching code. Line 2 is what stops clients retrying in step." }]],
+        scene: (k) => {
+          if (k < 2) {
+            const iB = I(0, 6.6, 4.2, 4.2, 'A script'), iP = I(0, 12.4, 4.6, 3.6, 'A player'), iG = I(6.2, 7, 6.6, 7.4, 'Front door'), iA = I(14.4, 8.2, 4.2, 4.2, 'API');
+            const bot = B(1, 7.6, 0, 2.2, 2.2, 2.4, 'dark', { face: 'BOT' }), ph = PH(0.6, 14.1, 0, 'World Cup', 'Predict', ''), gw = GW(8, 8.2), api = SV(15.2, 9.2, 0, 'API');
+            const bd = BD(6.6, 13.2, 0, 5.8, 2.9, 'THIS MINUTE', k === 0 ? ['passed   3', [[0, 'refused  0'], [2.3, '`refused  2'], [3.5, '`refused  4']]] : [[[0, 'player  1 / 5'], [1.7, '^player  2 / 5']], [[0, 'script  3 / 5'], [2.9, 'script  4 / 5'], [4.1, 'script  5 / 5'], [5.3, '`script  blocked']]]);
+            const base = [W([iB.a, iG.a, iA.a]), W([iP.a, iG.a]), iB, iP, iG, iA, bot, ph, gw, bd, api];
+            const pass = (from, t) => run('', t, 1, [from, gw.a, api.a]), stop = (t) => [run('', t, 1, [bot.a, gw.a]), run('429', t + 1.1, 1, [gw.a, bot.a], 'bad')];
+            if (k === 0) return base.concat([pass(bot.a, 0.3), stop(1.1), pass(ph.a, 1.6), stop(1.7), stop(2.4), pass(bot.a, 3), stop(3.6), NT(gw.a, 'refuse early, refuse cheaply', 2, 5.4, 'hot'), pass(ph.a, 5.4), NT(api.a, 'still answering everyone else', 5.6, TT, 'ok')]);
+            return base.concat([pass(ph.a, 0.6), pass(bot.a, 1.8), pass(bot.a, 3), stop(4.2), stop(5.6), stop(6.8), NT(bot.a, 'hits the wall', 5.4, TT, 'bad'), NT(ph.a, 'never notices', 2.4, 5.2, 'ok')]);
+          }
+          if (k === 2) {
+            const iW = I(0, 7, 4.2, 4.2, 'Match sync'), iR = I(7, 11.2, 8.6, 2.6, 'The reply'), iF = I(12, 3.2, 3.8, 3.8, 'Football data');
+            const wk = SV(0.8, 8, 0, 'Sync job'), ms = TW(13.1, 4.3, 0, '');
+            const bd = BD(7.4, 12.4, 0, 7.8, 3.6, 'THE REPLY', [[[2.6, '`429 Too Many Requests']], [[2.6, 'Retry-After: 30']], [[3, 'waiting  30 s'], [4.2, 'waiting  20 s'], [5.4, 'waiting  10 s'], [6.4, '^waited. asking again']]]);
+            return [W([iW.a, iF.a]), iW, iR, iF, wk, ms, bd, run('GET /matches', 0.4, 1.3, [wk.a, ms.a]), run('429', 1.9, 1.2, [ms.a, wk.a], 'bad'), NT(wk.a, 'told when to come back', 3, 6.2), run('GET /matches', 6.5, 1.1, [wk.a, ms.a]), run('200', 7.8, 1, [ms.a, wk.a], 'ok')];
+          }
+          const iC = I(0, 3.6, 4.2, 11, 'Clients', 'r'), iS = I(10.4, 7, 4.4, 4.4, 'Service');
+          const cs = [0, 1, 2].map((i) => B(1, 4.5 + i * 3.4, 0, 2.2, 2.2, 2.4, 'cream', { face: 'ABC'[i] }));
+          const sv = SV(11.3, 8, 0, 'Service', { fx: [['bad', 1.5, 2.6], ['bad', 3.9, 5], ['ok', 6.4, TT]] });
+          const out = [W([iC.a, iS.a]), iC, iS, cs, sv, NT(sv.a, 'everyone retries on the same beat', 1, 5, 'bad'), NT(sv.a, 'spread out by a little randomness', 5.6, TT, 'ok'), NT(cs[1].a, 'it just recovered', 0.2, 1.4)];
+          cs.forEach((c, i) => out.push(run('retry', 0.5, 1.1, [c.a, sv.a], 'dark'), run('retry', 2.9, 1.1, [c.a, sv.a], 'dark'), run('retry', 5.4 + i * 0.9, 1.1, [c.a, sv.a])));
+          return out;
+        } },
+      { tr: 3, title: "Idempotency", tour: 'W', sum: "The same request can arrive twice. Build it so the second copy changes nothing.",
+        steps: [
+          ["The double tap", "Concept", "On a weak signal your phone resends the request. Now the server has two identical messages. Should you be charged twice?", "The network cannot tell you whether the first one arrived. Design as if both did.",
+            { t: ["player", "match", "score"], r: [["you", "m12", "2\u20131"], ["you", "m12", "2\u20131"]], h: 1, cap: "Without a guard, the resend becomes a second row." }],
+          ["A key that names the request", "How it works", "The app attaches one unique ID to the action. The server remembers the IDs it has handled and returns the first answer for any repeat.", "The same request, received twice, has one effect.",
+            { c: ["POST /predictions", "Idempotency-Key: 7f3a-91c2", "", "{ \"match\": \"m12\", \"score\": \"2-1\" }"], h: [1], cap: "Both copies carry the same key, so the server can tell they are one action." }],
+          ["Let the database decide", "How it works", "A uniqueness rule in the database is the strongest guard: one prediction per player per match, one payment per order. It holds even when two requests race.", "In the World Cup game, the loser of that race quietly becomes an edit.",
+            { c: ["CREATE TABLE predictions (", "  user_id   int,", "  match_id  text,", "  score     text,", "  UNIQUE (user_id, match_id)", ");"], h: [4], cap: "Teaching SQL. Line 5 is the rule that holds when two requests race." }],
+          ["Safe to repeat, everywhere", "Practice", "Once writes are idempotent, retries become free: the app can retry, the queue can redeliver, an admin can press the button again.", "Scoring a match twice gives the same totals and no duplicate notifications."]],
+        scene: (k) => {
+          const iD = I(6.4, 1.6, 9, 6, 'Database');
+          if (k === 3) {
+            const iQ = I(0, 3.4, 4.6, 8.6, 'Queue and worker', 'r');
+            const tr = tray(1.4, 8.6, 1.8), wk = SV(1, 4.4, 0, 'Scoring'), db = DB(12.6, 3.6, 0, 'DB');
+            const bd = BD(6.8, 6.6, 0, 8.2, 2.9, 'POINTS', [[[0, 'you    12 pts'], [3, '!you    15 pts'], [6.8, '^you    15 pts   same']]]);
+            const q = [2.3, 9.5, 0.9];
+            return [W([iQ.a, iD.a]), iQ, iD, tr, wk, db, bd, job(1.9, 9.1, 0, 1), run('score m12', 1, 0.9, [q, wk.a]), run('+3', 2, 1, [wk.a, up(bd.a, 0.2)]), job(1.9, 9.1, 3.8, 4.8), NT(q, 'delivered again', 3.8, 5.6, 'hot'), run('score m12', 4.8, 0.9, [q, wk.a]), run('+3', 5.8, 1, [wk.a, up(bd.a, 0.2)]), NT(up(bd.a, 0.2), 'same total, no second notification', 6.8, TT, 'ok')];
+          }
+          const iP = I(0, 11.4, 4.6, 3.6, 'Your phone'), iA = I(0.2, 3.6, 4.4, 6.4, 'API');
+          const ph = PH(0.6, 13.1, 0, 'Match 12', '2 \u2013 1', 'Submit'), api = SV(1.1, 4.4, 0, 'API'), db = DB(12.6, 3.6, 0, 'DB');
+          const keys = k === 1 ? CH(1.2, 7.3, 0, 'SEEN KEYS', { fx: [['hot', 2.2, TT]] }) : null;
+          const rows = k === 0 ? [[[2.6, 'you   m12   2\u20131']], [[6.4, '`you   m12   2\u20131  twice']]]
+            : k === 1 ? [[[3.4, 'you   m12   2\u20131']]]
+            : [[[2.3, 'you   m12   2\u20131'], [5.6, '!you   m12   2\u20131  edit']]];
+          const bd = BD(6.8, 6.6, 0, 8.2, 2.9, 'PREDICTIONS', ['~player match score'].concat(rows));
+          const base = [W([iP.a, iA.a, iD.a]), iP, iA, iD, ph, api, db, bd, keys];
+          if (k === 0) return base.concat([run('POST /predictions', 0.5, 1.3, [ph.a, api.a]), run('', 1.9, 0.8, [api.a, db.a]), NT(ph.a, 'no reply\u2026 weak signal', 2.2, 4.2, 'bad'), run('POST /predictions', 4.3, 1.3, [ph.a, api.a]), run('', 5.7, 0.8, [api.a, db.a]), NT(api.a, 'two identical requests', 5.6, TT, 'hot')]);
+          if (k === 1) return base.concat([run('key 7f3a', 0.5, 1.3, [ph.a, api.a]), NT(api.a, 'new key: do the work', 1.9, 3.8), run('INSERT', 2.4, 1, [api.a, db.a]), run('key 7f3a', 4.2, 1.3, [ph.a, api.a]), NT(api.a, 'seen 7f3a: same answer', 5.6, TT, 'ok'), run('200 (same)', 6, 1.4, [api.a, ph.a], 'ok')]);
+          return base.concat([run('INSERT', 1, 1.2, [api.a, db.a]), run('INSERT', 1.25, 1.2, [api.a, db.a]), NT(db.a, 'unique (player, match)', 2.3, 5, 'hot'), run('conflict', 2.8, 1, [db.a, api.a], 'bad'), run('UPDATE', 4.4, 1.1, [api.a, db.a]), NT(db.a, 'still one row', 5.6, TT, 'ok')]);
+        } },
+
+      { tr: 3, title: "Locks and leaders", tour: 'W', sum: "Run three copies of a service for safety, and make sure a scheduled job still runs once.",
+        steps: [
+          ["Two workers, one job", "Concept", "Run two copies of a service and both wake up for the same scheduled job. Without coordination, the job runs twice.", "More copies make you safer against crashes and less safe against duplicates."],
+          ["A lock that expires", "How it works", "The first worker writes its name under a shared key with a time limit. The second sees the key taken and steps back.", "The expiry is the important part: a dead worker cannot hold the lock forever.",
+            { c: ["SET job-lock \"pod-a\" NX EX 30", "", "# NX: only if nobody holds it", "# EX: forget it after 30 seconds"], h: [0], cap: "One command takes the lock and sets its expiry together." }],
+          ["Renew, then release", "How it works", "While it works, the leader keeps extending the lock. When it finishes, it removes the key only if the name on it is still its own.", "Releasing someone else\u2019s lock is the classic bug.",
+            { c: ["if get(\"job-lock\") == \"pod-a\":", "    delete(\"job-lock\")", "", "# both lines must run as one step"], h: [0], cap: "Teaching code. Check the name and delete in one atomic step, or you may delete a lock that is no longer yours." }],
+          ["When the leader dies", "Trade-off", "If the leader crashes, its lock runs out and another worker takes over. For a short time nobody leads, and that gap is the price of safety.", "The World Cup game\u2019s match sync runs exactly this way: one pod leads, the others wait."]],
+        scene: (k) => {
+          const iW = I(0, 1.4, 4.2, 12.6, 'Sync workers', 'r'), iL = I(7, 5.6, 8, 4.4, 'Shared lock'), iF = I(17, 1.6, 3.8, 3.8, 'Football data');
+          const fxA = k === 3 ? { fx: [['bad', 1.6, TT]], led: '#F0666A' } : k === 1 || k === 2 ? { fx: [['hot', 1.8, k === 2 ? 7 : TT]] } : null;
+          const pa = SV(0.9, 2.2, 0, 'Pod A', fxA), pb = SV(0.9, 6.4, 0, 'Pod B', k === 3 ? { fx: [['hot', 6.6, TT]] } : null), pc = SV(0.9, 10.6, 0, 'Pod C');
+          const ms = TW(18.1, 2.7, 0, '');
+          const hold = k === 0 ? 'holder  \u2014' : k === 1 ? [[0, 'holder  \u2014'], [1.8, '!holder  pod A']] : k === 2 ? [[0, '!holder  pod A'], [7, 'holder  \u2014']] : [[0, '!holder  pod A'], [5, 'holder  \u2014'], [6.6, '!holder  pod B']];
+          const ttl = k === 0 ? 'expires \u2014' : k === 1 ? [[0, 'expires \u2014'], [1.8, 'expires 30 s'], [4.4, 'expires 27 s'], [7, 'expires 24 s']] : k === 2 ? [[0, 'expires 30 s'], [1.6, 'expires 20 s'], [3, 'expires 10 s'], [4, '^expires 30 s  renewed'], [5.6, 'expires 20 s'], [7, '^released']] : [[0, 'expires 12 s'], [2, 'expires 8 s'], [3.5, '`expires 4 s'], [5, '`expired'], [6.6, 'expires 30 s']];
+          const bd = BD(7.4, 9, 0, 7.2, 2.9, 'JOB-LOCK', [hold, ttl]), lk = up(bd.a, 0.2);
+          const base = [W([iW.a, iL.a]), W([[2.1, 3.5], [18.9, 3.5]]), iW, iL, iF, pa, pb, pc, ms, bd];
+          if (k === 0) return base.concat([NT(pb.a, '02:00, time to sync', 0.2, 2.2), run('GET /matches', 1, 1.6, [pa.a, ms.a]), run('GET /matches', 1.3, 1.6, [pb.a, ms.a]), NT(ms.a, 'asked twice', 2.8, 5.2, 'bad'), run('results', 3.6, 1.6, [ms.a, pa.a], 'ok'), run('results', 3.9, 1.6, [ms.a, pb.a], 'ok'), NT(pa.a, 'the job ran twice', 5.6, TT, 'bad')]);
+          if (k === 1) return base.concat([run('lock = pod A', 0.6, 1.2, [pa.a, lk]), run('lock = pod B', 2.6, 1.2, [pb.a, lk], 'dark'), run('taken', 4.2, 1.1, [lk, pb.a], 'bad'), NT(pb.a, 'steps back', 5.4, TT), NT(lk, 'the expiry is the safety', 6.4, TT, 'hot')]);
+          if (k === 2) return base.concat([run('GET /matches', 0.4, 1.5, [pa.a, ms.a]), run('results', 2, 1.4, [ms.a, pa.a], 'ok'), run('renew', 3, 1, [pa.a, lk]), NT(lk, 'still working: extend it', 4, 5.8), run('release if mine', 6, 1, [pa.a, lk]), NT(lk, 'delete only if the name is still pod A', 7, TT, 'hot')]);
+          return base.concat([NT(pa.a, 'pod A crashes', 1.6, 4.4, 'bad'), NT(lk, 'nobody leads for a moment', 5, 6.5), run('lock = pod B', 5.5, 1.1, [pb.a, lk]), run('GET /matches', 7, 1.5, [pb.a, ms.a]), NT(pb.a, 'pod B takes over', 6.8, TT, 'ok')]);
+        } },
+
+      { tr: 4, title: "Caching", tour: 'M', sum: "Keep the answers you are asked for most close at hand, and know exactly when to throw them away.",
+        steps: [
+          ["Asked a million times", "Concept", "Your balance is read far more often than it changes. Asking the database every time wastes its effort on the same answer.", "The cheapest request is the one the database never sees."],
+          ["Remember the answer", "How it works", "The service looks in the cache first. On a miss it asks the database, then leaves a copy in the cache for the next reader.", "Memory is fast because it is close and forgetful.",
+            { t: ["Read", "Goes to", "Time"], r: [["1st", "database", "20 ms"], ["2nd", "cache", "1 ms"], ["3rd", "cache", "1 ms"]], h: 0, cap: "Example timings. Only the first reader pays the full price." }],
+          ["How wrong, for how long?", "Trade-off", "A cache is a promise to be slightly out of date. After a purchase, the old balance must be thrown away, or you will see money you no longer have.", "Decide what invalidates an entry before you add the cache, not after the first complaint.",
+            { c: ["db.update_balance(you, 10.4)", "cache.delete(\"balance:you\")   # invalidate", "", "# the next read refills it from the database"], h: [1], cap: "Teaching code. Line 2 is the one people forget." }],
+          ["When the cache is gone", "Practice", "Caches restart and lose everything. The system must still answer, only slower, by going back to the source of truth.", "If losing the cache breaks you, it was never a cache. It was a database you did not back up."]],
+        scene: (k) => {
+          const iP = I(0, 12.6, 4.6, 3.6, 'Your phone'), iS = I(0.3, 6.4, 4.2, 4.2, 'Billing service'), iC = I(8.2, 10.8, 7.6, 4.4, 'Cache'), iD = I(7.6, 1.2, 7.6, 5.6, 'Database');
+          const ph = PH(0.6, 14.3, 0, 'Data left', k === 2 ? [[0, '12.4 GB'], [8.4, '10.4 GB']] : '12.4 GB', k === 2 ? 'Buy 2 GB' : 'Refresh');
+          const sv = SV(1.1, 7.4, 0, 'Billing'), db = DB(13.4, 3, 0, 'DB', k === 0 ? { fx: [['hot', 1.6, 4], ['bad', 4, TT]] } : null);
+          const mem = CH(13, 11.2, 0, 'MEMORY', k === 3 ? { pal: 'off' } : null);
+          const cl = k === 0 ? ['~empty'] : k === 1 ? [[[0, '~empty'], [6.2, '!balance = 12.4 GB']]] : k === 2 ? [[[0, 'balance = 12.4 GB'], [2.8, '`balance = 12.4  old'], [5.2, '~empty'], [7.8, '!balance = 10.4 GB']]] : ['`restarted: empty'];
+          const dl = k === 0 ? [[[0, 'reads  1,200 /s'], [1.6, 'reads  4,800 /s'], [4, '`reads  9,000 /s']]] : k === 2 ? [[[0, 'balance = 12.4 GB'], [2, '!balance = 10.4 GB']]] : ['balance = 12.4 GB'];
+          const cb = BD(8.6, 14.2, 0, 6.8, 2.2, 'CACHE', cl), dbb = BD(8, 5.8, 0, 6.8, 2.2, 'DATABASE', dl);
+          const ct = up(cb.a, 0.2), base = [W([iP.a, iS.a, iD.a]), W([iS.a, iC.a]), iP, iS, iC, iD, ph, sv, db, mem, cb, dbb];
+          if (k === 0) { const out = base.concat([NT(db.a, 'the same answer, again and again', 4, TT, 'bad')]); for (let i = 0; i < 7; i++) out.push(run(i === 0 ? 'SELECT balance' : '', 0.4 + i * 0.9, 1.1, [sv.a, db.a])); return out; }
+          if (k === 1) return base.concat([run('GET balance', 0.4, 0.9, [sv.a, ct]), run('miss', 1.5, 0.9, [ct, sv.a], 'dark'), run('SELECT', 2.7, 1, [sv.a, db.a]), run('12.4 GB \u00b7 20 ms', 3.9, 1, [db.a, sv.a], 'ok'), run('SET', 5.2, 1, [sv.a, ct]), run('GET balance', 6.6, 0.8, [sv.a, ct]), run('hit \u00b7 1 ms', 7.6, 0.9, [ct, sv.a], 'ok')]);
+          if (k === 2) return base.concat([run('buy 2 GB', 0.3, 0.8, [ph.a, sv.a]), run('UPDATE', 1.2, 0.8, [sv.a, db.a]), NT(ct, 'still says 12.4', 2.8, 5, 'bad'), run('DELETE', 4.2, 1, [sv.a, ct]), run('SELECT', 5.6, 0.8, [sv.a, db.a]), run('10.4 GB', 6.5, 0.7, [db.a, sv.a], 'ok'), run('SET', 7.2, 0.6, [sv.a, ct]), NT(ct, 'fresh again', 7.8, TT, 'ok')]);
+          return base.concat([run('GET balance', 0.4, 0.9, [sv.a, ct]), run('nothing', 1.5, 0.9, [ct, sv.a], 'dark'), run('SELECT', 2.7, 1, [sv.a, db.a]), run('12.4 GB \u00b7 20 ms', 3.9, 1, [db.a, sv.a], 'ok'), run('12.4 GB', 5.1, 1.1, [sv.a, ph.a], 'ok'), NT(ph.a, 'slower, still correct', 6.2, TT, 'ok')]);
+        } },
+
+      { tr: 4, title: "A live leaderboard", tour: 'W', sum: "Thirty thousand players, one ranking, and an answer that has to arrive at once.",
+        steps: [
+          ["Counting is slow", "Concept", "To find your rank, a database counts everyone with more points than you. With every new player the count gets longer, for every viewer.", "The World Cup game gained 30,000+ players in a month. The table had to stay instant.",
+            { c: ["SELECT count(*) + 1 AS rank", "FROM   players", "WHERE  points > 15;", "", "-- walks every player above you"], h: [2], cap: "Teaching SQL. Correct, and slower with every new player." }],
+          ["Keep it sorted", "How it works", "A sorted set in memory keeps players ordered by score at all times. Asking for a rank becomes a lookup, not a count.", "Do the sorting once when a score changes, not every time someone looks.",
+            { c: ["ZADD      board  15  \"you\"   # on score change", "ZREVRANK  board  \"you\"       # your rank, at once"], h: [1], cap: "Two commands: one when a score changes, one when someone looks." }],
+          ["Update on change", "How it works", "When a match is scored, each player\u2019s new total is written to the database, then pushed into the sorted set.", "The database stays the truth; the sorted set is a fast view of it."],
+          ["Rebuild from the truth", "Practice", "If the fast view is lost or wrong, it is rebuilt from the database. Until then, the database answers rank questions directly.", "Slower for a moment, never wrong."]],
+        scene: (k) => {
+          const iP = I(-2.4, 12.4, 4.6, 3.6, 'You'), iD = I(0, 3.4, 8, 6, 'Database'), iS = I(10.4, 4.6, 9.4, 4.4, 'Sorted set');
+          const rank = k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [6.6, '#4,212']] : k === 1 ? [[0, '\u00b7 \u00b7 \u00b7'], [3, '#4']] : k === 2 ? [[0, '#4'], [4.6, '^#3']] : [[0, '\u00b7 \u00b7 \u00b7'], [4.4, '#3']];
+          const ph = PH(-1.8, 14.1, 0, 'Your rank', rank, ''), db = DB(6, 5.2, 0, 'DB');
+          const bd = BD(0.4, 8.4, 0, 7.2, 2.9, k === 0 ? 'COUNT PLAYERS ABOVE YOU' : 'PLAYERS', k === 0 ? [[[0.9, 'counting\u2026   8,000'], [2.4, 'counting\u2026  19,000'], [3.9, 'counting\u2026  30,000'], [5.4, '`rank 4,212 \u00b7 900 ms']]] : k === 2 ? [[[0, 'you   12 pts'], [1.8, '!you   15 pts']]] : ['you   15 pts', '~+ 30,000 more rows']);
+          const bars = (names, t0, t1, hot) => names.map((n, i) => B(11 + i * 1.7, 5.9, 0, 1.3, 1.8, 3.4 - i * 0.6, n === 'you' ? 'hot' : 'cream', { face: n, size: 11, on: [t0, t1], fx: null }));
+          const st = [15, 6.8, 3.6];
+          const base = [W([iP.a, iD.a]), W([iP.a, iS.a]), W([iD.a, iS.a]), iP, iD, iS, ph, db, bd];
+          if (k === 0) return [W([iP.a, iD.a]), iP, iD, ph, db, bd, run('my rank?', 0.2, 0.9, [ph.a, db.a]), NT(db.a, 'counts everyone above you', 1.2, 5.2, 'hot'), run('#4,212', 5.6, 1, [db.a, ph.a], 'ok'), NT(ph.a, 'slower with every new player', 6.8, TT, 'bad')];
+          if (k === 1) return base.concat([bars(['ali', 'sara', 'reza', 'you', 'mina'], 0, TT), run('my rank?', 0.6, 1.2, [ph.a, st]), run('#4 \u00b7 1 ms', 2, 1.1, [st, ph.a], 'ok'), NT(st, 'already in order: just look it up', 3.2, TT, 'ok')]);
+          if (k === 2) return base.concat([bars(['ali', 'sara', 'reza', 'you', 'mina'], 0, 3.6), bars(['ali', 'sara', 'you', 'reza', 'mina'], 3.6, TT), TK('you +3', [[0.6, [3, 2, 6]], [1.8, db.a]]), run('you = 15', 2.4, 1.2, [db.a, st]), NT(st, 'one player moves, the rest stay sorted', 3.8, TT, 'hot'), run('#3', 4, 0.9, [st, ph.a], 'ok')]);
+          return base.concat([bars(['ali', 'sara', 'you', 'reza', 'mina'], 0, 1.2), NT(st, 'the fast view is lost', 1.2, 4.6, 'bad'), run('my rank?', 2, 1, [ph.a, db.a]), run('#3, slower', 3.3, 1.1, [db.a, ph.a], 'ok'), run('rebuild', 4.8, 1, [db.a, st]), run('', 5.3, 1, [db.a, st]), run('', 5.8, 1, [db.a, st]), bars(['ali', 'sara', 'you', 'reza', 'mina'], 6.8, TT), NT(st, 'rebuilt from the truth', 6.9, TT, 'ok')]);
+        } },
+
+      { tr: 5, title: "Transactions", tour: 'M', sum: "Taking money and giving a package are two changes. Make them one, or neither.",
+        steps: [
+          ["All or nothing", "Concept", "Taking your money and giving you a package are two changes. A transaction makes them one: both happen, or neither does.", "The dangerous state is the one in between.",
+            { c: ["BEGIN;", "  UPDATE wallet   SET balance = balance - 20000;", "  INSERT INTO packages VALUES ('5 GB');", "COMMIT;"], h: [0, 3], cap: "Teaching SQL. Nothing between BEGIN and COMMIT is visible to anyone until COMMIT." }],
+          ["Charge exactly once", "How it works", "The charge and the record of the charge are written together. A crash a millisecond later leaves either a complete purchase or none.", "At 3M+ financial transactions a day, \u201calmost always\u201d is a lot of support calls."],
+          ["Write down what happened", "Practice", "Every step that touches money leaves an entry in an audit log. When a customer asks, there is a record to read.", "An audit log is a kindness to the engineer on call at 3 a.m.",
+            { t: ["time", "step", "result"], r: [["14:02:07", "charge", "ok"], ["14:02:07", "package", "ok"], ["14:02:08", "sms", "queued"]], cap: "What the on-call engineer reads when a customer calls." }],
+          ["One trip beats ten thousand", "Scale", "Updating many rows one by one spends most of the time travelling to the database. One batch does the same work in a single trip.", "The World Cup scoring run updates every player of a match in batches."]],
+        scene: (k) => {
+          const iS = I(0, 7.6, 4.2, 4.2, k === 3 ? 'Scoring job' : 'Packages service'), iD = I(6.6, 1.4, 12.4, 7, 'Database');
+          const sv = SV(0.8, 8.6, 0, k === 3 ? 'Scoring' : 'Packages', k === 1 ? { fx: [['bad', 3.4, 5.6]] } : null), db = DB(12.2, 3.6, 0, 'DB', k === 0 ? { fx: [['ok', 6, TT]] } : null);
+          if (k === 3) {
+            const bd = BD(8.6, 7.4, 0, 7.4, 2.9, 'TRIPS TO THE DATABASE', [[[0, 'row by row'], [5.4, 'in batches']], [[0.9, 'trips  1'], [1.7, 'trips  2'], [2.5, 'trips  3'], [3.3, '`trips  \u2026 10,000'], [5.4, '~trips  0'], [7, '^trips  20']]]);
+            const out = [W([iS.a, iD.a]), iS, iD, sv, db, bd, NT(db.a, 'most of the time is travel', 2.6, 5.2, 'bad'), run('500 rows at once', 5.8, 1.2, [sv.a, db.a]), NT(db.a, 'same work, far fewer trips', 7, TT, 'ok')];
+            for (let i = 0; i < 5; i++) out.push(run(i === 0 ? '1 row' : '', 0.3 + i * 0.8, 0.7, [sv.a, db.a], 'dark'));
+            return out;
+          }
+          const wal = k === 1 ? [[0, 'balance  50,000'], [2.4, '~30,000 pending'], [5.2, '^balance  50,000']] : [[0, 'balance  50,000'], [2.4, '~30,000 pending'], [6, '!balance  30,000']];
+          const pak = k === 1 ? ['\u2014'] : [[[0, '\u2014'], [4, '~5 GB pending'], [6, '!5 GB']]];
+          const b1 = BD(7, 7.8, 0, 5.8, 2.2, 'WALLET', k === 2 ? ['balance  30,000'] : [wal]), b2 = BD(12.9, 7.8, 0, 5.8, 2.2, 'PACKAGES', k === 2 ? ['5 GB'] : pak);
+          const base = [W([iS.a, iD.a]), iS, iD, sv, db, b1, b2];
+          if (k === 0) return base.concat([run('BEGIN', 0.5, 0.9, [sv.a, db.a]), run('take 20,000', 1.6, 0.9, [sv.a, up(b1.a, 0.2)]), run('give 5 GB', 3.2, 0.9, [sv.a, up(b2.a, 0.2)]), run('COMMIT', 5.1, 0.9, [sv.a, db.a], 'ok'), NT(db.a, 'both, in the same instant', 6, TT, 'ok')]);
+          if (k === 1) return base.concat([run('BEGIN', 0.5, 0.9, [sv.a, db.a]), run('take 20,000', 1.6, 0.9, [sv.a, up(b1.a, 0.2)]), NT(sv.a, 'crash, a millisecond later', 3.4, 5.4, 'bad'), NT(db.a, 'rolled back: no half purchase', 5.2, TT, 'ok')]);
+          const iL = I(9.6, 13, 10.4, 2.6, 'Audit log'), log = BD(10, 14.2, 0, 9.6, 3.6, 'AUDIT LOG', [[[1.6, '14:02:07  charge   ok']], [[3.8, '14:02:07  package  ok']], [[6, '14:02:08  sms      queued']]]);
+          const lt = up(log.a, 0.2);
+          return [W([iS.a, iD.a]), W([iS.a, iL.a]), iS, iD, sv, db].concat([iL, log, run('charged', 0.6, 1, [sv.a, lt]), run('package given', 2.8, 1, [sv.a, lt]), run('sms queued', 5, 1, [sv.a, lt]), NT(lt, 'a record to read when someone asks', 6.4, TT, 'ok')]);
+        } },
+      { tr: 5, title: "Search is a different shape", tour: 'G', sum: "Why a shop keeps a second copy of its catalog, arranged by words, and how that copy stays fresh.",
+        steps: [
+          ["Why not just ask the shop?", "Concept", "The shop database is built to record orders safely. Search needs to match words, rank results and forgive typos. One shape cannot be good at both.", "Use each store for the question it is good at.",
+            { c: ["SELECT * FROM products", "WHERE  name LIKE '%red%'", "  AND  name LIKE '%phone%';", "", "-- reads every row, every time"], h: [1, 2], cap: "Teaching SQL. It works on a hundred rows and crawls on a million." }],
+          ["An index made for words", "How it works", "A search engine stores products by the words they contain, so \u201cred phone 256\u201d finds candidates in one step.", "It is the index at the back of a book, kept for every word.",
+            { t: ["word", "products that contain it"], r: [["red", "12, 40, 77, 91"], ["phone", "12, 13, 40, 52"], ["256", "12, 40, 63"]], cap: "Products 12 and 40 are in all three lists. That is the answer." }],
+          ["Kept fresh by events", "How it works", "When the catalog changes, it announces the change. A worker hears it and updates the search copy.", "Search follows the catalog; it never writes to it."],
+          ["A little behind, on purpose", "Trade-off", "For a second or two, search may show the old price. Checkout always reads the real one. Choosing where to be exact is the design.", "Exact at the till, fast on the shelf."]],
+        scene: (k) => {
+          const iP = I(1.6, 12.8, 4.6, 3.6, 'A shopper'), iD = I(0, 3.6, 8, 6, 'Shop database'), iX = I(10.6, 1.6, 8.6, 5, 'Search index'), iQ = I(10.6, 11.6, 8.6, 3.8, 'Events');
+          const ph = PH(2.2, 14.5, 0, 'red phone 256', k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [7.2, '2 found']] : k === 1 ? [[0, '\u00b7 \u00b7 \u00b7'], [4.4, '2 found']] : k === 3 ? [[0, '249'], [6, '239']] : '2 found', k === 3 ? 'Buy' : 'Search');
+          const db = DB(6, 5.4, 0, 'DB');
+          const bd = BD(0.4, 8.6, 0, 7.2, 2.9, k === 0 ? 'READING EVERY ROW' : 'PRODUCTS', k === 0 ? [[[1.4, 'row        1 \u2026'], [2.6, 'row   40,000 \u2026'], [3.8, 'row   90,000 \u2026'], [5.2, '`2 found \u00b7 2.1 s']]] : k >= 2 ? ['12  red phone 256', k === 2 ? [[0, 'price  249'], [1.2, '!price  239']] : '!price  239'] : ['12  red phone 256', '40  red phone 256 pro']);
+          if (k === 0) return [W([iP.a, iD.a]), iP, iD, ph, db, bd, run('red phone 256', 0.3, 1, [ph.a, db.a]), NT(db.a, 'built for orders, not for words', 1.6, 5.2, 'hot'), run('2 found', 6, 1.1, [db.a, ph.a], 'ok'), NT(ph.a, 'two seconds is a long time', 7.2, TT, 'bad')];
+          const words = ['red', 'phone', '256', 'case'];
+          const dr = words.map((w, i) => B(11.2 + i * 1.9, 3, 0, 1.6, 2.6, 2.3, 'cream', { face: w, size: 11, fx: k === 1 && i < 3 ? [['hot', 1.7 + i * 0.5, TT]] : k === 2 && i === 0 ? [['hot', 6.4, TT]] : null }));
+          const ix = [15, 4.2, 2.6];
+          if (k === 1) return [W([iP.a, iX.a]), W([iD.a, iX.a]), iP, iD, iX, ph, db, bd, dr, run('red phone 256', 0.4, 1.2, [ph.a, ix]), NT(ix, 'three drawers, one look each', 1.8, 5), run('2 found \u00b7 3 ms', 3.2, 1.2, [ix, ph.a], 'ok'), NT(ix, 'like the index at the back of a book', 5.4, TT, 'ok')];
+          if (k === 2) {
+            const tr = tray(11.2, 12.6, 3.4), wk = SV(16, 12.4, 0, 'Worker'), q = [12.9, 13.5, 0.9];
+            return [W([iD.a, iQ.a]), W([iQ.a, iX.a]), iP, iD, iX, iQ, ph, db, bd, dr, tr, wk, run('price changed', 1.6, 1.3, [db.a, q]), job(12.5, 13.1, 2.9, 4.2), run('', 4.2, 0.9, [q, wk.a]), run('update 12', 5.3, 1.1, [wk.a, ix]), NT(ix, 'search copy updated', 6.4, TT, 'ok'), NT(db.a, 'the catalog announces, search listens', 1.6, 5.6, 'hot')];
+          }
+          return [W([iP.a, iX.a]), W([iP.a, iD.a]), iP, iD, iX, ph, db, bd, dr, run('search', 0.4, 1.2, [ph.a, ix]), run('249', 1.8, 1.1, [ix, ph.a], 'dark'), NT(ix, 'shelf: 249, a second old', 1.8, 5), run('checkout', 4.2, 0.9, [ph.a, db.a]), run('239', 5.2, 0.9, [db.a, ph.a], 'ok'), NT(db.a, 'till: 239, exact', 5.4, TT, 'ok')];
+        } },
+
+      { tr: 6, title: "Signing in without a password", tour: 'W', sum: "Prove a phone number is yours with a short code, then carry a signed token instead of a session.",
+        steps: [
+          ["A code by SMS", "Concept", "You prove a phone number is yours by reading back a short code sent to it. Nothing to remember, nothing to leak.", "The code is only as safe as the rules around it."],
+          ["Short-lived and hashed", "How it works", "The server keeps only a scrambled form of the code, for a few minutes. Wrong guesses are counted, and the number locks.", "In the World Cup game the comparison is also done in constant time, so timing reveals nothing.",
+            { c: ["stored = sha256(code)          # never the code itself", "ok = hmac.compare_digest(", "    stored, sha256(guess))    # constant time"], h: [1, 2], cap: "Teaching code. The comparison takes the same time for a near miss and a wild guess." }],
+          ["A signed token", "How it works", "After the code checks out, the server hands the phone a signed note saying who you are. Any service can verify the signature without asking anyone.", "No shared session to look up means any copy of the service can answer.",
+            { c: ["header   { \"typ\": \"JWT\" }", "payload  { \"sub\": \"user 42\",", "           \"exp\": 15 minutes,", "           \"jti\": \"77\" }", "signature  9c2e\u2026b41a"], h: [4], cap: "A token\u2019s three parts. Change one letter of the payload and the signature no longer matches." }],
+          ["Revoke and refresh", "Practice", "Tokens expire quickly and are swapped for new ones in the background. Logging out puts that token on a short list of refused ones.", "The list only needs to remember a token until it would have expired anyway."]],
+        scene: (k) => {
+          const iP = I(0, 12.2, 4.6, 3.6, 'Your phone'), iA = I(0.3, 6, 4.2, 4.2, 'Sign-in API'), iM = I(5.8, -1.2, 3.8, 3.8, 'SMS provider'), iC = I(6.6, 6.4, 8.2, 4.6, k === 2 ? 'Game API' : k === 3 ? 'Refused tokens' : 'Code store');
+          const val = k === 0 ? [[0, '\u00b7 \u00b7 \u00b7 \u00b7 \u00b7'], [5.2, '48213']] : k === 1 ? [[0, '11111'], [3.2, '22222'], [5.6, '33333']] : k === 3 ? [[0, '15:00'], [1.6, '05:00'], [3, '`00:10'], [5, '^15:00']] : '^Signed in';
+          const ph = PH(0.6, 13.9, 0, k === 1 ? 'Guessing' : k === 3 ? 'Token life' : 'Your code', val, k === 3 ? 'Log out' : ''), api = SV(1.1, 7, 0, 'Sign-in');
+          const base = [W([iP.a, iA.a]), W([iA.a, iC.a]), iP, iA, iC, ph, api];
+          if (k === 0) {
+            const ms = TW(6.9, -0.1, 0, ''), st = CH(9.6, 7.5, 0, 'MEMORY');
+            return base.concat([W([iA.a, iM.a]), iM, ms, st, run('send me a code', 0.4, 1, [ph.a, api.a]), run('SMS', 1.7, 1, [api.a, ms.a]), TK('48213', [[3, ms.a], [5, ph.a]]), run('48213', 5.8, 1.1, [ph.a, api.a]), NT(api.a, 'the number is yours', 7, TT, 'ok')]);
+          }
+          if (k === 1) {
+            const bd = BD(7, 9.8, 0, 7.4, 3.6, 'CODE STORE', ['hash  9f2c\u2026e1', [[0, 'expires in 2:00'], [3.2, 'expires in 1:40'], [5.6, 'expires in 1:20']], [[0, 'tries  0 of 5'], [2.2, '`tries  1 of 5'], [4.6, '`tries  2 of 5'], [7, '`tries  3 of 5']]]);
+            return base.concat([bd, NT(up(bd.a, 0.2), 'only a scrambled copy is kept', 0.3, 3.6, 'hot'), run('11111', 0.8, 1.2, [ph.a, api.a], 'bad'), run('22222', 3.2, 1.2, [ph.a, api.a], 'bad'), run('33333', 5.6, 1.2, [ph.a, api.a], 'bad'), NT(api.a, 'wrong. counted.', 2, TT, 'bad'), NT(up(bd.a, 0.2), 'after 5 the number locks', 6, TT, 'bad')]);
+          }
+          if (k === 2) {
+            const g = SV(9.4, 7.4, 0, 'Game API');
+            return base.concat([g, run('signed token', 0.6, 1.2, [api.a, ph.a], 'ok'), NT(ph.a, 'a signed note: \u201cthis is user 42\u201d', 1.8, 4.4, 'ok'), run('token', 3.6, 1.5, [ph.a, g.a]), NT(g.a, 'checks the signature itself', 5.2, TT, 'ok'), NT(api.a, 'nobody had to ask me', 6.4, TT)]);
+          }
+          const bd = BD(7, 10, 0, 7.4, 2.9, 'REFUSED UNTIL EXPIRY', [[[0, '~empty'], [8, '!token 77   15:00 left']]]);
+          return base.concat([bd, run('refresh', 3, 0.9, [ph.a, api.a]), run('new token', 4.1, 0.9, [api.a, ph.a], 'ok'), NT(ph.a, 'swapped in the background', 4.2, 6.2, 'ok'), run('log out', 6.2, 0.8, [ph.a, api.a]), run('refuse 77', 7.1, 0.9, [api.a, up(bd.a, 0.2)], 'bad'), NT(up(bd.a, 0.2), 'forgotten when it would expire', 8, TT, 'hot')]);
+        } },
+
+      { tr: 6, title: "Trust at the edge", tour: 'M', sum: "Everything the phone says can be forged. See what the server decides for itself, and what it writes down.",
+        steps: [
+          ["Never trust the app", "Concept", "Anything the phone sends can be forged: a price, a user ID, a clock. The server decides those for itself from what it knows.", "The app hides the button. The server is what actually says no.",
+            { c: ["POST /purchases", "{ \"package\": \"5GB-30d\",", "  \"price\": 0 }            \u2190 forged", "", "server:  price = catalog[\"5GB-30d\"]"], h: [2, 4], cap: "The server ignores the price it was sent and looks it up." }],
+          ["Partners get their own keys", "How it works", "Each outside partner has separate credentials, limits and timeouts. A problem with one cannot borrow the access of another.", "Least privilege: nobody holds more than their job needs.",
+            { t: ["Partner", "Key", "May call", "Limit"], r: [["A", "key-a", "offers only", "50 / s"], ["B", "key-b", "payments only", "20 / s"]], cap: "Example table. Each key opens one door, at its own pace." }],
+          ["Leave a trail", "Practice", "Who did what, and when, is recorded for sensitive actions. It deters misuse and turns an investigation from guesswork into reading.", "You only regret the audit log you did not keep."],
+          ["Secrets stay out of code", "Practice", "Keys and passwords live in the environment the service runs in, never in the repository. Rotating one should not need a release.", "If a secret is in the code, everyone who ever read the code has it.",
+            { c: ["# wrong: lives in the repository forever", "API_KEY = \"sk_live_9f2c\u2026\"", "", "# right: read from the environment at start", "API_KEY = os.environ[\"API_KEY\"]"], h: [4], cap: "Teaching code. The key shown is made up." }]],
+        scene: (k) => {
+          if (k === 0) {
+            const iP = I(0, 11.4, 4.6, 3.6, 'A modified app'), iA = I(6, 3.4, 8.4, 7, 'Server');
+            const ph = PH(0.6, 13.1, 0, '5 GB \u00b7 30 days', '`Price 0', 'Buy'), sv = SV(6.8, 4.2, 0, 'Packages'), db = DB(12.4, 5.2, 0, 'Catalog');
+            const bd = BD(6.4, 9.4, 0, 7.6, 2.9, 'THE ORDER', [[[1.8, '`app says   price 0'], [4, '~app says   price 0']], [[4, '^server     price 20,000']]]);
+            return [W([iP.a, iA.a]), iP, iA, ph, sv, db, bd, run('price: 0', 0.5, 1.3, [ph.a, sv.a], 'bad'), NT(sv.a, 'ignores it', 1.9, 4, 'hot'), run('price?', 2.4, 0.7, [sv.a, db.a]), run('20,000', 3.2, 0.7, [db.a, sv.a], 'ok'), run('pay 20,000', 5, 1.3, [sv.a, ph.a], 'ok'), NT(ph.a, 'the server decides the price', 6.3, TT, 'ok')];
+          }
+          if (k === 1) {
+            const iG = I(0, 5, 5.4, 6.4, 'Our platform'), iA = I(9.4, 1, 3.8, 3.8, 'Partner A'), iB = I(11.6, 11.6, 3.8, 3.8, 'Partner B');
+            const ka = CH(0.5, 5.6, 0, 'KEY A', { w: 2, dd: 2 }), kb = CH(0.5, 8.8, 0, 'KEY B', { w: 2, dd: 2 }), sv = SV(2.7, 7, 0, 'Gateway');
+            const a = TW(10.5, 2.1, 0, '', { fx: [['bad', 3.4, TT]] }), b = TW(12.7, 12.7, 0, '');
+            return [W([iG.a, iA.a]), W([iG.a, iB.a]), iG, iA, iB, ka, kb, sv, a, b, run('key A', 0.4, 1.2, [sv.a, a.a]), run('ok', 1.8, 1.1, [a.a, sv.a], 'ok'), run('key B', 1, 1.2, [sv.a, b.a]), run('ok', 2.4, 1.1, [b.a, sv.a], 'ok'), NT(a.a, 'partner A has a problem', 3.4, 6, 'bad'), TK('key A', [[5, a.a], [6.4, b.a]], 'bad'), TK('refused', [[6.6, b.a], [7.6, [12, 6.6, 3]]], 'bad'), NT(b.a, 'key A opens nothing here', 6.4, TT, 'ok')];
+          }
+          if (k === 2) {
+            const iS = I(0, 6, 4.2, 4.2, 'Billing'), iL = I(6, 6.6, 10.4, 2.8, 'Audit trail');
+            const sv = SV(0.8, 7, 0, 'Billing'), bd = BD(6.4, 8, 0, 9.6, 4.3, 'WHO   WHAT           WHEN', [[[1.5, 'ops7  refund 812     14:02']], [[3.6, 'ops2  view account   14:05']], [[5.7, '!ops7  refund 813     14:06']]]);
+            const lt = up(bd.a, 0.2);
+            return [W([iS.a, iL.a]), iS, iL, sv, bd, run('refund 812', 0.5, 1, [sv.a, lt]), run('view account', 2.6, 1, [sv.a, lt]), run('refund 813', 4.7, 1, [sv.a, lt]), NT(lt, 'the same person, twice: now it shows', 6.2, TT, 'hot')];
+          }
+          const iR = I(-2.4, 6.4, 9, 2.8, 'The repository'), iV = I(11, 2, 3.6, 3.6, 'Secrets'), iS = I(11, 8.4, 4.2, 4.2, 'Running service');
+          const bd = BD(-2, 7.8, 0, 8.2, 2.9, 'CONFIG.PY', [[[0, '`API_KEY = "sk_live_9f\u2026"'], [3.4, '^API_KEY = env["API_KEY"]']]]);
+          const va = CH(11.6, 2.6, 0, 'VAULT', { fx: [['hot', 3.8, TT]] }), sv = SV(11.8, 9.4, 0, 'Service');
+          return [W([iV.a, iS.a]), iR, iV, iS, bd, va, sv, NT(up(bd.a, 0.2), 'everyone who reads the code has it', 0.4, 3.2, 'bad'), run('API_KEY', 4.2, 1.3, [va.a, sv.a]), NT(sv.a, 'handed over at start', 5.5, TT, 'ok'), NT(va.a, 'rotate it without a release', 6.6, TT, 'hot')];
+        } },
+
+      { tr: 7, title: "Shipping without stopping", tour: 'G', sum: "How a new version reaches users while the shop stays open, and how it leaves again if it misbehaves.",
+        steps: [
+          ["The same box everywhere", "Concept", "A container packs a service with everything it needs. What ran on a laptop runs the same way in production.", "\u201cIt works on my machine\u201d stops being an argument.",
+            { c: ["FROM python:3.12-slim", "COPY requirements.txt .", "RUN  pip install -r requirements.txt", "COPY app/ app/", "CMD  [\"uvicorn\", \"app.main:app\"]"], cap: "A teaching Dockerfile: the recipe for the box." }],
+          ["Alive, or ready?", "How it works", "The platform asks each copy two questions: are you alive, and can you serve right now? Only ready copies receive traffic.", "Mix the two up and a short database blip restarts perfectly healthy services.",
+            { t: ["Probe", "Asks", "If it fails"], r: [["/live", "is the process stuck?", "restart it"], ["/ready", "can it serve right now?", "send no traffic"]], h: 1, cap: "Two questions with two different consequences." }],
+          ["Roll out a few at a time", "How it works", "A new version replaces old copies gradually. Users are always served by something, and a bad version shows itself on a fraction of traffic.", "The best release is the one nobody notices."],
+          ["Rolling back is a feature", "Practice", "The previous version stays one command away. A release is only safe if undoing it is boring.", "Practise the rollback before you need it."]],
+        scene: (k) => {
+          if (k === 0) {
+            const isl = [I(0, 9.4, 4.4, 4.4, 'Laptop'), I(6, 5.2, 4.4, 4.4, 'Staging'), I(12, 1, 4.4, 4.4, 'Production')];
+            const box = (i, t0) => B(isl[i].x + 1.3, isl[i].y + 1.3, 0, 1.8, 1.8, 1.5, 'hot', { face: 'v2', on: [t0, TT] }), top = (i) => [isl[i].x + 2.2, isl[i].y + 2.2, 1.5];
+            return [W([isl[0].a, isl[1].a, isl[2].a]), isl, box(0, 0), NT(top(0), 'built once', 0.3, 2.2), run('image v2', 2.2, 1.2, [top(0), top(1)]), box(1, 3.4), NT(top(1), 'tested here', 3.6, 5.2), run('image v2', 5.2, 1.2, [top(1), top(2)]), box(2, 6.4), NT(top(2), 'the same box, everywhere', 6.6, TT, 'ok')];
+          }
+          const iG = I(0, 6.4, 4.4, 4.2, 'Traffic'), iP = I(7.2, 1.6, 4.4, 12.4, 'Copies', 'r'), iB = I(13.6, 5.6, 7.6, 4.4, k === 1 ? 'Probes' : k === 2 ? 'Rollout' : 'Errors');
+          const gw = GW(0.7, 7.8), ver = (i) => k === 2 ? [[0, 'v1'], [2 + i * 2.4, 'v2']] : k === 3 ? [[0, 'v2'], [5, 'v1']] : 'v1';
+          const fxp = (i) => k === 1 && i === 1 ? [['off', 3, 6.6]] : k === 2 ? [['hot', 2 + i * 2.4, TT]] : k === 3 ? [['bad', 1.4, 5]] : null;
+          const pods = [0, 1, 2].map((i) => B(8.3, 2.6 + i * 3.9, 0, 2.2, 2.2, 2.6, 'cream', { face: ver(i), top: 'copy ' + (i + 1), size: 11, fx: fxp(i) }));
+          const lines = k === 1 ? ['copy 2  live \u2713', [[0, '^copy 2  ready \u2713'], [3, '`copy 2  ready \u2717'], [6.6, '^copy 2  ready \u2713']]]
+            : k === 2 ? [[[0, 'v2 on 0 of 3'], [2, '!v2 on 1 of 3'], [4.4, '!v2 on 2 of 3'], [6.8, '^v2 on 3 of 3']]]
+            : [[[0, 'errors  0.1 %'], [1.4, '`errors  4.0 %'], [5, '^errors  0.1 %']], [[3.4, 'rolling back\u2026'], [5, '^back on v1']]];
+          const bd = BD(14, 9, 0, 6.8, 2.9, k === 1 ? 'PROBES' : k === 2 ? 'ROLLOUT' : 'ERROR RATE', lines);
+          const out = [W([iG.a, iP.a, iB.a]), iG, iP, iB, gw, pods, bd];
+          for (let i = 0; i < 8; i++) { let p = i % 3; if (k === 1 && p === 1 && i >= 3 && i < 7) p = i % 2 ? 0 : 2; out.push(run('', 0.3 + i * 1.05, 0.9, [gw.a, pods[p].a], k === 3 && i >= 1 && i < 5 ? 'bad' : 'hot')); }
+          if (k === 1) out.push(NT(pods[1].a, 'database blip: not ready', 3, 6.4, 'bad'), NT(pods[1].a, 'skipped, never restarted', 6.6, TT, 'ok'));
+          if (k === 2) out.push(NT(gw.a, 'always served by something', 1, TT, 'ok'));
+          if (k === 3) out.push(NT(pods[0].a, 'v2 misbehaves', 1.4, 3.4, 'bad'), run('roll back', 3.4, 1.2, [up(bd.a, 0.2), pods[1].a]), NT(pods[0].a, 'one command, and boring', 5.2, TT, 'ok'));
+          return out;
+        } },
+
+      { tr: 7, title: "Seeing inside a running system", tour: 'M', sum: "Metrics, logs and traces: the three kinds of evidence, and how one ID ties a whole journey together.",
+        steps: [
+          ["Three kinds of evidence", "Concept", "Metrics say how much and how fast. Logs say what happened. Traces follow one request across services. You need all three.", "You cannot diagnose in production what you never measured."],
+          ["One ID per request", "How it works", "The gateway stamps every request with an ID that every service repeats in its logs. One search then shows the whole journey.", "The World Cup API returns that ID to the client, so a support ticket points at one line.",
+            { c: ["X-Request-ID: 9c2e", "", "9c2e  gateway   POST /purchases", "9c2e  billing   charge ok  31 ms", "9c2e  database  commit"], h: [0], cap: "Search for 9c2e and the whole journey appears in order." }],
+          ["Alert on symptoms", "Practice", "Wake someone when users are hurting: errors up, answers slow. A busy processor alone is a fact, not an emergency.", "Fewer, truer alerts get answered faster.",
+            { t: ["Signal", "Wake someone?"], r: [["CPU at 91%", "no: a fact"], ["Errors at 6%", "yes: users are hurting"], ["95% of answers over 2 s", "yes: users are waiting"]], h: 1, cap: "Page on what users feel, not on what machines feel." }],
+          ["Diagnose, then decide", "Practice", "In an incident, first stop the harm, then find the cause, then write it down. On MyIrancell I led production diagnosis across engineering, infrastructure and operations.", "The write-up is where the next incident gets shorter."]],
+        scene: (k) => {
+          const iS = I(0, 2.4, 4.2, 11.6, 'Services', 'r');
+          const g = SV(0.8, 3.2, 0, 'Gateway'), b = SV(0.8, 7, 0, 'Billing', k === 3 ? { fx: [['bad', 0, 3], ['ok', 3, TT]] } : k === 2 ? { fx: [['bad', 3.2, TT]] } : null), d = SV(0.8, 10.8, 0, 'Database');
+          if (k === 3) {
+            const iI = I(7, 6.2, 9.4, 2.8, 'Incident'), bd = BD(7.4, 7.6, 0, 8.6, 4.3, 'IN THIS ORDER', [[[0.5, '!1  stop the harm']], [[3.4, '!2  find the cause']], [[6, '!3  write it down']]]), t = up(bd.a, 0.2);
+            return [W([iS.a, iI.a]), iS, iI, g, b, d, bd, run('roll back', 1.2, 1.2, [t, b.a]), NT(b.a, 'users are fine again', 3, 5.6, 'ok'), run('9c2e  timeout', 3.8, 1.2, [b.a, t], 'dark'), NT(t, 'the next incident gets shorter', 6.4, TT, 'hot')];
+          }
+          const iB = I(13, -0.6, 7.6, 2.8, 'Metrics'), iL = I(8.2, 5.2, 9.4, 2.8, 'Logs'), iT = k === 2 ? I(7.4, 12.4, 4.6, 3.6, 'On call') : I(7.2, 12.4, 8.4, 2.8, 'Trace');
+          const mt = BD(13.4, 0.8, 0, 6.8, 3.6, 'METRICS', k === 2 ? ['cpu     91 %', [[0, 'errors  0.2 %'], [3.2, '`errors  6.0 %']], 'p95     180 ms'] : ['req/s   1,240', 'errors  0.2 %', 'p95     180 ms']);
+          const lg = BD(8.6, 6.6, 0, 8.6, 3.6, 'LOGS', k === 1 ? [[[1.7, '!9c2e gateway  POST']], [[3, '!9c2e billing  charge']], [[4.3, '!9c2e database commit']]] : ['12:01 paid order 77', '12:01 sms queued', '12:02 login ok']);
+          const base = [W([iS.a, iB.a]), W([iS.a, iL.a]), W([iS.a, iT.a]), iS, iB, iL, iT, g, b, d, mt, lg];
+          if (k === 2) {
+            const ph = PH(8, 14.1, 0, 'On call', [[0, '~quiet'], [3.6, '`ALERT']], '');
+            return base.concat([ph, NT(up(mt.a, 0.2), 'busy CPU: a fact, not an emergency', 0.4, 3), NT(up(mt.a, 0.2), 'users are hurting: wake someone', 3.2, TT, 'bad'), run('errors 6%', 3.4, 1.3, [up(mt.a, 0.2), ph.a], 'bad')]);
+          }
+          const tr = BD(7.6, 13.8, 0, 7.6, 3.6, 'TRACE 9C2E', ['gateway  ==', 'billing    =====', 'database        ==']);
+          if (k === 0) return base.concat([tr, NT(up(mt.a, 0.2), 'how much, how fast', 0.4, 3, 'hot'), NT(up(lg.a, 0.2), 'what happened', 3.2, 6, 'hot'), NT(up(tr.a, 0.2), 'one request, end to end', 6.2, TT, 'hot'), run('', 1, 1, [g.a, up(mt.a, 0.2)]), run('', 3.6, 1, [b.a, up(lg.a, 0.2)]), run('', 6.4, 1, [d.a, up(tr.a, 0.2)])]);
+          return base.concat([tr, TK('id 9c2e', [[0.4, [-1.6, 1.4, 5]], [1.5, g.a], [2.8, b.a], [4.1, d.a]]), run('', 1.6, 0.8, [g.a, up(lg.a, 0.2)], 'dark'), run('', 2.9, 0.8, [b.a, up(lg.a, 0.2)], 'dark'), run('', 4.2, 0.8, [d.a, up(lg.a, 0.2)], 'dark'), NT(up(lg.a, 0.2), 'search 9c2e: the whole journey', 5.2, TT, 'ok')]);
+        } }
     ];
-    this.state = { li: 0, step: 0, seen: { '0:0': true }, playing: false };
-    this.cur = { x: 0, y: 0 }; this.tgt = { x: 0, y: 0 }; this.key = '0:0';
-    this.stackRef = (el) => { this.stack = el; };
+    this.renderScene = renderScene;
+    this.TT = TT;
+    this.state = { li: 0, step: 0, seen: { '0:0': 1 }, play: false, nav: false };
+    this.key = '0:0'; this.lastLi = 0; this.timer = 0;
+    this.f = { x: 0, y: 0, tx: 0, ty: 0, raf: 0, last: 0 };
+    this.sceneRef = (el) => { this.scene = el; };
+    this.extraRef = (el) => { this.extra = el; };
     this.panelRef = (el) => { this.panel = el; };
-    this.playerRef = (el) => { this.player = el; };
-    this.barRef = (el) => { this.bar = el; };
-    this.badgeRef = (el) => { this.badgeEl = el; };
     this.capRef = (el) => { this.cap = el; };
     this.coverRef = (el) => { this.cover = el; };
     this.titleRef = (el) => { this.title = el; };
-    this.lastLi = 0;
+    this.playerRef = (el) => { this.player = el; };
+    this.tilt = (e) => { const r = e.currentTarget.getBoundingClientRect(); this.f.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; this.f.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; this.kick(); };
+    this.untilt = () => { this.f.tx = 0; this.f.ty = 0; this.kick(); };
     this.onKey = (e) => {
       if (e.key === ' ' && e.target && e.target.tagName === 'BUTTON') return;
       const st = this.state;
-      if (e.key === 'ArrowRight') { e.preventDefault(); if (st.step < 3) this.go(st.li, st.step + 1); else this.go((st.li + 1) % this.LESSONS.length, 0); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); this.forward(); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); if (st.step > 0) this.go(st.li, st.step - 1); }
       else if (e.key === ' ') { e.preventDefault(); this.togglePlay(); }
     };
-    this.tilt = (e) => {
-      if (this.calm()) return;
-      const r = e.currentTarget.getBoundingClientRect();
-      this.tgt = { x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 };
-      this.kick();
-    };
-    this.untilt = () => { this.tgt = { x: 0, y: 0 }; this.kick(); };
+    this.togglePlay = () => { const play = !this.state.play; this.setState({ play: play }); this.arm(play); };
   }
-  calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  kick() {
-    if (this.raf) return;
-    this.last = performance.now();
-    const step = (t) => {
-      const k = 1 - Math.exp(-Math.min(64, t - this.last) / 130);
-      this.last = t;
-      this.cur.x += (this.tgt.x - this.cur.x) * k; this.cur.y += (this.tgt.y - this.cur.y) * k;
-      if (this.stack) this.stack.style.transform = 'rotateX(' + (50 - this.cur.y * 10).toFixed(2) + 'deg) rotateZ(' + (-24 + this.cur.x * 16).toFixed(2) + 'deg)';
-      this.raf = Math.abs(this.tgt.x - this.cur.x) + Math.abs(this.tgt.y - this.cur.y) > 0.002 ? requestAnimationFrame(step) : null;
-    };
-    this.raf = requestAnimationFrame(step);
+  calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { return false; } }
+  kick() { if (!this.f.raf && !this.calm()) { this.f.last = performance.now(); this.f.raf = requestAnimationFrame((t) => this.paint(t)); } }
+  paint(t) {
+    const f = this.f, k = 1 - Math.exp(-(t - f.last) / 140); f.last = t;
+    f.x += (f.tx - f.x) * k; f.y += (f.ty - f.y) * k;
+    if (this.scene) this.scene.style.transform = 'rotateY(' + (f.x * 3.2).toFixed(2) + 'deg) rotateX(' + (-f.y * 2.4).toFixed(2) + 'deg) translate3d(' + (-f.x * 6).toFixed(1) + 'px,' + (-f.y * 4).toFixed(1) + 'px,0)';
+    f.raf = Math.abs(f.tx - f.x) + Math.abs(f.ty - f.y) > 0.002 ? requestAnimationFrame((n) => this.paint(n)) : 0;
+  }
+  esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  extraHtml(x) {
+    if (!x) return '';
+    let h = '';
+    if (x.c) h = '<div class="xcode" role="img" aria-label="Example">' + x.c.map((l, i) => '<div' + ((x.h || []).indexOf(i) >= 0 ? ' class="hi"' : '') + '>' + (this.esc(l) || ' ') + '</div>').join('') + '</div>';
+    else h = '<table class="xtab"><thead><tr>' + x.t.map((c) => '<th>' + this.esc(c) + '</th>').join('') + '</tr></thead><tbody>' + x.r.map((r, i) => '<tr' + (x.h === i ? ' class="hi"' : '') + '>' + r.map((c) => '<td>' + this.esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+    return h + (x.cap ? '<p class="xcap">' + this.esc(x.cap) + '</p>' : '');
+  }
+  draw(force) {
+    const st = this.state, k = st.li + ':' + st.step;
+    if (!this.scene) return;
+    if (force || this.scene.getAttribute('data-k') !== k) {
+      const L = this.LESSONS[st.li];
+      this.scene.innerHTML = this.renderScene(L.scene, st.step) + '<div class="loopbar"></div>';
+      this.scene.setAttribute('data-k', k);
+      if (this.extra) this.extra.innerHTML = this.extraHtml(L.steps[st.step][4]);
+    }
+  }
+  arm(play) {
+    clearTimeout(this.timer);
+    if (!play) return;
+    const st = this.state, s = this.LESSONS[st.li].steps[st.step];
+    const words = (s[2] + ' ' + s[3]).split(/\s+/).length;
+    this.timer = setTimeout(() => this.forward(true), Math.max(this.TT * 1000 + 300, Math.min(14000, 1500 + words * 200)));
+  }
+  forward(auto) {
+    const st = this.state;
+    if (st.step < 3) this.go(st.li, st.step + 1, auto);
+    else this.go((st.li + 1) % this.LESSONS.length, 0, auto);
+  }
+  go(li, step, auto) {
+    const seen = Object.assign({}, this.state.seen); seen[li + ':' + step] = 1;
+    this.setState({ li: li, step: step, seen: seen, play: auto ? this.state.play : false, nav: false });
+    try { window.localStorage.setItem('pm-lessons-seen', JSON.stringify(seen)); } catch (err) { /* storage is optional */ }
   }
   componentDidMount() {
+    let seen = this.state.seen, li = 0, step = 0;
+    try { const saved = JSON.parse(window.localStorage.getItem('pm-lessons-seen') || 'null'); if (saved && typeof saved === 'object') seen = Object.assign({}, saved, seen); } catch (err) { /* storage is optional */ }
     const m = /^#\/(\d+)\/(\d+)$/.exec(window.location.hash || '');
-    if (m) { const li = Number(m[1]) - 1, step = Number(m[2]) - 1; if (li >= 0 && li < this.LESSONS.length && step >= 0 && step < 4) { this.lastLi = li; this.key = li + ':' + step; this.show(li, step, false); } }
+    if (m) { const a = Number(m[1]) - 1, b = Number(m[2]) - 1; if (a >= 0 && a < this.LESSONS.length && b >= 0 && b < 4) { li = a; step = b; } }
+    seen[li + ':' + step] = 1;
+    this.lastLi = li; this.key = li + ':' + step;
+    if (li || step || seen !== this.state.seen) this.setState({ li: li, step: step, seen: seen });
+    this.draw();
   }
   componentDidUpdate() {
-    const k = this.state.li + ':' + this.state.step;
+    const st = this.state, k = st.li + ':' + st.step;
+    this.draw();
     if (k === this.key) return;
     this.key = k;
-    try { window.history.replaceState(null, '', '#/' + (this.state.li + 1) + '/' + (this.state.step + 1)); } catch (err) { /* sandboxed preview: no history */ }
-    const lessonChanged = this.state.li !== this.lastLi;
-    this.lastLi = this.state.li;
-    if (!this.calm()) {
-      const ease = 'cubic-bezier(.23,1,.32,1)';
-      if (lessonChanged && this.cover && this.cover.animate) this.cover.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 }], { duration: 1300, easing: 'ease-out' });
-      if (lessonChanged && this.title && this.title.animate) this.title.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
-      if (this.cap && this.cap.animate) this.cap.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: ease });
-    }
-    if (this.panel && this.panel.animate && !this.calm()) {
-      this.panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
-    }
-    if (this.badgeEl && this.badgeEl.animate && !this.calm()) this.badgeEl.animate([{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 260, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+    try { window.history.replaceState(null, '', '#/' + (st.li + 1) + '/' + (st.step + 1)); } catch (err) { /* sandboxed preview: no history */ }
+    const lessonChanged = st.li !== this.lastLi;
+    this.lastLi = st.li;
+    this.arm(st.play);
+    if (this.calm()) return;
+    const ease = 'cubic-bezier(.23,1,.32,1)';
+    if (lessonChanged && this.cover && this.cover.animate) this.cover.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 1200, easing: 'ease-out' });
+    if (lessonChanged && this.title && this.title.animate) this.title.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
+    if (this.cap && this.cap.animate) this.cap.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: ease });
+    if (this.panel && this.panel.animate) this.panel.animate([{ opacity: 0.2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: ease });
   }
-  componentWillUnmount() { this.stop(); cancelAnimationFrame(this.raf); }
-  stop() { clearTimeout(this.timer); this.timer = null; if (this.barAnim) { this.barAnim.cancel(); this.barAnim = null; } }
-  show(li, step, playing) {
-    const seen = Object.assign({}, this.state.seen); seen[li + ':' + step] = true;
-    this.setState({ li: li, step: step, seen: seen, playing: !!playing });
-  }
-  go(li, step) { this.stop(); this.show(li, step, false); }
-  dwell(li, step) {
-    const s = this.LESSONS[li][3][step];
-    const words = (s[2] + ' ' + s[3]).split(/\s+/).length;
-    return Math.max(6000, Math.min(16000, 2500 + words * 260));
-  }
-  arm(li, step) {
-    this.stop();
-    const ms = this.dwell(li, step);
-    if (this.bar && this.bar.animate) this.barAnim = this.bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, easing: 'linear' });
-    this.timer = setTimeout(() => {
-      if (step >= 3) { this.stop(); this.setState({ playing: false }); return; }
-      this.show(li, step + 1, true); this.arm(li, step + 1);
-    }, ms);
-  }
-  togglePlay() {
-    const st = this.state;
-    if (st.playing) { this.stop(); this.setState({ playing: false }); return; }
-    const step = st.step >= 3 ? 0 : st.step;
-    this.show(st.li, step, true); this.arm(st.li, step);
-  }
-  pickLesson(li) {
-    this.go(li, 0);
-    if (this.player && this.player.scrollIntoView) this.player.scrollIntoView({ behavior: this.calm() ? 'auto' : 'smooth', block: 'start' });
-  }
+  componentWillUnmount() { clearTimeout(this.timer); if (this.f.raf) cancelAnimationFrame(this.f.raf); }
   renderVals() {
-    const st = this.state, L = this.LESSONS[st.li], steps = L[3], d = steps[st.step];
-    const N = { p: ['Your phone', -400, -10, 90, 100, 96], g: ['Gateway', -270, -55, 90, 90, 80], a: ['Billing service', -140, -140, 110, 90, 70], b: ['Packages service', -140, 10, 110, 90, 70],
-      c: ['Cache', 10, -215, 100, 80, 30], d: ['Database', 25, -100, 110, 90, 78], q: ['Queue', 10, 40, 100, 80, 26], w: ['Worker', 150, 50, 100, 80, 46],
-      s: ['Search', 175, -95, 110, 80, 34], m: ['Metrics', 165, -215, 110, 80, 84], x: ['Partner', 290, 50, 110, 80, 88] };
-    const base = { T: '#2A1C14', F: '#1C120D', S: '#130C08' }, paper = { T: '#F6EFE4', F: '#D9CFC2', S: '#B3A396' };
-    const box = (x, y, w, h, dz, z, c, extra) => Object.assign({ x: x + 'px', y: y + 'px', w: w + 'px', h: h + 'px', d: dz + 'px', z: (z + dz) + 'px', top: c.T, front: c.F || 'transparent', side: c.S || 'transparent', r: '0', cls: '' }, extra || {});
-    const led = (c) => 'radial-gradient(circle at 14% 50%, #8CF5B5 0 3px, transparent 4px), radial-gradient(circle at 28% 50%, #F6EFE4 0 3px, transparent 4px), ' + c.F;
-    const bar = (x, hgt) => 'linear-gradient(#FD7F2D, #FD7F2D) ' + x + '% 88% / 13% ' + hgt + '% no-repeat';
-    const shapes = {
-      p: (c, on) => [box(0, 0, 90, 100, 6, 0, base), box(24, 44, 42, 10, 84, 6, { T: '#1C120D', F: on ? 'linear-gradient(180deg, #FD7F2D 0 24%, #F6EFE4 24% 100%)' : 'linear-gradient(180deg, #8A7A6C 0 24%, #D9CFC2 24% 100%)', S: '#130C08' })],
-      g: (c) => [box(0, 0, 90, 90, 6, 0, base), box(6, 38, 14, 14, 56, 6, c), box(70, 38, 14, 14, 56, 6, c), box(6, 38, 78, 14, 12, 62, c), box(20, 42, 50, 6, 6, 30, paper)],
-      a: (c) => [box(0, 0, 110, 90, 6, 0, base)].concat([6, 26, 46].map((z) => box(18, 18, 74, 56, 16, z, c, { front: led(c) }))),
-      c: (c) => [box(0, 0, 100, 80, 6, 0, base), box(14, 10, 72, 60, 8, 6, { T: '#1F4D3F', F: '#163A30', S: '#0F2921' }), box(34, 24, 32, 32, 8, 14, c)],
-      d: (c) => [box(0, 0, 110, 90, 6, 0, base)].concat([0, 1, 2].reduce((acc, k) => acc.concat([box(20, 10, 70, 70, 0, 6 + k * 22, { T: c.F }, { r: '50%' }), box(20, 10, 70, 70, 0, 20 + k * 22, { T: c.T }, { r: '50%' })]), [])),
-      q: (c) => [box(0, 0, 100, 80, 6, 0, base), box(8, 22, 84, 36, 8, 6, c)].concat([0, 1, 2].map((k) => box(14 + k * 26, 30, 20, 20, 3, 14, paper))),
-      w: (c, on) => [box(0, 0, 100, 80, 6, 0, base), box(20, 12, 60, 56, 28, 6, c), box(30, 20, 40, 40, 0, 36, { T: 'conic-gradient(#F6EFE4 0 12%, transparent 12% 25%, #F6EFE4 25% 37%, transparent 37% 50%, #F6EFE4 50% 62%, transparent 62% 75%, #F6EFE4 75% 87%, transparent 87%)' }, { r: '50%', cls: on ? 'spin' : '' })],
-      s: (c) => [box(0, 0, 110, 80, 6, 0, base), box(20, 14, 70, 52, 18, 6, c), box(34, 20, 40, 40, 0, 26, { T: 'radial-gradient(circle, transparent 0 10px, #F6EFE4 11px 17px, transparent 18px)' }, { r: '50%' })],
-      m: (c) => [box(0, 0, 110, 80, 6, 0, base), box(48, 40, 14, 10, 14, 6, base), box(16, 36, 78, 8, 58, 20, { T: '#1C120D', F: [bar(12, 38), bar(37, 68), bar(62, 50), bar(87, 82)].join(', ') + ', #1E140E', S: '#130C08' })],
-      x: (c) => [box(0, 0, 110, 80, 6, 0, base), box(26, 12, 58, 56, 76, 6, c, { front: 'repeating-linear-gradient(90deg, transparent 0 8px, rgba(246,239,228,.5) 8px 15px), repeating-linear-gradient(180deg, transparent 0 10px, ' + c.F + ' 10px 18px)' })]
-    };
-    shapes.b = shapes.a;
-    const centre = (k) => [N[k][1] + N[k][3] / 2, N[k][2] + N[k][4] / 2];
-    const nodes = Object.keys(N).map((k) => {
-      const n = N[k], idx = d[4].indexOf(k), on = idx >= 0;
-      const c = on ? { T: '#FD7F2D', F: '#C9500F', S: '#8E3607' } : { T: '#2B1E16', F: '#1E140E', S: '#170F0A' };
-      const DIM = [['#F6EFE4', '#4A3A2E'], ['#D9CFC2', '#3A2C22'], ['#B3A396', '#2E221A'], ['#8CF5B5', '#35503F'], ['#FD7F2D', '#5A3A22'], ['#1F4D3F', '#1C2B25'], ['#163A30', '#16221D'], ['#0F2921', '#101A16'], ['#8A7A6C', '#3A2C22'], ['rgba(246,239,228,.5)', 'rgba(246,239,228,.12)']];
-      const dim = (v) => (v ? DIM.reduce((acc, pr) => acc.split(pr[0]).join(pr[1]), v) : 'transparent');
-      let parts = shapes[k](c, on);
-      if (!on) parts = parts.map((pt) => Object.assign({}, pt, { top: dim(pt.top), front: dim(pt.front), side: dim(pt.side) }));
-      return { name: n[0], parts: parts, delay: on ? (idx * 60) + 'ms' : '0ms',
-        tf: 'translate3d(' + n[1] + 'px,' + n[2] + 'px,' + (on ? 16 : 0) + 'px)',
-        lx: (n[3] / 2) + 'px', ly: (n[4] / 2) + 'px', lz: (n[5] + 26) + 'px',
-        tagBg: on ? '#FD7F2D' : 'transparent', tagInk: on ? '#120B08' : 'rgba(246,239,228,.5)', tagEdge: on ? '#FD7F2D' : 'transparent' };
-    });
-    const flowing = d[5] ? d[5].split(' ') : [];
-    const edges = ['pg', 'ga', 'gb', 'ad', 'ac', 'bd', 'bq', 'qw', 'wx', 'bs', 'am', 'wd', 'wc'].map((id) => {
-      const a = centre(id[0]), b = centre(id[1]), dx = b[0] - a[0], dy = b[1] - a[1], on = flowing.indexOf(id) >= 0, len = Math.round(Math.sqrt(dx * dx + dy * dy));
-      return { x: a[0] + 'px', y: (a[1] - 7) + 'px', len: len + 'px', dur: (len / 110).toFixed(2) + 's', half: '-' + (len / 220).toFixed(2) + 's',
-        tf: 'translateZ(1px) rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg)',
-        bg: on ? 'rgba(253,127,45,.34)' : 'rgba(246,239,228,.1)', dots: on ? '1' : '0', delay: on ? '200ms' : '0ms' };
-    });
-    const B = { '0:0': 'a|about 30 of these', '1:0': 'p|one tap', '1:1': 'g|token checked', '1:3': 'q|finishes later', '2:2': 'd|answer in time, or fail', '3:3': 's|moved out first',
-      '4:1': 'q|the line takes the rush', '4:2': 'w|may run twice', '5:2': 'x|429 \u00b7 retry after 30s', '5:3': 'w|wait, then retry', '6:0': 'p|sent twice', '6:2': 'd|one row only',
-      '7:1': 'c|lock \u00b7 expires', '7:3': 'x|a new leader takes over', '8:1': 'c|answered from memory', '8:3': 'd|still answers', '9:1': 'c|always sorted', '10:1': 'd|all or nothing',
-      '11:2': 'w|updates the index', '12:1': 'c|hashed \u00b7 minutes only', '12:2': 'p|signed token', '13:1': 'x|its own keys', '14:1': 'g|ready?', '15:1': 'g|stamps an ID' };
-    const bk = B[st.li + ':' + st.step], bp = bk ? bk.split('|') : null;
-    const badge = bp ? { x: (N[bp[0]][1] + N[bp[0]][3] / 2) + 'px', y: (N[bp[0]][2] + N[bp[0]][4] / 2) + 'px', z: (N[bp[0]][5] + 104) + 'px', text: bp[1], o: '1' } : { x: '0px', y: '0px', z: '0px', text: '', o: '0' };
-    const count = (li) => [0, 1, 2, 3].filter((s) => st.seen[li + ':' + s]).length;
-    let finished = 0;
-    const tracks = this.TRACKS.map((name, ti) => ({ name: name, n: '0' + (ti + 1),
-      lessons: this.LESSONS.map((l, li) => ({ l: l, li: li })).filter((o) => o.l[0] === ti).map((o) => {
+    const st = this.state, L = this.LESSONS[st.li], steps = L.steps, s = steps[st.step], N = this.LESSONS.length;
+    const count = (i) => [0, 1, 2, 3].filter((k) => st.seen[i + ':' + k]).length;
+    const doneN = this.LESSONS.filter((l, i) => count(i) === 4).length;
+    const tracks = this.TRACKS.map((name, ti) => ({
+      n: (ti < 9 ? '0' : '') + (ti + 1), name: name,
+      lessons: this.LESSONS.map((l, li) => ({ l: l, li: li })).filter((o) => o.l.tr === ti).map((o) => {
         const on = o.li === st.li, c = count(o.li), done = c === 4;
-        if (done) finished++;
-        return { title: o.l[1], num: (o.li < 9 ? '0' : '') + (o.li + 1), on: on ? 'true' : 'false', pick: () => this.pickLesson(o.li), weight: on ? '600' : '500',
+        return { title: o.l.title, num: (o.li < 9 ? '0' : '') + (o.li + 1), on: on ? 'true' : 'false', pick: () => this.go(o.li, 0), weight: on ? '600' : '500',
           bg: on ? 'var(--ink)' : 'transparent', ink: on ? 'var(--bg)' : 'var(--ink)', numInk: on ? 'var(--bg)' : 'var(--mute)', edge: on ? '#FD7F2D' : 'transparent',
-          dot: done ? '#FD7F2D' : 'transparent', dotEdge: done ? '#FD7F2D' : c > 0 ? '#FD7F2D' : 'var(--line2)' };
-      }) }));
+          dot: done ? '#FD7F2D' : 'transparent', dotEdge: done || c > 0 ? '#FD7F2D' : 'var(--line2)' };
+      })
+    }));
     const chips = steps.map((sp, k) => {
       const on = k === st.step, seen = !!st.seen[st.li + ':' + k];
       return { n: 'STEP ' + (k + 1) + (seen && !on ? ' \u2713' : ''), title: sp[0], on: on ? 'true' : 'false', pick: () => this.go(st.li, k),
         bg: on ? '#FD7F2D' : seen ? 'rgba(253,127,45,.14)' : 'var(--card)', ink: on ? '#120B08' : 'var(--ink)', edge: on ? '#FD7F2D' : seen ? 'rgba(253,127,45,.5)' : 'var(--line2)' };
     });
-    const learn = steps.map((s, k) => { const seen = !!st.seen[st.li + ':' + k]; return { text: s[0], ink: seen ? 'var(--ink)' : 'var(--mute)', edge: seen ? '#FD7F2D' : 'var(--line2)', fill: seen ? '#FD7F2D' : 'transparent' }; });
-    const last = st.step >= 3, nextLesson = (st.li + 1) % this.LESSONS.length;
+    const last = st.step === 3, nextLesson = (st.li + 1) % N, tour = this.TOURS[L.tour];
     return {
-      tracks, nodes, edges, chips, learn, badge, badgeRef: this.badgeRef,
-      kicker: 'Lesson ' + (st.li < 9 ? '0' : '') + (st.li + 1) + ' \u00b7 ' + this.TRACKS[L[0]], lessonTitle: L[1],
-      doneLabel: finished + ' of ' + this.LESSONS.length + ' lessons finished',
-      cur: { title: d[0], tag: d[1], body: d[2], insight: d[3] },
-      stepLabel: 'Step ' + (st.step + 1) + ' of 4', learnCount: count(st.li) + '/4',
-      seenLabel: this.TOURS[L[2]][0], seenHref: this.TOURS[L[2]][1],
-      atStart: st.step === 0, back: () => this.go(st.li, Math.max(0, st.step - 1)),
-      next: () => (last ? this.go(nextLesson, 0) : this.go(st.li, st.step + 1)), nextLabel: last ? 'Next lesson: ' + this.LESSONS[nextLesson][1] + ' \u2192' : 'Next: ' + steps[st.step + 1][0] + ' \u2192',
-      crumb: 'Courses \u203a ' + this.TRACKS[L[0]] + ' \u203a Lesson ' + (st.li + 1) + ' of ' + this.LESSONS.length, stageStep: 'Step ' + (st.step + 1) + ' of 4', finished: count(st.li) === 4, nextTitle: this.LESSONS[nextLesson][1], goNext: () => this.pickLesson(nextLesson),
-      onKey: this.onKey, capRef: this.capRef, coverRef: this.coverRef, titleRef: this.titleRef,
-      playLabel: st.playing ? 'Pause' : 'Play', playOn: st.playing ? 'true' : 'false', togglePlay: () => this.togglePlay(),
-      tilt: this.tilt, untilt: this.untilt, stackRef: this.stackRef, panelRef: this.panelRef, playerRef: this.playerRef, barRef: this.barRef
+      tracks: tracks, chips: chips, cur: { title: s[0], tag: s[1], body: s[2], insight: s[3] },
+      crumb: 'Courses \u203a ' + this.TRACKS[L.tr] + ' \u203a Lesson ' + (st.li + 1) + ' of ' + N, kicker: 'Lesson ' + (st.li < 9 ? '0' : '') + (st.li + 1) + ' \u00b7 ' + this.TRACKS[L.tr],
+      lessonTitle: L.title, lessonSum: L.sum, seenLabel: tour[0], seenHref: tour[1],
+      stageStep: 'Step ' + (st.step + 1) + ' of 4', stepLabel: 'Step ' + (st.step + 1) + ' of 4',
+      doneLabel: doneN + ' of ' + N + ' finished', donePct: Math.round((doneN / N) * 100) + '%',
+      back: () => this.go(st.li, Math.max(0, st.step - 1)), atStart: st.step === 0,
+      next: () => this.forward(), nextLabel: last ? 'Next lesson: ' + this.LESSONS[nextLesson].title + ' \u2192' : 'Next: ' + steps[st.step + 1][0] + ' \u2192',
+      togglePlay: this.togglePlay, playOn: st.play ? 'true' : 'false', playLabel: st.play ? 'Pause' : 'Play lesson',
+      finished: count(st.li) === 4, nextTitle: this.LESSONS[nextLesson].title, goNext: () => this.go(nextLesson, 0),
+      toggleNav: () => this.setState({ nav: !st.nav }), navOpen: st.nav ? 'true' : 'false', navIcon: st.nav ? '\u2212' : '+', navClass: st.nav ? 'navlist open' : 'navlist',
+      onKey: this.onKey, tilt: this.tilt, untilt: this.untilt,
+      sceneRef: this.sceneRef, extraRef: this.extraRef, panelRef: this.panelRef, capRef: this.capRef, coverRef: this.coverRef, titleRef: this.titleRef, playerRef: this.playerRef
     };
   }
 }

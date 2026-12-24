@@ -38,3 +38,14 @@ Inside the design pages, images are referenced by canvas upload ids
 
 The GSM, World Cup and MyIrancell images belong to their owners. Check that
 you may use them before the site built from this design goes public.
+
+## Lessons page sources
+
+`Courses.dc.html` is assembled from `design/src/`:
+
+- `engine.js` — the isometric drawing kit (islands, servers, phones, boards, databases, moving requests), output as SVG strings
+- `lessons_a.js`, `lessons_b.js`, `lessons_c.js` — the 16 lessons: text, panel examples and one scene function per lesson
+- `page.html` — the page shell and its logic
+
+After editing them: `python3 design/src/assemble.py && python3 design/build_site.py`.
+
