@@ -24,7 +24,8 @@ EYE="font-size:15px; font-weight:600; color:var(--acc)"
 PILL="display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 26px; border-radius:999px; font-weight:600; text-decoration:none"
 WRAP="max-width:1200px; margin:0 auto; padding-left:32px; padding-right:32px"
 
-def work(href,img,alt,eye,title,body,stats,flip):
+BAR='<div aria-hidden="true" style="display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; background:#ECE7E1"><span style="width:9px; height:9px; border-radius:50%%; background:#C9C1B8"></span><span style="width:9px; height:9px; border-radius:50%%; background:#C9C1B8"></span><span style="width:9px; height:9px; border-radius:50%%; background:#C9C1B8"></span><span style="margin-left:10px; font-size:12px; color:#6B625B">%s</span></div>'
+def work(href,img,alt,eye,title,body,stats,flip,size,site=''):
     st=''.join('<div><div style="font-size:30px; font-weight:600; letter-spacing:-.02em; line-height:1.1">%s</div><div style="margin-top:4px; font-size:15px; color:var(--mute)">%s</div></div>'%s for s in stats)
     return ('''<a class="work" data-rv href="%s" style="display:flex; flex-wrap:wrap%s; align-items:stretch; background:var(--card); border-radius:28px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 1px 2px rgba(21,17,14,.04), 0 12px 40px rgba(21,17,14,.06)">
 <div style="flex:1 1 400px; min-width:0; padding:clamp(28px,4vw,56px); display:flex; flex-direction:column; justify-content:center; gap:16px">
@@ -34,9 +35,9 @@ def work(href,img,alt,eye,title,body,stats,flip):
 <div style="display:flex; flex-wrap:wrap; gap:18px 40px; margin-top:8px">%s</div>
 <div class="go" style="margin-top:10px; font-weight:600; color:var(--acc)">Take the tour <span aria-hidden="true">→</span></div>
 </div>
-<div style="flex:1.15 1 420px; min-width:0; min-height:380px; position:relative; overflow:hidden; background:var(--card2)"><img data-par src="%s" alt="%s" loading="lazy" style="position:absolute; left:0; top:-7%%; width:100%%; height:114%%; object-fit:cover; object-position:50%% 0"></div>
+<div style="flex:1.15 1 420px; min-width:0; display:grid; place-items:center; padding:clamp(20px,3vw,44px); background:var(--card2)"><div data-par style="width:100%%; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 1px 2px rgba(21,17,14,.08), 0 18px 44px rgba(21,17,14,.16)">%s<img src="%s" alt="%s" loading="lazy" width="%d" height="%d" style="display:block; width:100%%; height:auto"></div></div>
 </a>
-'''%(href,'-reverse' if flip else '',EYE,eye,title,body,st,img,alt))
+'''%(href,'',EYE,eye,title,body,st,(BAR%site).replace('%%','%') if site else '',img,alt,size[0],size[1]))
 
 def row(period,title,org,body,extra=''):
     return ('''<div data-rv style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:30px 0; border-top:1px solid var(--line)">
@@ -206,7 +207,7 @@ ROWS</div>
 <h2 style="margin:0; font-size:clamp(38px,5vw,72px); line-height:1; letter-spacing:-.04em; font-weight:600; text-wrap:balance">Have a platform that can’t afford to stop?</h2>
 <p style="margin:22px 0 0; max-width:520px; font-size:21px; color:var(--ink2)">Let’s talk about modernizing it while it keeps running.</p>
 <div style="margin-top:34px; display:flex; flex-wrap:wrap; gap:12px">
-<a class="press" href="mailto:pourya.mansouri@hotmail.com" style="PILL; min-height:56px; background:var(--ink); color:var(--bg); overflow-wrap:anywhere">pourya.mansouri@hotmail.com</a>
+<a class="press" href="mailto:pourya.mansouri@hotmail.com" style="PILL; min-height:56px; background:var(--ink); color:var(--bg)">Email</a>
 <a class="press" href="https://www.linkedin.com/in/pouryamansouri/" style="PILL; min-height:56px; border:1px solid var(--line2); color:var(--ink)">LinkedIn <span aria-hidden="true">↗</span></a>
 </div>
 <p style="margin:22px 0 0; font-size:16px; color:var(--mute)">Tehran, Iran</p>
@@ -219,9 +220,9 @@ ROWS</div>
 </div>
 </x-dc>
 '''
-works=work('MyIrancell.dc.html','/_blob/ba87e14428fc51bb1df26c135ebb30ab','Promotional image of the MyIrancell app on three phones','MTN Irancell · 2023 – 2026','MyIrancell','The app Irancell customers use to check a balance, buy a package or pay a bill. I designed the APIs and integrations behind those journeys, on a platform of about 30 microservices.',[('7M+','people a day'),('3M+','financial transactions a day')],False)
-works+=work('GSM.dc.html','/_blob/5594c94e0aefa29a68fe8547d4126a2c','The gsm.ir home page','GSM Group · 2026 – now','GSM marketplace','A sales platform hard-coded for mobile phones became a multi-category marketplace through incremental refactoring, with the shop open the whole time.',[('10×','product variety in six months'),('Days','to sign a partner store, down from about two months')],True)
-works+=work('WorldCup.dc.html','/_blob/16d841556e75f0572ee47933e9e751be','The GSM World Cup landing page','GSM Group · 2026','GSM World Cup','A score-prediction game with sign-in by SMS code, a live leaderboard and match-night traffic. I launched the campaign and owned predictions, scoring, missions, check-ins, knockout rules and admin operations.',[('30,000+','new users in one month')],False)
+works=work('MyIrancell.dc.html','/_blob/ba665ecbacddaca7aa7b8a08a472d738','Three phones showing the MyIrancell app: the account screen, the service menu and personalisation','MTN Irancell · 2023 – 2026','MyIrancell','The app Irancell customers use to check a balance, buy a package or pay a bill. I designed the APIs and integrations behind those journeys, on a platform of about 30 microservices.',[('7M+','people a day'),('3M+','financial transactions a day')],False,(800,512))
+works+=work('GSM.dc.html','/_blob/5594c94e0aefa29a68fe8547d4126a2c','The gsm.ir home page','GSM Group · 2026 – now','GSM marketplace','A sales platform hard-coded for mobile phones became a multi-category marketplace through incremental refactoring, with the shop open the whole time.',[('10×','product variety in six months'),('Days','to sign a partner store, down from about two months')],True,(1202,915),'gsm.ir')
+works+=work('WorldCup.dc.html','/_blob/16d841556e75f0572ee47933e9e751be','The GSM World Cup landing page','GSM Group · 2026','GSM World Cup','A score-prediction game with sign-in by SMS code, a live leaderboard and match-night traffic. I launched the campaign and owned predictions, scoring, missions, check-ins, knockout rules and admin operations.',[('30,000+','new users in one month')],False,(1202,915),'gsm.ir/worldcup')
 rows=row('Jan 2026 – Present','Technical Lead','GSM Group','Turned a hard-coded, phone-only sales platform into a multi-category marketplace through incremental refactoring, designed the payment and credit integrations behind new sales and financing models, and moved delivery from months per task to sprint by sprint.',facts(['10× product variety in six months','Partner signing in days, not months','30,000+ new users in the World Cup month'])+tourlinks([('GSM.dc.html','Marketplace tour'),('WorldCup.dc.html','World Cup tour')]))
 rows+=row('May 2023 – Jan 2026','Technical Lead · Solution Architect · Backend Engineer','MTN Irancell','Designed the APIs and integrations for account, billing, usage, packages and partner-service journeys, and led high-level design, production diagnosis and release coordination. Architected YelloMart, about 10 microservices, end to end.',facts(['7M+ daily active users','3M+ financial transactions a day','About 30 microservices'])+tourlinks([('MyIrancell.dc.html','MyIrancell tour')]))
 rows+=row('Sep 2022 – Mar 2023','Backend Engineer','RAD Holdings','Containerized services with FastAPI, PostgreSQL, MongoDB, Redis and RabbitMQ; helped split a monolith into modules with clear owners.')
@@ -264,8 +265,8 @@ rep("  componentWillUnmount() { cancelAnimationFrame(this.raf); }","""  componen
       const items = gsap.utils.toArray('[data-rv]').filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
       gsap.set(items, { autoAlpha: 0, y: 30 });
       ST.batch(items, { start: 'top 88%', once: true, onEnter: (els) => gsap.to(els, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, overwrite: true }) });
-      // work pictures drift a little slower than the page
-      gsap.utils.toArray('[data-par]').forEach((img) => gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }));
+      // work pictures drift a few pixels against the page
+      gsap.utils.toArray('[data-par]').forEach((img) => gsap.fromTo(img, { y: 14 }, { y: -14, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }));
       // the summary sentence fills in word by word with the scroll
       const st = root.querySelector('[data-statement]');
       if (!st) return undefined;
