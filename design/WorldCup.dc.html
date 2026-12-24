@@ -10,10 +10,12 @@
 <helmet>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#120B08}
-a{color:#FD7F2D}a:hover{color:#FFC08F}
+body{margin:0;background:#F6EFE4}
+.light{--bg:#F6EFE4;--card:#FFFDF8;--card2:#EADFCF;--ink:#120B08;--ink2:#3A2C22;--mute:#65584D;--line:rgba(18,11,8,.14);--line2:rgba(18,11,8,.32);--grid:rgba(18,11,8,.07);--acc:#B4470B;--acc2:#8E3607}
+.dark{--bg:#120B08;--card:#1A110C;--card2:#2A1A12;--ink:#F6EFE4;--ink2:#D9CFC2;--mute:#B3A396;--line:rgba(246,239,228,.14);--line2:rgba(246,239,228,.28);--grid:rgba(246,239,228,.07);--acc:#FD7F2D;--acc2:#FFC08F}
+a{color:var(--acc)}a:hover{color:var(--acc2)}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid #FFC08F;outline-offset:3px}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
 .press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease !important}
 .press:active{transform:scale(.97)}
 .stage{height:600px}.fit{scale:1.16}
@@ -31,24 +33,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 </style>
 </helmet>
-<div style="background:#120B08; color:#F6EFE4; font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
+<div class="light" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
 
 <header style="max-width:1320px; margin:0 auto; padding:22px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase">
-<a href="Main.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#F6EFE4; text-decoration:none"><span aria-hidden="true">←</span> Pourya Mansouri</a>
-<span style="color:#B3A396">Tour 3 of 3 · GSM World Cup · 2026</span>
-<a href="MyIrancell.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#FD7F2D; text-decoration:none">Back to tour 1 <span aria-hidden="true">→</span></a>
+<a href="Main.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none"><span aria-hidden="true">←</span> Pourya Mansouri</a>
+<span style="color:var(--mute)">Tour 3 of 3 · GSM World Cup · 2026</span>
+<a href="MyIrancell.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--acc); text-decoration:none">Back to tour 1 <span aria-hidden="true">→</span></a>
 </header>
 
 <section class="in" style="max-width:1320px; margin:0 auto; padding:36px 32px 12px">
 <h1 style="margin:0; max-width:900px; font-size:clamp(40px,5.4vw,72px); line-height:1; letter-spacing:-.035em; font-weight:600; text-wrap:balance">A prediction game that had to survive kickoff.</h1>
-<p style="margin:20px 0 0; max-width:700px; font-size:19px; color:#D9CFC2">GSM World Cup: guess the score, climb the table, win a phone. 30,000+ people joined in a month, and they all arrive in the same few minutes before a match. Tap any part of the real page to see the network behind it, and what the work taught me.</p>
+<p style="margin:20px 0 0; max-width:700px; font-size:19px; color:var(--ink2)">GSM World Cup: guess the score, climb the table, win a phone. 30,000+ people joined in a month, and they all arrive in the same few minutes before a match. Tap any part of the real page to see the network behind it, and what the work taught me.</p>
 </section>
 
 <section style="max-width:1320px; margin:0 auto; padding:28px 32px 8px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:28px 32px">
 <div style="flex:1.6 1 560px; min-width:0">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D">1 · The real product · tap a marker</div>
-<div style="margin-top:12px; border:1px solid rgba(246,239,228,.22); background:#1A110C">
-<div aria-hidden="true" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid rgba(246,239,228,.14)"><span style="width:10px; height:10px; border-radius:50%; background:rgba(246,239,228,.25)"></span><span style="width:10px; height:10px; border-radius:50%; background:rgba(246,239,228,.25)"></span><span style="width:10px; height:10px; border-radius:50%; background:rgba(246,239,228,.25)"></span><span style="margin-left:10px; padding:3px 14px; background:#120B08; font-family:'Geist Mono',monospace; font-size:12.5px; color:#B3A396">gsm.ir/worldcup</span></div>
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">1 · The real product · tap a marker</div>
+<div style="margin-top:12px; border:1px solid var(--line2); background:var(--card)">
+<div aria-hidden="true" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line)"><span style="width:10px; height:10px; border-radius:50%; background:var(--line2)"></span><span style="width:10px; height:10px; border-radius:50%; background:var(--line2)"></span><span style="width:10px; height:10px; border-radius:50%; background:var(--line2)"></span><span style="margin-left:10px; padding:3px 14px; background:var(--bg); font-family:'Geist Mono',monospace; font-size:12.5px; color:var(--mute)">gsm.ir/worldcup</span></div>
 <div style="position:relative">
 <img src="/_blob/16d841556e75f0572ee47933e9e751be" alt="The GSM World Cup landing page: an enter-the-game button, and a phone showing a match card with a submit-prediction button, a points badge and a live leaderboard" style="display:block; width:100%; aspect-ratio:1202 / 915">
 <sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="7">
@@ -56,9 +58,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </sc-for>
 </div>
 </div>
-<p style="margin:12px 0 0; font-size:13.5px; color:#B3A396">The live gsm.ir/worldcup page, captured on 24 Dec 2026. The phone on it shows the game itself.</p>
-<div style="background:#1A110C; border:1px solid rgba(246,239,228,.14); padding:22px 24px; margin-top:20px">
-<div style="display:flex; align-items:center; justify-content:space-between; gap:12px"><div style="font-size:18px; font-weight:600">You'll learn</div><div style="font-family:'Geist Mono',monospace; font-size:13px; color:#B3A396">{{ learnCount }}</div></div>
+<p style="margin:12px 0 0; font-size:14.5px; color:var(--mute)">The live gsm.ir/worldcup page, captured on 24 Dec 2026. The phone on it shows the game itself.</p>
+<div style="background:var(--card); border:1px solid var(--line); padding:22px 24px; margin-top:20px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px"><div style="font-size:18px; font-weight:600">You'll learn</div><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ learnCount }}</div></div>
 <ul style="margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px 28px">
 <sc-for list="{{ learn }}" as="g" hint-placeholder-count="7">
 <li style="display:flex; align-items:flex-start; gap:12px; font-size:15.5px; color:{{ g.ink }}; transition:color .3s ease"><span aria-hidden="true" style="flex:0 0 16px; height:16px; margin-top:4px; border-radius:50%; box-sizing:border-box; border:2px solid {{ g.edge }}; background:{{ g.fill }}; transition:background .3s ease, border-color .3s ease"></span>{{ g.text }}</li>
@@ -68,30 +70,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <div aria-live="polite" style="flex:1 1 380px; min-width:0">
-<div ref="{{ panelRef }}" style="background:#1A110C; border:1px solid rgba(246,239,228,.14); padding:26px; display:flex; flex-direction:column; gap:16px">
-<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#B3A396">{{ stepLabel }}</span><span style="padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-family:'Geist Mono',monospace; font-size:12px; color:#FFC08F">{{ cur.tag }}</span></div>
+<div ref="{{ panelRef }}" style="background:var(--card); border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ stepLabel }}</span><span style="padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-family:'Geist Mono',monospace; font-size:12px; color:var(--acc2)">{{ cur.tag }}</span></div>
 <h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance">{{ cur.title }}</h2>
-<p style="margin:0; color:#F6EFE4">{{ cur.story }}</p>
-<pre style="margin:0; padding:14px 16px; background:#120B08; border:1px solid rgba(246,239,228,.14); font-family:'Geist Mono',monospace; font-size:13px; line-height:1.6; color:#FFC08F; white-space:pre-wrap; overflow-wrap:anywhere">{{ cur.code }}</pre>
+<p style="margin:0; color:var(--ink)">{{ cur.story }}</p>
+<pre class="dark" style="margin:0; padding:14px 16px; background:#120B08; border:1px solid var(--line); font-family:'Geist Mono',monospace; font-size:13px; line-height:1.6; color:var(--acc2); white-space:pre-wrap; overflow-wrap:anywhere">{{ cur.code }}</pre>
 <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px">
-<sc-for list="{{ cur.points }}" as="pt" hint-placeholder-count="3"><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; color:#D9CFC2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FD7F2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 18px; margin-top:4px"><path d="M4 9.5l3.2 3.2L14 6"/></svg>{{ pt.t }}</li></sc-for>
+<sc-for list="{{ cur.points }}" as="pt" hint-placeholder-count="3"><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; color:var(--ink2)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FD7F2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 18px; margin-top:4px"><path d="M4 9.5l3.2 3.2L14 6"/></svg>{{ pt.t }}</li></sc-for>
 </ul>
-<div style="padding:16px 18px; background:rgba(253,127,45,.09); border:1px solid rgba(253,127,45,.35)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D">Network lesson · {{ cur.netName }}</div><p style="margin:8px 0 0; font-size:15.5px; color:#F6EFE4">{{ cur.net }}</p></div>
-<div style="padding:16px 18px; border:1px solid rgba(246,239,228,.3)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#F6EFE4">Work lesson</div><p style="margin:8px 0 0; font-size:15.5px; color:#D9CFC2">{{ cur.work }}</p></div>
-<div style="border-top:1px solid rgba(246,239,228,.14); padding-top:14px"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#B3A396">In the code</div><p style="margin:6px 0 0; font-size:15.5px; color:#D9CFC2">{{ cur.real }}</p></div>
+<div style="padding:16px 18px; background:rgba(253,127,45,.09); border:1px solid rgba(253,127,45,.35)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">Network lesson · {{ cur.netName }}</div><p style="margin:8px 0 0; font-size:15.5px; color:var(--ink)">{{ cur.net }}</p></div>
+<div style="padding:16px 18px; border:1px solid var(--line2)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink)">Work lesson</div><p style="margin:8px 0 0; font-size:15.5px; color:var(--ink2)">{{ cur.work }}</p></div>
+<div style="border-top:1px solid var(--line); padding-top:14px"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)">In the code</div><p style="margin:6px 0 0; font-size:15.5px; color:var(--ink2)">{{ cur.real }}</p></div>
 </div>
 </div>
 </section>
 
 <section style="max-width:1320px; margin:0 auto; padding:36px 32px 0">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D">2 · Where the request travels</div>
-<div class="stage" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="position:relative; perspective:2200px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">2 · Where the request travels</div>
+<div class="stage dark" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="position:relative; margin-top:12px; perspective:2200px; overflow:hidden; background:#150D09">
 <div class="fit" style="position:absolute; left:50%; top:52%; width:0; height:0; transform-style:preserve-3d">
 <div ref="{{ stackRef }}" style="transform-style:preserve-3d; transform:rotateX(55deg) rotateZ(-24deg); transition:transform .35s cubic-bezier(.23,1,.32,1)">
 <div style="position:absolute; left:0; top:0; transform-style:preserve-3d; transform:translate3d(65px,-5px,0)">
-<div aria-hidden="true" style="position:absolute; left:-490px; top:-260px; width:860px; height:540px; border:1px solid rgba(246,239,228,.12); background:linear-gradient(rgba(246,239,228,.06) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, rgba(246,239,228,.06) 1px, transparent 1px) 0 0 / 50px 50px; transform:translateZ(-2px)"></div>
+<div aria-hidden="true" style="position:absolute; left:-490px; top:-260px; width:860px; height:540px; border:1px solid var(--line); background:linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 50px 50px; transform:translateZ(-2px)"></div>
 <sc-for list="{{ edges }}" as="e" hint-placeholder-count="7">
-<div aria-hidden="true" style="position:absolute; left:{{ e.x }}; top:{{ e.y }}; width:{{ e.len }}; height:10px; transform-origin:0 50%; transform:{{ e.tf }}; overflow:hidden; background:{{ e.bg }}; transition:background .4s ease"><div class="flow" style="width:120%; height:10px; opacity:{{ e.dots }}; background:radial-gradient(circle, #FFC08F 3px, transparent 4px) 0 0 / 36px 10px repeat-x; transition:opacity .4s ease"></div></div>
+<div aria-hidden="true" style="position:absolute; left:{{ e.x }}; top:{{ e.y }}; width:{{ e.len }}; height:10px; transform-origin:0 50%; transform:{{ e.tf }}; overflow:hidden; background:{{ e.bg }}; transition:background .4s ease"><div class="flow" style="width:120%; height:10px; opacity:{{ e.dots }}; background:radial-gradient(circle, var(--acc2) 3px, transparent 4px) 0 0 / 36px 10px repeat-x; transition:opacity .4s ease"></div></div>
 </sc-for>
 <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="8">
 <div style="position:absolute; left:0; top:0; width:{{ n.w }}; height:{{ n.h }}; transform-style:preserve-3d; transform:{{ n.tf }}; transition:transform .45s cubic-bezier(.23,1,.32,1)">
@@ -108,41 +110,41 @@ button{font:inherit;color:inherit;cursor:pointer}
 <sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
 <button class="press" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:1 1 104px; min-height:48px; border:1px solid {{ c.edge }}; background:{{ c.bg }}; color:{{ c.ink }}; font-family:'Geist Mono',monospace; font-size:13px; transition:background .2s ease, color .2s ease, border-color .2s ease">{{ c.label }}</button>
 </sc-for>
-<button class="press" onClick="{{ togglePlay }}" aria-pressed="{{ playOn }}" style="flex:1 1 100px; min-height:48px; border:1px solid rgba(246,239,228,.28); background:transparent; font-weight:500">{{ playLabel }}</button>
+<button class="press" onClick="{{ togglePlay }}" aria-pressed="{{ playOn }}" style="flex:1 1 100px; min-height:48px; border:1px solid var(--line2); background:transparent; font-weight:500">{{ playLabel }}</button>
 <button class="press" onClick="{{ next }}" style="flex:1 1 120px; min-height:48px; border:0; background:#FD7F2D; color:#120B08; font-weight:600">{{ nextLabel }}</button>
 </div>
-<p style="margin:12px 0 0; font-size:13.5px; color:#B3A396">A simplified map drawn from the project's code: which parts a request touches at each step. Not a full production diagram.</p>
+<p style="margin:12px 0 0; font-size:14.5px; color:var(--mute)">A simplified map drawn from the project's code: which parts a request touches at each step. Not a full production diagram.</p>
 </section>
 
 <section style="max-width:1320px; margin:0 auto; padding:72px 32px 24px">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:#FD7F2D">Check yourself</div>
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">Check yourself</div>
 <h2 style="margin:16px 0 0; max-width:760px; font-size:clamp(30px,3.8vw,48px); line-height:1.05; letter-spacing:-.03em; font-weight:600; text-wrap:balance">Three network questions from match night.</h2>
 <div style="margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px">
 <sc-for list="{{ quiz }}" as="q" hint-placeholder-count="3">
-<div style="padding:28px; background:#1A110C; border:1px solid rgba(246,239,228,.14); display:flex; flex-direction:column; gap:12px">
-<div style="font-family:'Geist Mono',monospace; font-size:13px; color:#FD7F2D">{{ q.n }}</div>
+<div style="padding:28px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:12px">
+<div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">{{ q.n }}</div>
 <h3 style="margin:0 0 6px; font-size:20px; font-weight:600; line-height:1.3">{{ q.ask }}</h3>
 <sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="3">
 <button class="press" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:50px; padding:10px 14px; border:1px solid {{ o.edge }}; background:{{ o.bg }}; color:{{ o.ink }}; text-align:left; font-size:15.5px; transition:background .2s ease, border-color .2s ease">{{ o.text }}</button>
 </sc-for>
-<p aria-live="polite" style="margin:6px 0 0; min-height:76px; font-size:15.5px; color:#D9CFC2">{{ q.fb }}</p>
+<p aria-live="polite" style="margin:6px 0 0; min-height:76px; font-size:15.5px; color:var(--ink2)">{{ q.fb }}</p>
 </div>
 </sc-for>
 </div>
 </section>
 
 <section style="max-width:1320px; margin:0 auto; padding:64px 32px 24px">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:#FD7F2D">The work, in numbers</div>
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">The work, in numbers</div>
 <div style="margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px">
-<div style="padding:28px; border:1px solid rgba(246,239,228,.14)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1; color:#FD7F2D">30,000+</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">New users in one month</h3><p style="margin:0; color:#B3A396">I launched the campaign and owned predictions, scoring, leaderboard, missions, check-ins, knockout rules and admin operations.</p></div>
-<div style="padding:28px; border:1px solid rgba(246,239,228,.14)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">498</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Commits in under eight weeks</h3><p style="margin:0; color:#B3A396">From 2 June to 25 July 2026, most of them mine, with a small team shipping alongside while the tournament was being played.</p></div>
-<div style="padding:28px; border:1px solid rgba(246,239,228,.14)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">38</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Route modules in one API</h3><p style="margin:0; color:#B3A396">15 for players and 23 for admins. The admin side is the bigger half: a campaign is run by the people behind it, every day.</p></div>
-<div style="padding:28px; border:1px solid rgba(246,239,228,.14)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">4</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Parts that deploy on their own</h3><p style="margin:0; color:#B3A396">The API, the player PWA, the admin panel and the landing page: each built by the pipeline and rolled out separately.</p></div>
+<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1; color:var(--acc)">30,000+</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">New users in one month</h3><p style="margin:0; color:var(--mute)">I launched the campaign and owned predictions, scoring, leaderboard, missions, check-ins, knockout rules and admin operations.</p></div>
+<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">498</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Commits in under eight weeks</h3><p style="margin:0; color:var(--mute)">From 2 June to 25 July 2026, most of them mine, with a small team shipping alongside while the tournament was being played.</p></div>
+<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">38</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Route modules in one API</h3><p style="margin:0; color:var(--mute)">15 for players and 23 for admins. The admin side is the bigger half: a campaign is run by the people behind it, every day.</p></div>
+<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">4</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Parts that deploy on their own</h3><p style="margin:0; color:var(--mute)">The API, the player PWA, the admin panel and the landing page: each built by the pipeline and rolled out separately.</p></div>
 </div>
 </section>
 
 <section style="max-width:1320px; margin:0 auto; padding:56px 32px 72px">
-<div style="border-top:1px solid rgba(246,239,228,.14); padding-top:40px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 48px">
+<div style="border-top:1px solid var(--line); padding-top:40px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 48px">
 <p style="flex:1 1 480px; min-width:0; margin:0; max-width:640px; font-size:24px; line-height:1.3; letter-spacing:-.01em">A campaign has a date it cannot miss. If yours does too, I know what the last week feels like.</p>
 <a class="press" href="mailto:pourya.mansouri@hotmail.com" style="display:inline-flex; align-items:center; min-height:56px; padding:0 26px; background:#FD7F2D; color:#120B08; font-weight:600; text-decoration:none">Talk to me about yours</a>
 </div>
@@ -262,7 +264,7 @@ class Component extends DCLogic {
       return { name: n[1], sub: n[2], w: n[5] + 'px', h: n[6] + 'px',
         tf: 'translate3d(' + n[3] + 'px,' + n[4] + 'px,' + (on ? 36 : 20) + 'px)',
         top: on ? '#FD7F2D' : '#2E1E15', front: on ? '#C9500F' : '#1E140E', side: on ? '#8E3607' : '#150D09',
-        edge: on ? '#FFC08F' : 'rgba(246,239,228,.3)', ink: on ? '#120B08' : '#F6EFE4' };
+        edge: on ? 'var(--acc2)' : 'var(--line2)', ink: on ? '#120B08' : 'var(--ink)' };
     });
     const E = ['phone-ingress', 'admin-ingress', 'ingress-api', 'api-redis', 'api-postgres', 'api-sms', 'api-football'];
     const edges = E.map((id) => {
@@ -270,7 +272,7 @@ class Component extends DCLogic {
       const dx = b[0] - a[0], dy = b[1] - a[1], on = d.flow.indexOf(id) >= 0;
       return { x: a[0] + 'px', y: (a[1] - 5) + 'px', len: Math.round(Math.sqrt(dx * dx + dy * dy)) + 'px',
         tf: 'translateZ(1px) rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg)',
-        bg: on ? 'rgba(253,127,45,.28)' : 'rgba(246,239,228,.1)', dots: on ? '1' : '0' };
+        bg: on ? 'rgba(253,127,45,.28)' : 'var(--grid)', dots: on ? '1' : '0' };
     });
     const HS = [['86.5%', '9.4%'], ['84.4%', '66.6%'], ['32.6%', '36.4%'], ['10.8%', '54%'], ['19.6%', '43.2%'], ['18.3%', '74.3%'], ['11.2%', '29.9%']];
     const hotspots = HS.map((h, k) => {
@@ -281,11 +283,11 @@ class Component extends DCLogic {
     const chips = S.map((s, k) => {
       const on = k === step;
       return { label: (k + 1) + ' \u00b7 ' + s.chip, on: on ? 'true' : 'false', pick: () => this.go(k),
-        bg: on ? '#FD7F2D' : k < step ? 'rgba(253,127,45,.16)' : 'transparent', ink: on ? '#120B08' : '#D9CFC2',
-        edge: on ? '#FD7F2D' : k < step ? 'rgba(253,127,45,.5)' : 'rgba(246,239,228,.22)' };
+        bg: on ? '#FD7F2D' : k < step ? 'rgba(253,127,45,.16)' : 'transparent', ink: on ? '#120B08' : 'var(--ink2)',
+        edge: on ? '#FD7F2D' : k < step ? 'rgba(253,127,45,.5)' : 'var(--line2)' };
     });
     const LEARN = ['How a request finds the server', 'How a phone number becomes a login', 'How to depend on an outside API politely', 'Why a tap must be safe to repeat', 'How to score everyone at once', 'How a live rank stays fast', 'Why time zones break daily rewards'];
-    const learn = LEARN.map((text, k) => { const seen = k <= st.max; return { text: text, ink: seen ? '#F6EFE4' : '#B3A396', edge: seen ? '#FD7F2D' : 'rgba(246,239,228,.35)', fill: seen ? '#FD7F2D' : 'transparent' }; });
+    const learn = LEARN.map((text, k) => { const seen = k <= st.max; return { text: text, ink: seen ? 'var(--ink)' : 'var(--mute)', edge: seen ? '#FD7F2D' : 'var(--line2)', fill: seen ? '#FD7F2D' : 'transparent' }; });
     const Q = [
       { ask: 'Someone taps \u201csend code\u201d fifty times in a minute. What should the server do?', right: 1,
         opts: ['Send every one of them', 'Limit sends per phone number and per IP address', 'Turn sign-in off for everybody'],
@@ -305,8 +307,8 @@ class Component extends DCLogic {
       return { n: 'Question ' + (qi + 1), ask: q.ask, fb: a === undefined ? '' : a === q.right ? q.yes : q.no,
         opts: q.opts.map((t, oi) => {
           const sel = a === oi, good = sel && oi === q.right;
-          return { text: t, on: sel ? 'true' : 'false', bg: good ? '#FD7F2D' : sel ? '#2A1A12' : 'transparent', ink: good ? '#120B08' : '#F6EFE4',
-            edge: good ? '#FD7F2D' : sel ? '#B3A396' : 'rgba(246,239,228,.22)',
+          return { text: t, on: sel ? 'true' : 'false', bg: good ? '#FD7F2D' : sel ? 'var(--card2)' : 'transparent', ink: good ? '#120B08' : 'var(--ink)',
+            edge: good ? '#FD7F2D' : sel ? 'var(--mute)' : 'var(--line2)',
             pick: () => this.setState({ quiz: Object.assign({}, st.quiz, { [qi]: oi }) }) };
         }) };
     });

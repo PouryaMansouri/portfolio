@@ -85,6 +85,11 @@ def build(src, out, title, description):
     css = re.search(r"<style>(.*?)</style>", helmet, re.S).group(1).strip()
     logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', page, re.S).group(1).strip()
     tree = json.dumps(parse(template), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    extra = ""
+    if out == "index.html":
+        # The hero's block field is the original WebGL scene (scene3d.js, three.js).
+        extra = ('\n<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>'
+                 '\n<script type="module" src="scene3d.js"></script>')
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -111,7 +116,7 @@ def build(src, out, title, description):
 <script>
 {logic}
 window.__dcMount(Component);
-</script>
+</script>{extra}
 </body>
 </html>
 """

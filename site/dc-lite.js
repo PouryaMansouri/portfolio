@@ -98,6 +98,8 @@
   };
 
   window.__dcMount = function (Component) {
-    window.ReactDOM.createRoot(document.getElementById('root')).render(R.createElement(Component));
+    var root = window.ReactDOM.createRoot(document.getElementById('root'));
+    // Render synchronously so scripts that follow (the WebGL hero) find the page in place.
+    window.ReactDOM.flushSync(function () { root.render(R.createElement(Component)); });
   };
 })();
