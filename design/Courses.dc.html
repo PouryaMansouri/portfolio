@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform, visualized — sixteen animated lessons</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120B08}
+a{color:#FD7F2D}a:hover{color:#FFC08F}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #FFC08F;outline-offset:3px}
+.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease !important}
+.press:active{transform:scale(.97)}
+.stage{height:470px}.fit{scale:.92}
+@media (max-width:1000px){.fit{scale:.66}.stage{height:400px}}
+@media (max-width:620px){.fit{scale:.36}.stage{height:240px}}
+@keyframes flow{from{transform:translateX(-36px)}to{transform:translateX(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:no-preference){
+.flow{animation:flow .8s linear infinite}
+.in{animation:rise .6s cubic-bezier(.23,1,.32,1) both}
+.in2{animation:rise .6s cubic-bezier(.23,1,.32,1) 70ms both}
+}
+</style>
+</helmet>
+<div style="background:#120B08; color:#F6EFE4; font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
+
+<header style="max-width:1320px; margin:0 auto; padding:22px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase">
+<a href="Main.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#F6EFE4; text-decoration:none"><span aria-hidden="true">←</span> Pourya Mansouri</a>
+<span style="color:#B3A396">Courses · 8 tracks · 16 lessons</span>
+<a href="MyIrancell.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#FD7F2D; text-decoration:none">Case-study tours <span aria-hidden="true">→</span></a>
+</header>
+
+<section style="max-width:1320px; margin:0 auto; padding:36px 32px 20px">
+<h1 class="in" style="margin:0; max-width:900px; font-size:clamp(40px,5.4vw,72px); line-height:1; letter-spacing:-.035em; font-weight:600; text-wrap:balance">Platform, visualized.</h1>
+<p class="in2" style="margin:20px 0 0; max-width:700px; font-size:19px; color:#D9CFC2">Sixteen short animated lessons on how large systems stay up. Four steps each, about two minutes, no background needed. Every lesson points to the place in my own work where it mattered.</p>
+</section>
+
+<section aria-label="Course catalog" style="max-width:1320px; margin:0 auto; padding:20px 32px 12px">
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:16px">
+<sc-for list="{{ tracks }}" as="t" hint-placeholder-count="8">
+<div style="padding:20px; background:#1A110C; border:1px solid rgba(246,239,228,.14); display:flex; flex-direction:column; gap:10px">
+<div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px"><span style="font-size:19px; font-weight:600">{{ t.name }}</span><span style="font-family:'Geist Mono',monospace; font-size:12.5px; color:#B3A396">{{ t.n }}</span></div>
+<sc-for list="{{ t.lessons }}" as="l" hint-placeholder-count="2">
+<button class="press" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 12px; border:1px solid {{ l.edge }}; background:{{ l.bg }}; color:{{ l.ink }}; text-align:left; font-size:15.5px; font-weight:500"><span aria-hidden="true" style="flex:0 0 16px; height:16px; border-radius:50%; box-sizing:border-box; border:2px solid {{ l.dotEdge }}; background:{{ l.dot }}"></span><span style="flex:1 1 auto; min-width:0">{{ l.title }}</span><span style="font-family:'Geist Mono',monospace; font-size:12px">{{ l.prog }}</span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section ref="{{ playerRef }}" style="max-width:1320px; margin:0 auto; padding:44px 32px 0">
+<div style="display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 24px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D">{{ kicker }}</div>
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; color:#B3A396">{{ doneLabel }}</div>
+</div>
+<h2 style="margin:10px 0 0; font-size:clamp(30px,3.8vw,48px); line-height:1.05; letter-spacing:-.03em; font-weight:600; text-wrap:balance">{{ lessonTitle }}</h2>
+<div style="margin-top:20px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:24px 32px">
+
+<div style="flex:1.7 1 560px; min-width:0">
+<div class="stage" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="position:relative; perspective:2200px; border:1px solid rgba(246,239,228,.14); background:#150D09">
+<div class="fit" style="position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d">
+<div ref="{{ stackRef }}" style="transform-style:preserve-3d; transform:rotateX(50deg) rotateZ(-24deg); will-change:transform">
+<div style="position:absolute; left:0; top:0; transform-style:preserve-3d; transform:translate3d(0,42px,0)">
+<div aria-hidden="true" style="position:absolute; left:-450px; top:-265px; width:900px; height:450px; background:linear-gradient(rgba(246,239,228,.06) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, rgba(246,239,228,.06) 1px, transparent 1px) 0 0 / 50px 50px; transform:translateZ(-2px)"></div>
+<sc-for list="{{ edges }}" as="e" hint-placeholder-count="12">
+<div aria-hidden="true" style="position:absolute; left:{{ e.x }}; top:{{ e.y }}; width:{{ e.len }}; height:10px; transform-origin:0 50%; transform:{{ e.tf }}; overflow:hidden; background:{{ e.bg }}; transition:background-color .3s ease"><div class="flow" style="width:130%; height:10px; opacity:{{ e.dots }}; background:radial-gradient(circle, #FFC08F 3px, transparent 4px) 0 0 / 36px 10px repeat-x; transition:opacity .3s ease {{ e.delay }}"></div></div>
+</sc-for>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="11">
+<div style="position:absolute; left:0; top:0; width:{{ n.w }}; height:{{ n.h }}; transform-style:preserve-3d; transform:{{ n.tf }}; transition:transform .45s cubic-bezier(.23,1,.32,1) {{ n.delay }}">
+<div style="position:absolute; left:0; top:100%; width:100%; height:20px; transform-origin:top; transform:rotateX(-90deg); background:{{ n.front }}; transition:background-color .3s ease {{ n.delay }}"></div>
+<div style="position:absolute; left:0; top:0; width:20px; height:100%; transform-origin:left; transform:rotateY(90deg); background:{{ n.side }}; transition:background-color .3s ease {{ n.delay }}"></div>
+<div style="position:absolute; inset:0; box-sizing:border-box; padding:9px; border:1px solid {{ n.edge }}; background:{{ n.top }}; color:{{ n.ink }}; font-family:'Geist Mono',monospace; font-size:13.5px; line-height:1.2; display:flex; flex-direction:column; justify-content:space-between; transition:background-color .3s ease {{ n.delay }}, color .3s ease {{ n.delay }}"><span>{{ n.name }}</span><span style="font-size:10.5px; letter-spacing:.06em">{{ n.sub }}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" style="height:3px; background:rgba(246,239,228,.12)"><div ref="{{ barRef }}" style="height:3px; background:#FD7F2D; transform-origin:left; transform:scaleX(0)"></div></div>
+<div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+<button class="press" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:{{ c.flex }}; min-width:0; min-height:48px; padding:0 10px; border:1px solid {{ c.edge }}; background:{{ c.bg }}; color:{{ c.ink }}; font-family:'Geist Mono',monospace; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ c.label }}</button>
+</sc-for>
+<button class="press" onClick="{{ back }}" disabled="{{ atStart }}" style="flex:0 1 84px; min-height:48px; border:1px solid rgba(246,239,228,.28); background:transparent; font-weight:500">Back</button>
+<button class="press" onClick="{{ togglePlay }}" aria-pressed="{{ playOn }}" style="flex:0 1 96px; min-height:48px; border:1px solid rgba(246,239,228,.28); background:transparent; font-weight:500">{{ playLabel }}</button>
+<button class="press" onClick="{{ next }}" style="flex:0 1 150px; min-height:48px; border:0; background:#FD7F2D; color:#120B08; font-weight:600">{{ nextLabel }}</button>
+</div>
+<p style="margin:12px 0 0; font-size:13.5px; color:#B3A396">One shared teaching map for every lesson. It is a model of a platform, not a diagram of any production system.</p>
+</div>
+
+<div aria-live="polite" style="flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:16px">
+<div ref="{{ panelRef }}" style="background:#1A110C; border:1px solid rgba(246,239,228,.14); padding:26px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:#B3A396">{{ stepLabel }}</span><span style="padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-family:'Geist Mono',monospace; font-size:12px; color:#FFC08F">{{ cur.tag }}</span></div>
+<h3 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance">{{ cur.title }}</h3>
+<p style="margin:0; font-size:18px; color:#F6EFE4; min-height:112px">{{ cur.body }}</p>
+<div style="display:flex; align-items:flex-start; gap:12px; padding:16px 18px; background:rgba(253,127,45,.09); border:1px solid rgba(253,127,45,.35)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FD7F2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 20px; margin-top:3px"><path d="M10 2.5a5.5 5.5 0 0 0-3 10.1V14h6v-1.4a5.5 5.5 0 0 0-3-10.1zM7.5 17h5"/></svg><p style="margin:0; font-size:15.5px; color:#F6EFE4; min-height:72px"><strong style="font-weight:600">Insight.</strong> {{ cur.insight }}</p></div>
+<div style="border-top:1px solid rgba(246,239,228,.14); padding-top:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px"><span style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#B3A396">Where it mattered</span><a href="{{ seenHref }}" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; color:#FD7F2D; text-decoration:none">{{ seenLabel }} <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></a></div>
+</div>
+<div style="background:#1A110C; border:1px solid rgba(246,239,228,.14); padding:22px 24px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px"><div style="font-size:18px; font-weight:600">You'll learn</div><div style="font-family:'Geist Mono',monospace; font-size:13px; color:#B3A396">{{ learnCount }}</div></div>
+<ul style="margin:14px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px">
+<sc-for list="{{ learn }}" as="g" hint-placeholder-count="4">
+<li style="display:flex; align-items:flex-start; gap:12px; font-size:15.5px; color:{{ g.ink }}; transition:color .3s ease"><span aria-hidden="true" style="flex:0 0 16px; height:16px; margin-top:4px; border-radius:50%; box-sizing:border-box; border:2px solid {{ g.edge }}; background:{{ g.fill }}; transition:background-color .3s ease, border-color .3s ease"></span>{{ g.text }}</li>
+</sc-for>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1320px; margin:0 auto; padding:64px 32px 72px">
+<div style="border-top:1px solid rgba(246,239,228,.14); padding-top:40px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 48px">
+<p style="flex:1 1 480px; min-width:0; margin:0; max-width:640px; font-size:24px; line-height:1.3; letter-spacing:-.01em">These are the ideas I reach for when a platform has to change without stopping. If yours does, let's talk.</p>
+<a class="press" href="mailto:pourya.mansouri@hotmail.com" style="display:inline-flex; align-items:center; min-height:56px; padding:0 26px; background:#FD7F2D; color:#120B08; font-weight:600; text-decoration:none">Get in touch</a>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.TOURS = { M: ['MyIrancell tour', 'MyIrancell.dc.html'], G: ['GSM marketplace tour', 'GSM.dc.html'], W: ['World Cup tour', 'WorldCup.dc.html'] };
+    this.TRACKS = ['Foundations', 'Services', 'Traffic', 'Concurrency', 'Memory', 'Data', 'Security', 'Operations'];
+    // lesson: [track, title, tour, steps]; step: [title, tag, body, insight, active nodes, flowing edges]
+    this.LESSONS = [
+      [0, "What is a platform?", 'M', [
+        ["Meet the platform", "Concept", "An app on your phone is only a window. Behind it sits a platform: many small programs that each do one job and answer your taps together.", "MyIrancell answers 7M+ people a day with about 30 such programs.", "pgabd", ""],
+        ["The front door", "How it works", "Every request enters through a gateway. It checks who you are and points you to the right service, so no service ever faces the internet alone.", "One door means one place to lock.", "pg", "pg"],
+        ["Services with one job", "Concept", "Billing knows money. Packages knows offers. Neither knows what your screen looks like. Small jobs mean small failures.", "You can fix billing without touching packages, and ship both on different days.", "gab", "ga gb"],
+        ["Where the truth lives", "How it works", "Services forget everything between requests. What must be remembered goes to a database; what is asked often is kept close, in a cache.", "A service you can restart at any moment is a service you can copy ten times.", "adc", "ad ac"]]],
+      [0, "The life of one tap", 'M', [
+        ["A tap becomes a request", "Concept", "You tap \u201cbuy package\u201d. The app turns that into a small message with your identity attached, and sends it across the network.", "The network may deliver it late, twice or not at all. Everything after this assumes that.", "pg", "pg"],
+        ["Checked at the door", "How it works", "The gateway verifies your token and counts your requests. Too many in a short time and it refuses politely, before any service does work.", "Refusing early is the cheapest work a platform ever does.", "g", "pg"],
+        ["Work that answers now", "How it works", "The packages service checks the offer and writes the purchase to the database. That part has to finish before you see \u201cdone\u201d.", "Keep the must-finish part as small as you can.", "gbd", "gb bd"],
+        ["Work that can wait", "Pattern", "Activating the package with a partner and sending your confirmation go onto a queue. A worker picks them up a moment later.", "You got your answer in the time of one database write, not three outside calls.", "bqwx", "bq qw wx"]]],
+      [1, "Contracts between teams", 'M', [
+        ["A promise in writing", "Concept", "An API contract says: send me this, and I will always answer with that. Two teams can then build at the same time without meeting every day.", "On MyIrancell I defined the contracts behind account, billing, usage, package and partner journeys.", "gab", "ga gb"],
+        ["Change without breaking", "How it works", "A contract changes by adding, not by editing. Old apps in people\u2019s pockets keep working while new ones use the new field.", "You do not control when seven million phones update.", "pga", "pg ga"],
+        ["Time is part of the promise", "Trade-off", "\u201cI will answer\u201d needs \u201cwithin how long\u201d. A caller that waits forever for a slow service becomes slow itself, and the delay spreads.", "A timeout is a decision about who fails first.", "abd", "ad bd"],
+        ["The numbers before the code", "Practice", "How fast, how available, how much load: these non-functional requirements are agreed before a service is built, because they decide its shape.", "It is far cheaper to argue about a number in a document than in production.", "gabm", "am"]]],
+      [1, "Drawing service boundaries", 'G', [
+        ["Cut where the business cuts", "Concept", "Catalog is not search. Payment is not credit. A good boundary follows a line the business already draws, so a change in one rarely forces a change in the other.", "At GSM, a phone-only shop became a marketplace one boundary at a time.", "gab", "ga gb"],
+        ["One owner for each fact", "How it works", "Every piece of data has exactly one service allowed to change it. Others ask, or keep a copy they know may be slightly old.", "Two writers for one fact is how systems start to disagree with themselves.", "abd", "ad bd"],
+        ["Find the seam", "Practice", "In old code, a seam is a place where behaviour can change without editing everything around it. Refactoring starts by finding one, or making one.", "For a shop that only sold phones, the seam is the question \u201cwhat is a product?\u201d.", "bd", "bd"],
+        ["Move one piece at a time", "Pattern", "Route a little traffic to the new service, compare, then move the rest. The old system shrinks until only what deserves to stay is left.", "Ten times the product variety in six months, with the shop open the whole time.", "gabs", "ga gb bs"]]],
+      [2, "Queues and workers", 'M', [
+        ["Now, or in a moment?", "Concept", "Some work must finish before you get an answer. The rest can happen a second later without you noticing. Sorting the two is the whole skill.", "Most slow screens are doing \u201cin a moment\u201d work while you wait.", "bq", "bq"],
+        ["The line absorbs the rush", "How it works", "When everyone arrives at once, a queue lets work pile up safely. Workers drain it at the speed the rest of the system can bear.", "A queue turns a spike into a slope.", "bqw", "bq qw"],
+        ["Delivered at least once", "Trade-off", "Queues promise a message will arrive, not that it arrives only once. A worker may see the same job twice after a crash.", "So every worker must be safe to run twice. That rule shapes everything downstream.", "qwd", "qw wd"],
+        ["When the work keeps failing", "Practice", "A job that fails is retried with a growing delay. One that fails every time is moved aside for a person to read, so it stops blocking the line.", "Never let one poisoned message hold up a million healthy ones.", "qwx", "qw wx"]]],
+      [2, "Rate limits and backpressure", 'W', [
+        ["Why a platform says no", "Concept", "Capacity is finite. A system that accepts everything fails for everyone; one that refuses some requests keeps working for the rest.", "Saying no quickly is a feature.", "pg", "pg"],
+        ["Limits with a name on them", "How it works", "Count requests per user, per phone number and per IP address. The honest user never notices; the script that sends thousands hits a wall.", "In the World Cup game, SMS codes are limited per phone and per IP for exactly this reason.", "pgc", "pg"],
+        ["429 and Retry-After", "How it works", "A good refusal says when to come back. The reply \u201c429 Too Many Requests, retry after 30 seconds\u201d is an instruction, not an insult.", "The game\u2019s own client obeys that header when the football data service says it.", "wx", "wx"],
+        ["Back off, with jitter", "Pattern", "After a failure, wait longer each time, and add a little randomness. Otherwise every client retries on the same beat and causes the next failure.", "Without jitter, the retry is the outage.", "wx", "qw wx"]]],
+      [3, "Idempotency", 'W', [
+        ["The double tap", "Concept", "On a weak signal your phone resends the request. Now the server has two identical messages. Should you be charged twice?", "The network cannot tell you whether the first one arrived. Design as if both did.", "pg", "pg"],
+        ["A key that names the request", "How it works", "The app attaches one unique ID to the action. The server remembers the IDs it has handled and returns the first answer for any repeat.", "The same request, received twice, has one effect.", "pgb", "pg gb"],
+        ["Let the database decide", "How it works", "A uniqueness rule in the database is the strongest guard: one prediction per player per match, one payment per order. It holds even when two requests race.", "In the World Cup game, the loser of that race quietly becomes an edit.", "bd", "bd"],
+        ["Safe to repeat, everywhere", "Practice", "Once writes are idempotent, retries become free: the app can retry, the queue can redeliver, an admin can press the button again.", "Scoring a match twice gives the same totals and no duplicate notifications.", "bqwd", "bq qw wd"]]],
+      [3, "Locks and leaders", 'W', [
+        ["Two workers, one job", "Concept", "Run two copies of a service and both wake up for the same scheduled job. Without coordination, the job runs twice.", "More copies make you safer against crashes and less safe against duplicates.", "wd", "wd"],
+        ["A lock that expires", "How it works", "The first worker writes its name under a shared key with a time limit. The second sees the key taken and steps back.", "The expiry is the important part: a dead worker cannot hold the lock forever.", "wc", "wc"],
+        ["Renew, then release", "How it works", "While it works, the leader keeps extending the lock. When it finishes, it removes the key only if the name on it is still its own.", "Releasing someone else\u2019s lock is the classic bug.", "wcd", "wc wd"],
+        ["When the leader dies", "Trade-off", "If the leader crashes, its lock runs out and another worker takes over. For a short time nobody leads, and that gap is the price of safety.", "The World Cup game\u2019s match sync runs exactly this way: one pod leads, the others wait.", "wcx", "wx"]]],
+      [4, "Caching", 'M', [
+        ["Asked a million times", "Concept", "Your balance is read far more often than it changes. Asking the database every time wastes its effort on the same answer.", "The cheapest request is the one the database never sees.", "ad", "ad"],
+        ["Remember the answer", "How it works", "The service looks in the cache first. On a miss it asks the database, then leaves a copy in the cache for the next reader.", "Memory is fast because it is close and forgetful.", "acd", "ac ad"],
+        ["How wrong, for how long?", "Trade-off", "A cache is a promise to be slightly out of date. After a purchase, the old balance must be thrown away, or you will see money you no longer have.", "Decide what invalidates an entry before you add the cache, not after the first complaint.", "ac", "ac"],
+        ["When the cache is gone", "Practice", "Caches restart and lose everything. The system must still answer, only slower, by going back to the source of truth.", "If losing the cache breaks you, it was never a cache. It was a database you did not back up.", "acd", "ad"]]],
+      [4, "A live leaderboard", 'W', [
+        ["Counting is slow", "Concept", "To find your rank, a database counts everyone with more points than you. With every new player the count gets longer, for every viewer.", "The World Cup game gained 30,000+ players in a month. The table had to stay instant.", "bd", "bd"],
+        ["Keep it sorted", "How it works", "A sorted set in memory keeps players ordered by score at all times. Asking for a rank becomes a lookup, not a count.", "Do the sorting once when a score changes, not every time someone looks.", "bc", "ac"],
+        ["Update on change", "How it works", "When a match is scored, each player\u2019s new total is written to the database, then pushed into the sorted set.", "The database stays the truth; the sorted set is a fast view of it.", "bdc", "bd ac"],
+        ["Rebuild from the truth", "Practice", "If the fast view is lost or wrong, it is rebuilt from the database. Until then, the database answers rank questions directly.", "Slower for a moment, never wrong.", "bdc", "bd"]]],
+      [5, "Transactions", 'M', [
+        ["All or nothing", "Concept", "Taking your money and giving you a package are two changes. A transaction makes them one: both happen, or neither does.", "The dangerous state is the one in between.", "bd", "bd"],
+        ["Charge exactly once", "How it works", "The charge and the record of the charge are written together. A crash a millisecond later leaves either a complete purchase or none.", "At 3M+ financial transactions a day, \u201calmost always\u201d is a lot of support calls.", "abd", "ad"],
+        ["Write down what happened", "Practice", "Every step that touches money leaves an entry in an audit log. When a customer asks, there is a record to read.", "An audit log is a kindness to the engineer on call at 3 a.m.", "ad", "ad"],
+        ["One trip beats ten thousand", "Scale", "Updating many rows one by one spends most of the time travelling to the database. One batch does the same work in a single trip.", "The World Cup scoring run updates every player of a match in batches.", "wd", "wd"]]],
+      [5, "Search is a different shape", 'G', [
+        ["Why not just ask the shop?", "Concept", "The shop database is built to record orders safely. Search needs to match words, rank results and forgive typos. One shape cannot be good at both.", "Use each store for the question it is good at.", "bd", "bd"],
+        ["An index made for words", "How it works", "A search engine stores products by the words they contain, so \u201cred phone 256\u201d finds candidates in one step.", "It is the index at the back of a book, kept for every word.", "bs", "bs"],
+        ["Kept fresh by events", "How it works", "When the catalog changes, it announces the change. A worker hears it and updates the search copy.", "Search follows the catalog; it never writes to it.", "bqws", "bq qw"],
+        ["A little behind, on purpose", "Trade-off", "For a second or two, search may show the old price. Checkout always reads the real one. Choosing where to be exact is the design.", "Exact at the till, fast on the shelf.", "bsd", "bs bd"]]],
+      [6, "Signing in without a password", 'W', [
+        ["A code by SMS", "Concept", "You prove a phone number is yours by reading back a short code sent to it. Nothing to remember, nothing to leak.", "The code is only as safe as the rules around it.", "pgx", "pg wx"],
+        ["Short-lived and hashed", "How it works", "The server keeps only a scrambled form of the code, for a few minutes. Wrong guesses are counted, and the number locks.", "In the World Cup game the comparison is also done in constant time, so timing reveals nothing.", "gac", "ga ac"],
+        ["A signed token", "How it works", "After the code checks out, the server hands the phone a signed note saying who you are. Any service can verify the signature without asking anyone.", "No shared session to look up means any copy of the service can answer.", "pga", "pg ga"],
+        ["Revoke and refresh", "Practice", "Tokens expire quickly and are swapped for new ones in the background. Logging out puts that token on a short list of refused ones.", "The list only needs to remember a token until it would have expired anyway.", "pgac", "pg ac"]]],
+      [6, "Trust at the edge", 'M', [
+        ["Never trust the app", "Concept", "Anything the phone sends can be forged: a price, a user ID, a clock. The server decides those for itself from what it knows.", "The app hides the button. The server is what actually says no.", "pg", "pg"],
+        ["Partners get their own keys", "How it works", "Each outside partner has separate credentials, limits and timeouts. A problem with one cannot borrow the access of another.", "Least privilege: nobody holds more than their job needs.", "gwx", "wx"],
+        ["Leave a trail", "Practice", "Who did what, and when, is recorded for sensitive actions. It deters misuse and turns an investigation from guesswork into reading.", "You only regret the audit log you did not keep.", "adm", "ad am"],
+        ["Secrets stay out of code", "Practice", "Keys and passwords live in the environment the service runs in, never in the repository. Rotating one should not need a release.", "If a secret is in the code, everyone who ever read the code has it.", "abm", ""]]],
+      [7, "Shipping without stopping", 'G', [
+        ["The same box everywhere", "Concept", "A container packs a service with everything it needs. What ran on a laptop runs the same way in production.", "\u201cIt works on my machine\u201d stops being an argument.", "ab", ""],
+        ["Alive, or ready?", "How it works", "The platform asks each copy two questions: are you alive, and can you serve right now? Only ready copies receive traffic.", "Mix the two up and a short database blip restarts perfectly healthy services.", "gabd", "ga gb"],
+        ["Roll out a few at a time", "How it works", "A new version replaces old copies gradually. Users are always served by something, and a bad version shows itself on a fraction of traffic.", "The best release is the one nobody notices.", "gab", "ga gb"],
+        ["Rolling back is a feature", "Practice", "The previous version stays one command away. A release is only safe if undoing it is boring.", "Practise the rollback before you need it.", "gabm", "am"]]],
+      [7, "Seeing inside a running system", 'M', [
+        ["Three kinds of evidence", "Concept", "Metrics say how much and how fast. Logs say what happened. Traces follow one request across services. You need all three.", "You cannot diagnose in production what you never measured.", "abm", "am"],
+        ["One ID per request", "How it works", "The gateway stamps every request with an ID that every service repeats in its logs. One search then shows the whole journey.", "The World Cup API returns that ID to the client, so a support ticket points at one line.", "pgam", "pg ga am"],
+        ["Alert on symptoms", "Practice", "Wake someone when users are hurting: errors up, answers slow. A busy processor alone is a fact, not an emergency.", "Fewer, truer alerts get answered faster.", "gm", "am"],
+        ["Diagnose, then decide", "Practice", "In an incident, first stop the harm, then find the cause, then write it down. On MyIrancell I led production diagnosis across engineering, infrastructure and operations.", "The write-up is where the next incident gets shorter.", "abdm", "ad am"]]]
+    ];
+    this.state = { li: 0, step: 0, seen: { '0:0': true }, playing: false };
+    this.cur = { x: 0, y: 0 }; this.tgt = { x: 0, y: 0 }; this.key = '0:0';
+    this.stackRef = (el) => { this.stack = el; };
+    this.panelRef = (el) => { this.panel = el; };
+    this.playerRef = (el) => { this.player = el; };
+    this.barRef = (el) => { this.bar = el; };
+    this.tilt = (e) => {
+      if (this.calm()) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      this.tgt = { x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 };
+      this.kick();
+    };
+    this.untilt = () => { this.tgt = { x: 0, y: 0 }; this.kick(); };
+  }
+  calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  kick() {
+    if (this.raf) return;
+    this.last = performance.now();
+    const step = (t) => {
+      const k = 1 - Math.exp(-Math.min(64, t - this.last) / 130);
+      this.last = t;
+      this.cur.x += (this.tgt.x - this.cur.x) * k; this.cur.y += (this.tgt.y - this.cur.y) * k;
+      if (this.stack) this.stack.style.transform = 'rotateX(' + (50 - this.cur.y * 10).toFixed(2) + 'deg) rotateZ(' + (-24 + this.cur.x * 16).toFixed(2) + 'deg)';
+      this.raf = Math.abs(this.tgt.x - this.cur.x) + Math.abs(this.tgt.y - this.cur.y) > 0.002 ? requestAnimationFrame(step) : null;
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  componentDidUpdate() {
+    const k = this.state.li + ':' + this.state.step;
+    if (k === this.key) return;
+    this.key = k;
+    if (this.panel && this.panel.animate && !this.calm()) {
+      this.panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
+  }
+  componentWillUnmount() { this.stop(); cancelAnimationFrame(this.raf); }
+  stop() { clearTimeout(this.timer); this.timer = null; if (this.barAnim) { this.barAnim.cancel(); this.barAnim = null; } }
+  show(li, step, playing) {
+    const seen = Object.assign({}, this.state.seen); seen[li + ':' + step] = true;
+    this.setState({ li: li, step: step, seen: seen, playing: !!playing });
+  }
+  go(li, step) { this.stop(); this.show(li, step, false); }
+  dwell(li, step) {
+    const s = this.LESSONS[li][3][step];
+    const words = (s[2] + ' ' + s[3]).split(/\s+/).length;
+    return Math.max(6000, Math.min(16000, 2500 + words * 260));
+  }
+  arm(li, step) {
+    this.stop();
+    const ms = this.dwell(li, step);
+    if (this.bar && this.bar.animate) this.barAnim = this.bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: ms, easing: 'linear' });
+    this.timer = setTimeout(() => {
+      if (step >= 3) { this.stop(); this.setState({ playing: false }); return; }
+      this.show(li, step + 1, true); this.arm(li, step + 1);
+    }, ms);
+  }
+  togglePlay() {
+    const st = this.state;
+    if (st.playing) { this.stop(); this.setState({ playing: false }); return; }
+    const step = st.step >= 3 ? 0 : st.step;
+    this.show(st.li, step, true); this.arm(st.li, step);
+  }
+  pickLesson(li) {
+    this.go(li, 0);
+    if (this.player && this.player.scrollIntoView) this.player.scrollIntoView({ behavior: this.calm() ? 'auto' : 'smooth', block: 'start' });
+  }
+  renderVals() {
+    const st = this.state, L = this.LESSONS[st.li], steps = L[3], d = steps[st.step];
+    const N = { p: ['Phone', 'APP', -400, -10, 90, 100], g: ['Gateway', 'FRONT DOOR', -270, -55, 90, 90], a: ['Billing', 'SERVICE', -140, -140, 110, 90], b: ['Packages', 'SERVICE', -140, 10, 110, 90],
+      c: ['Cache', 'REDIS', 10, -215, 100, 80], d: ['Database', 'POSTGRESQL', 25, -100, 110, 90], q: ['Queue', 'RABBITMQ', 10, 40, 100, 80], w: ['Worker', 'BACKGROUND', 150, 50, 100, 80],
+      s: ['Search', 'ELASTICSEARCH', 175, -95, 110, 80], m: ['Metrics', 'PROMETHEUS', 165, -215, 110, 80], x: ['Partner', 'OUTSIDE', 290, 50, 110, 80] };
+    const centre = (k) => [N[k][2] + N[k][4] / 2, N[k][3] + N[k][5] / 2];
+    const nodes = Object.keys(N).map((k) => {
+      const n = N[k], idx = d[4].indexOf(k), on = idx >= 0;
+      return { name: n[0], sub: n[1], w: n[4] + 'px', h: n[5] + 'px', delay: on ? (idx * 50) + 'ms' : '0ms',
+        tf: 'translate3d(' + n[2] + 'px,' + n[3] + 'px,' + (on ? 38 : 20) + 'px)',
+        top: on ? '#FD7F2D' : '#2E1E15', front: on ? '#C9500F' : '#1E140E', side: on ? '#8E3607' : '#150D09',
+        edge: on ? '#FFC08F' : 'rgba(246,239,228,.3)', ink: on ? '#120B08' : '#F6EFE4' };
+    });
+    const flowing = d[5] ? d[5].split(' ') : [];
+    const edges = ['pg', 'ga', 'gb', 'ad', 'ac', 'bd', 'bq', 'qw', 'wx', 'bs', 'am', 'wd', 'wc'].map((id) => {
+      const a = centre(id[0]), b = centre(id[1]), dx = b[0] - a[0], dy = b[1] - a[1], on = flowing.indexOf(id) >= 0;
+      return { x: a[0] + 'px', y: (a[1] - 5) + 'px', len: Math.round(Math.sqrt(dx * dx + dy * dy)) + 'px',
+        tf: 'translateZ(1px) rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg)',
+        bg: on ? 'rgba(253,127,45,.28)' : 'rgba(246,239,228,.09)', dots: on ? '1' : '0', delay: on ? '180ms' : '0ms' };
+    });
+    const count = (li) => [0, 1, 2, 3].filter((s) => st.seen[li + ':' + s]).length;
+    let finished = 0;
+    const tracks = this.TRACKS.map((name, ti) => ({ name: name, n: '0' + (ti + 1),
+      lessons: this.LESSONS.map((l, li) => ({ l: l, li: li })).filter((o) => o.l[0] === ti).map((o) => {
+        const on = o.li === st.li, c = count(o.li), done = c === 4;
+        if (done) finished++;
+        return { title: o.l[1], prog: c + '/4', on: on ? 'true' : 'false', pick: () => this.pickLesson(o.li),
+          bg: on ? '#FD7F2D' : 'transparent', ink: on ? '#120B08' : '#F6EFE4', edge: on ? '#FD7F2D' : 'rgba(246,239,228,.22)',
+          dot: done ? (on ? '#120B08' : '#FD7F2D') : 'transparent', dotEdge: on ? '#120B08' : done ? '#FD7F2D' : 'rgba(246,239,228,.4)' };
+      }) }));
+    const chips = steps.map((s, k) => {
+      const on = k === st.step;
+      return { label: on ? (k + 1) + ' \u00b7 ' + s[0] : String(k + 1), on: on ? 'true' : 'false', flex: on ? '4 1 0' : '1 1 0', pick: () => this.go(st.li, k),
+        bg: on ? '#FD7F2D' : st.seen[st.li + ':' + k] ? 'rgba(253,127,45,.16)' : 'transparent', ink: on ? '#120B08' : '#D9CFC2',
+        edge: on ? '#FD7F2D' : st.seen[st.li + ':' + k] ? 'rgba(253,127,45,.5)' : 'rgba(246,239,228,.22)' };
+    });
+    const learn = steps.map((s, k) => { const seen = !!st.seen[st.li + ':' + k]; return { text: s[0], ink: seen ? '#F6EFE4' : '#B3A396', edge: seen ? '#FD7F2D' : 'rgba(246,239,228,.35)', fill: seen ? '#FD7F2D' : 'transparent' }; });
+    const last = st.step >= 3, nextLesson = (st.li + 1) % this.LESSONS.length;
+    return {
+      tracks, nodes, edges, chips, learn,
+      kicker: 'Lesson ' + (st.li < 9 ? '0' : '') + (st.li + 1) + ' \u00b7 ' + this.TRACKS[L[0]], lessonTitle: L[1],
+      doneLabel: finished + ' of ' + this.LESSONS.length + ' lessons finished',
+      cur: { title: d[0], tag: d[1], body: d[2], insight: d[3] },
+      stepLabel: 'Step ' + (st.step + 1) + ' of 4', learnCount: count(st.li) + '/4',
+      seenLabel: this.TOURS[L[2]][0], seenHref: this.TOURS[L[2]][1],
+      atStart: st.step === 0, back: () => this.go(st.li, Math.max(0, st.step - 1)),
+      next: () => (last ? this.go(nextLesson, 0) : this.go(st.li, st.step + 1)), nextLabel: last ? 'Next lesson' : 'Next',
+      playLabel: st.playing ? 'Pause' : 'Play', playOn: st.playing ? 'true' : 'false', togglePlay: () => this.togglePlay(),
+      tilt: this.tilt, untilt: this.untilt, stackRef: this.stackRef, panelRef: this.panelRef, playerRef: this.playerRef, barRef: this.barRef
+    };
+  }
+}
+</script>
+</body>
+</html>
