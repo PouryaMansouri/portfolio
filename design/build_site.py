@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Build the live site from the design pages.
+
+Reads design/*.dc.html (Claude Design canvas pages) and writes standalone
+pages at the repository root. Each output page carries its template as data
+and its logic class as a script; site/dc-lite.js renders them with React.
+
+Run from the repository root:  python3 design/build_site.py
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DESIGN = ROOT / "design"
+
+PAGES = {
+    "Main.dc.html": ("index.html", "Pourya Mansouri | Technical Lead & Solution Architect",
+                     "Pourya Mansouri is a Technical Lead and Solution Architect in Tehran. Take apart the platforms he has led, layer by layer: MyIrancell, the GSM marketplace and the GSM World Cup game."),
+    "MyIrancell.dc.html": ("myirancell.html", "MyIrancell, layer by layer | Pourya Mansouri",
+                           "Tap a marker on the MyIrancell app and follow one request through six layers of a platform that serves 7M+ people a day."),
+    "GSM.dc.html": ("gsm.html", "Refactor a shop while it sells | Pourya Mansouri",
+                    "How a phone-only shop became a multi-category marketplace without closing: the GSM transformation, step by step."),
+    "WorldCup.dc.html": ("worldcup.html", "The network behind a prediction game | Pourya Mansouri",
+                         "GSM World Cup: seven lessons on sign-in codes, live leaderboards and match-night traffic, drawn from the project's code."),
+    "Courses.dc.html": ("courses.html", "Platform, visualized | Pourya Mansouri",
+                        "Sixteen short animated lessons on how large systems stay up, each tied to a real project."),
+}
+IMAGES = {
+    "/_blob/ec70be342a82616f17d3decd8b39e0c9": "assets/portrait-studio.jpg",
+    "/_blob/a73adb7939ff5cf627df2eb50bf65b68": "assets/portrait-desk.jpg",
+    "/_blob/5594c94e0aefa29a68fe8547d4126a2c": "assets/gsm-home.jpg",
+    "/_blob/16d841556e75f0572ee47933e9e751be": "assets/wc-landing.jpg",
+    "/_blob/9ccefd3eb57de2fdc9d25fb5fc6123b7": "assets/myirancell-screens.jpg",
+    "/_blob/ba87e14428fc51bb1df26c135ebb30ab": "assets/myirancell-phones.jpg",
+}
+VOID = {"img", "br", "hr", "input", "link", "meta", "path", "circle", "rect", "line"}
+TAG = re.compile(r'<(/?)([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*(/?)>')
+ATTR = re.compile(r'([\w:-]+)(?:="([^"]*)")?')
+ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' "
+        "rx='10' fill='%23FD7F2D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' "
+        "text-anchor='middle' fill='%23120B08'%3EPM%3C/text%3E%3C/svg%3E")
+
+
+def localise(text):
+    for blob, path in IMAGES.items():
+        text = text.replace(blob, path)
+    for src, (out, _, _) in PAGES.items():
+        text = text.replace(src, out)
+    return text
+
+
+def parse(markup):
+    """Turn well-formed template markup into [tag, attrs, children] trees."""
+    root = ["#root", {}, []]
+    stack = [root]
+    pos = 0
+    for m in TAG.finditer(markup):
+        text = markup[pos:m.start()]
+        pos = m.end()
+        if text and not (text.strip() == "" and "\n" in text):
+            stack[-1][2].append(html.unescape(text))
+        closing, name, attrs, selfclose = m.groups()
+        if closing:
+            if stack[-1][0] != name:
+                raise ValueError(f"unbalanced </{name}> inside <{stack[-1][0]}>")
+            stack.pop()
+            continue
+        node = [name, {a: html.unescape(v) for a, v in ATTR.findall(attrs)}, []]
+        stack[-1][2].append(node)
+        if not selfclose and name not in VOID:
+            stack.append(node)
+    if len(stack) != 1:
+        raise ValueError(f"unclosed <{stack[-1][0]}>")
+    return root[2]
+
+
+def build(src, out, title, description):
+    page = localise((DESIGN / src).read_text(encoding="utf-8"))
+    body = page[page.index("<x-dc>") + 6:page.index("</x-dc>")]
+    helmet = body[body.index("<helmet>") + 8:body.index("</helmet>")]
+    template = body[body.index("</helmet>") + 9:]
+    fonts = re.search(r'<link href="(https://fonts\.googleapis\.com[^"]+)"', helmet).group(1)
+    css = re.search(r"<style>(.*?)</style>", helmet, re.S).group(1).strip()
+    logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', page, re.S).group(1).strip()
+    tree = json.dumps(parse(template), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    doc = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(description)}">
+<meta name="theme-color" content="#120B08">
+<link rel="icon" href="{ICON}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{fonts}" rel="stylesheet">
+<style>
+{css}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="margin:32px; color:#F6EFE4; font-family:system-ui,sans-serif">Pourya Mansouri, Technical Lead and Solution Architect. This site is interactive and needs JavaScript. Contact: pourya.mansouri@hotmail.com</p></noscript>
+<script src="site/vendor/react.production.min.js"></script>
+<script src="site/vendor/react-dom.production.min.js"></script>
+<script src="site/dc-lite.js"></script>
+<script>window.__TPL={tree};</script>
+<script>
+{logic}
+window.__dcMount(Component);
+</script>
+</body>
+</html>
+"""
+    (ROOT / out).write_text(doc, encoding="utf-8")
+    print(f"{src:22} -> {out:18} {len(doc):7} bytes")
+
+
+if __name__ == "__main__":
+    for src, (out, title, description) in PAGES.items():
+        build(src, out, title, description)

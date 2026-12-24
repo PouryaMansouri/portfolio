@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refactor a shop while it sells | Pourya Mansouri</title>
+<meta name="description" content="How a phone-only shop became a multi-category marketplace without closing: the GSM transformation, step by step.">
+<meta name="theme-color" content="#120B08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FD7F2D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23120B08'%3EPM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#120B08}
+a{color:#FD7F2D}a:hover{color:#FFC08F}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid #FFC08F;outline-offset:3px}
+.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease !important}
+.press:active{transform:scale(.97)}
+.stage{height:620px}.fit{scale:1.18}
+@media (max-width:1000px){.fit{scale:.74}.stage{height:460px}}
+@media (max-width:620px){.fit{scale:.4}.stage{height:270px}}
+@keyframes flow{from{transform:translateX(-40px)}to{transform:translateX(0)}}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
+@keyframes bob{from{translate:0 -5px}to{translate:0 5px}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:no-preference){
+.fit{animation:bob 5s ease-in-out infinite alternate}
+.flow{animation:flow .9s linear infinite}
+.ping{animation:ping 1.8s cubic-bezier(.23,1,.32,1) infinite}
+.in{animation:rise .7s cubic-bezier(.23,1,.32,1) both}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<noscript><p style="margin:32px; color:#F6EFE4; font-family:system-ui,sans-serif">Pourya Mansouri, Technical Lead and Solution Architect. This site is interactive and needs JavaScript. Contact: pourya.mansouri@hotmail.com</p></noscript>
+<script src="site/vendor/react.production.min.js"></script>
+<script src="site/vendor/react-dom.production.min.js"></script>
+<script src="site/dc-lite.js"></script>
+<script>window.__TPL=[["div",{"style":"background:#120B08; color:#F6EFE4; font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden"},[["header",{"style":"max-width:1320px; margin:0 auto; padding:22px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase"},[["a",{"href":"index.html","style":"display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#F6EFE4; text-decoration:none"},[["span",{"aria-hidden":"true"},["←"]]," Pourya Mansouri"]],["span",{"style":"color:#B3A396"},["Tour 2 of 3 · GSM Group · 2026 – now"]],["a",{"href":"worldcup.html","style":"display:inline-flex; align-items:center; gap:10px; min-height:44px; color:#FD7F2D; text-decoration:none"},["Next tour: World Cup ",["span",{"aria-hidden":"true"},["→"]]]]]],["section",{"class":"in","style":"max-width:1320px; margin:0 auto; padding:36px 32px 12px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 48px"},[["div",{"style":"flex:1 1 560px; min-width:0"},[["h1",{"style":"margin:0; max-width:860px; font-size:clamp(40px,5.4vw,72px); line-height:1; letter-spacing:-.035em; font-weight:600; text-wrap:balance"},["Rebuild the shop. Keep the doors open."]],["p",{"style":"margin:20px 0 0; max-width:680px; font-size:19px; color:#D9CFC2"},["GSM sold mobile phones on a platform that assumed every product was a phone. Six months later it was a marketplace with 10× the product variety, and it never closed for renovation. Move the pieces yourself."]]]],["div",{"role":"group","aria-label":"Strategy","style":"display:flex; border:1px solid rgba(246,239,228,.22)"},[["button",{"onClick":"{{ setRefactor }}","aria-pressed":"{{ refOn }}","style":"min-height:48px; padding:0 18px; border:0; background:{{ refBg }}; color:{{ refInk }}; font-size:15px; font-weight:500; transition:background .2s ease"},["Refactor in steps"]],["button",{"onClick":"{{ setRewrite }}","aria-pressed":"{{ rewOn }}","style":"min-height:48px; padding:0 18px; border:0; background:{{ rewBg }}; color:{{ rewInk }}; font-size:15px; font-weight:500; transition:background .2s ease"},["Rewrite from scratch"]]]]]],["section",{"style":"max-width:1320px; margin:0 auto; padding:28px 32px 8px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:28px 32px"},[["div",{"style":"flex:1.6 1 560px; min-width:0"},[["div",{"style":"font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D"},["1 · The real product · tap a marker"]],["div",{"style":"margin-top:12px; border:1px solid rgba(246,239,228,.22); background:#1A110C"},[["div",{"aria-hidden":"true","style":"display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid rgba(246,239,228,.14)"},[["span",{"style":"width:10px; height:10px; border-radius:50%; background:rgba(246,239,228,.25)"},[]],["span",{"style":"width:10px; height:10px; border-radius:50%; background:rgba(246,239,228,.25)"},[]],["span",{"style":"width:10px; height:10px; border-radius:50%; background:rgba(246,239,228,.25)"},[]],["span",{"style":"margin-left:10px; padding:3px 14px; background:#120B08; font-family:'Geist Mono',monospace; font-size:12.5px; color:#B3A396"},["gsm.ir"]]]],["div",{"style":"position:relative"},[["img",{"src":"assets/gsm-home.jpg","alt":"The gsm.ir home page: a search bar, a category menu, credit purchase, a cart and GSM stores, above a banner for buying gold in instalments","style":"display:block; width:100%; aspect-ratio:1202 / 915"},[]],["sc-for",{"list":"{{ hotspots }}","as":"h","hint-placeholder-count":"5"},[["button",{"class":"press","onClick":"{{ h.pick }}","aria-pressed":"{{ h.on }}","aria-label":"{{ h.label }}","disabled":"{{ rewrite }}","style":"position:absolute; left:{{ h.x }}; top:{{ h.y }}; width:44px; height:44px; margin:-22px 0 0 -22px; padding:0; border:0; background:transparent; display:grid; place-items:center"},[["span",{"style":"position:relative; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; border:2px solid #FD7F2D; background:{{ h.bg }}; color:{{ h.ink }}; font-family:'Geist Mono',monospace; font-size:14px; font-weight:500; box-shadow:0 2px 10px rgba(18,11,8,.5); transition:background .25s ease, color .25s ease"},["{{ h.n }}",["span",{"class":"ping","aria-hidden":"true","style":"display:{{ h.pulse }}; position:absolute; inset:-6px; border-radius:50%; border:2px solid #FD7F2D; pointer-events:none"},[]]]]]]]]]]]],["p",{"style":"margin:12px 0 0; font-size:13.5px; color:#B3A396"},["The live gsm.ir home page, captured on 24 Dec 2026. Each marker opens what that part of the page needs behind it."]],["div",{"style":"background:#1A110C; border:1px solid rgba(246,239,228,.14); padding:22px 24px; margin-top:20px"},[["div",{"style":"display:flex; align-items:center; justify-content:space-between; gap:12px"},[["div",{"style":"font-size:18px; font-weight:600"},["You'll learn"]],["div",{"style":"font-family:'Geist Mono',monospace; font-size:13px; color:#B3A396"},["{{ learnCount }}"]]]],["ul",{"style":"margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px 28px"},[["sc-for",{"list":"{{ learn }}","as":"g","hint-placeholder-count":"6"},[["li",{"style":"display:flex; align-items:flex-start; gap:12px; font-size:15.5px; color:{{ g.ink }}; transition:color .3s ease"},[["span",{"aria-hidden":"true","style":"flex:0 0 16px; height:16px; margin-top:4px; border-radius:50%; box-sizing:border-box; border:2px solid {{ g.edge }}; background:{{ g.fill }}; transition:background .3s ease, border-color .3s ease"},[]],"{{ g.text }}"]]]]]]]]]],["div",{"aria-live":"polite","style":"flex:1 1 380px; min-width:0; display:flex; flex-direction:column; gap:16px"},[["div",{"ref":"{{ panelRef }}","style":"background:#1A110C; border:1px solid rgba(246,239,228,.14); padding:26px; display:flex; flex-direction:column; gap:16px"},[["div",{"style":"display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"},[["span",{"style":"font-family:'Geist Mono',monospace; font-size:13px; color:#B3A396"},["{{ stepLabel }}"]],["span",{"style":"padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-family:'Geist Mono',monospace; font-size:12px; color:#FFC08F"},["{{ cur.tag }}"]]]],["h2",{"style":"margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance"},["{{ cur.title }}"]],["p",{"style":"margin:0; color:#F6EFE4"},["{{ cur.story }}"]],["ul",{"style":"margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px"},[["sc-for",{"list":"{{ cur.points }}","as":"pt","hint-placeholder-count":"3"},[["li",{"style":"display:flex; align-items:flex-start; gap:10px; font-size:15.5px; color:#D9CFC2"},[["svg",{"aria-hidden":"true","width":"18","height":"18","viewBox":"0 0 18 18","fill":"none","stroke":"#FD7F2D","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round","style":"flex:0 0 18px; margin-top:4px"},[["path",{"d":"M4 9.5l3.2 3.2L14 6"},[]]]],"{{ pt.t }}"]]]]]],["div",{"style":"display:flex; align-items:flex-start; gap:12px; padding:16px 18px; background:rgba(253,127,45,.09); border:1px solid rgba(253,127,45,.35)"},[["svg",{"aria-hidden":"true","width":"20","height":"20","viewBox":"0 0 20 20","fill":"none","stroke":"#FD7F2D","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round","style":"flex:0 0 20px; margin-top:3px"},[["path",{"d":"M10 2.5a5.5 5.5 0 0 0-3 10.1V14h6v-1.4a5.5 5.5 0 0 0-3-10.1zM7.5 17h5"},[]]]],["p",{"style":"margin:0; font-size:15.5px; color:#F6EFE4"},[["strong",{"style":"font-weight:600"},["Insight."]]," {{ cur.insight }}"]]]],["div",{"style":"border-top:1px solid rgba(246,239,228,.14); padding-top:14px"},[["div",{"style":"font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D"},["Concept · {{ cur.concept }}"]],["p",{"style":"margin:6px 0 0; font-size:15.5px; color:#D9CFC2"},["{{ cur.explain }}"]]]],["div",{"style":"border-top:1px solid rgba(246,239,228,.14); padding-top:14px"},[["div",{"style":"font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#B3A396"},["On the real project"]],["p",{"style":"margin:6px 0 0; font-size:15.5px; color:#D9CFC2"},["{{ cur.real }}"]]]]]]]]]],["section",{"style":"max-width:1320px; margin:0 auto; padding:36px 32px 0"},[["div",{"style":"font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:#FD7F2D"},["2 · What it took behind the page"]],["div",{"class":"stage","onPointerMove":"{{ tilt }}","onPointerLeave":"{{ untilt }}","style":"position:relative; perspective:2200px"},[["div",{"class":"fit","style":"position:absolute; left:50%; top:54%; width:0; height:0; transform-style:preserve-3d"},[["div",{"ref":"{{ stackRef }}","style":"transform-style:preserve-3d; transform:rotateX(55deg) rotateZ(-24deg); transition:transform .35s cubic-bezier(.23,1,.32,1)"},[["div",{"style":"position:absolute; left:0; top:0; transform-style:preserve-3d; transform:translate3d(-65px,-23px,0)"},[["div",{"aria-hidden":"true","style":"position:absolute; left:-400px; top:-230px; width:930px; height:500px; border:1px solid rgba(246,239,228,.12); background:linear-gradient(rgba(246,239,228,.06) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, rgba(246,239,228,.06) 1px, transparent 1px) 0 0 / 50px 50px; transform:translateZ(-2px)"},[]],["div",{"style":"position:absolute; left:-340px; top:-155px; width:210px; height:310px; transform-style:preserve-3d; transform:translateZ(24px)"},[["div",{"style":"position:absolute; left:0; top:100%; width:100%; height:24px; transform-origin:top; transform:rotateX(-90deg); background:#1E140E"},[]],["div",{"style":"position:absolute; left:0; top:0; width:24px; height:100%; transform-origin:left; transform:rotateY(90deg); background:#150D09"},[]],["div",{"style":"position:absolute; inset:0; background:{{ monoTop }}; border:1px solid rgba(246,239,228,.3); transition:background .4s ease"},[]],["sc-for",{"list":"{{ slots }}","as":"s","hint-placeholder-count":"6"},[["div",{"style":"position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:90px; height:90px; box-sizing:border-box; border:1px dashed rgba(246,239,228,.3)"},[]]]]]],["div",{"style":"position:absolute; left:-340px; top:-186px; width:240px; transform:translateZ(46px); font-family:'Geist Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:#B3A396"},["Legacy platform"]],["div",{"style":"position:absolute; left:-80px; top:-184px; width:400px; font-family:'Geist Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:#B3A396"},["{{ padsLabel }}"]],["sc-for",{"list":"{{ pads }}","as":"p","hint-placeholder-count":"5"},[["div",{"style":"position:absolute; left:{{ p.x }}; top:-150px; width:100px; height:100px; box-sizing:border-box; border:1px dashed {{ p.edge }}; background:rgba(246,239,228,.05); transition:border-color .4s ease"},[]],["div",{"style":"position:absolute; left:{{ p.cx }}; top:-50px; width:2px; height:246px; background:{{ p.pipe }}; transition:background .4s ease .5s"},[]]]],["div",{"style":"position:absolute; left:-236px; top:155px; width:2px; height:41px; background:#FD7F2D"},[]],["sc-if",{"value":"{{ rewrite }}","hint-placeholder-val":"{{ false }}"},[["div",{"style":"position:absolute; left:-96px; top:-166px; width:572px; height:132px; box-sizing:border-box; border:2px dashed #B3A396; background:rgba(246,239,228,.05)"},[]]]],["div",{"style":"position:absolute; left:-340px; top:196px; width:810px; height:12px; overflow:hidden; background:rgba(253,127,45,.16)"},[["div",{"class":"flow","style":"width:860px; height:12px; background:radial-gradient(circle, #FFC08F 3.5px, transparent 4.5px) 0 0 / 40px 12px repeat-x"},[]]]],["div",{"style":"position:absolute; left:-340px; top:216px; width:500px; font-family:'Geist Mono',monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; color:#FFC08F"},["Live traffic · the business stays live"]],["sc-for",{"list":"{{ tiles }}","as":"t","hint-placeholder-count":"6"},[["div",{"ref":"{{ t.ref }}","style":"position:absolute; left:0; top:0; width:90px; height:90px; transform-style:preserve-3d; transform:{{ t.tf }}"},[["div",{"style":"position:absolute; left:0; top:100%; width:100%; height:20px; transform-origin:top; transform:rotateX(-90deg); background:{{ t.front }}; transition:background .4s ease .45s"},[]],["div",{"style":"position:absolute; left:0; top:0; width:20px; height:100%; transform-origin:left; transform:rotateY(90deg); background:{{ t.side }}; transition:background .4s ease .45s"},[]],["div",{"style":"position:absolute; inset:0; box-sizing:border-box; padding:9px; border:1px solid {{ t.edge }}; background:{{ t.top }}; color:{{ t.ink }}; font-family:'Geist Mono',monospace; font-size:12.5px; line-height:1.25; display:flex; flex-direction:column; justify-content:space-between; transition:background .4s ease .45s, color .4s ease .45s"},[["span",{},["{{ t.name }}"]],["span",{"style":"font-size:10px; letter-spacing:.08em"},["{{ t.tag }}"]]]]]]]]]]]]]]]],["div",{"style":"display:flex; flex-wrap:wrap; gap:8px; align-items:center"},[["sc-for",{"list":"{{ chips }}","as":"c","hint-placeholder-count":"6"},[["button",{"class":"press","onClick":"{{ c.pick }}","aria-pressed":"{{ c.on }}","disabled":"{{ rewrite }}","style":"flex:1 1 120px; min-height:48px; border:1px solid {{ c.edge }}; background:{{ c.bg }}; color:{{ c.ink }}; font-family:'Geist Mono',monospace; font-size:13px; transition:background .2s ease, color .2s ease, border-color .2s ease"},["{{ c.label }}"]]]],["button",{"class":"press","onClick":"{{ togglePlay }}","aria-pressed":"{{ playOn }}","disabled":"{{ rewrite }}","style":"flex:1 1 110px; min-height:48px; border:1px solid rgba(246,239,228,.28); background:transparent; font-weight:500"},["{{ playLabel }}"]],["button",{"class":"press","onClick":"{{ next }}","disabled":"{{ rewrite }}","style":"flex:1 1 130px; min-height:48px; border:0; background:#FD7F2D; color:#120B08; font-weight:600"},["{{ nextLabel }}"]]]],["p",{"style":"margin:12px 0 0; font-size:13.5px; color:#B3A396"},["An illustrative diagram of the approach, not a map of GSM's production system."]]]],["section",{"style":"max-width:1320px; margin:0 auto; padding:72px 32px 24px"},[["div",{"style":"font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:#FD7F2D"},["You decide"]],["h2",{"style":"margin:16px 0 0; max-width:860px; font-size:clamp(30px,3.8vw,48px); line-height:1.05; letter-spacing:-.03em; font-weight:600; text-wrap:balance"},["The business wants new categories in six months. What do you do with the old platform?"]],["div",{"style":"margin-top:32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px"},[["sc-for",{"list":"{{ choices }}","as":"o","hint-placeholder-count":"3"},[["button",{"class":"press","onClick":"{{ o.pick }}","aria-pressed":"{{ o.on }}","style":"min-height:76px; padding:16px 20px; border:1px solid {{ o.edge }}; background:{{ o.bg }}; color:{{ o.ink }}; text-align:left; font-size:19px; font-weight:600; transition:background .2s ease, border-color .2s ease"},["{{ o.text }}"]]]]]],["p",{"aria-live":"polite","style":"margin:22px 0 0; max-width:820px; min-height:84px; font-size:18px; color:#D9CFC2"},["{{ verdict }}"]]]],["section",{"style":"max-width:1320px; margin:0 auto; padding:64px 32px 24px"},[["div",{"style":"font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:#FD7F2D"},["What changed"]],["div",{"style":"margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px"},[["div",{"style":"padding:28px; border:1px solid rgba(246,239,228,.14)"},[["div",{"style":"font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1; color:#FD7F2D"},["10×"]],["h3",{"style":"margin:14px 0 6px; font-size:21px; font-weight:600"},["Product variety, in six months"]],["p",{"style":"margin:0; color:#B3A396"},["From a hard-coded, phone-only sales platform to a real multi-category marketplace for any product type."]]]],["div",{"style":"padding:28px; border:1px solid rgba(246,239,228,.14)"},[["div",{"style":"font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1"},["Days"]],["h3",{"style":"margin:14px 0 6px; font-size:21px; font-weight:600"},["To sign a partner store"]],["p",{"style":"margin:0; color:#B3A396"},["A traditional contract process of about two months became an online one: a few clicks and a few days."]]]],["div",{"style":"padding:28px; border:1px solid rgba(246,239,228,.14)"},[["div",{"style":"font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1"},["Sprints"]],["h3",{"style":"margin:14px 0 6px; font-size:21px; font-weight:600"},["Where tasks used to take months"]],["p",{"style":"margin:0; color:#B3A396"},["Design reviews, technical grooming, release-readiness checks and risk-based testing closed a chronic gap between business needs and delivery."]]]],["div",{"style":"padding:28px; border:1px solid rgba(246,239,228,.14)"},[["div",{"style":"font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1"},["30,000+"]],["h3",{"style":"margin:14px 0 6px; font-size:21px; font-weight:600"},["New users in a month"]],["p",{"style":"margin:0; color:#B3A396"},["GSM World Cup: I launched the campaign and owned predictions, scoring, leaderboard, missions, check-ins, knockout rules and admin operations."]]]]]]]],["section",{"style":"max-width:1320px; margin:0 auto; padding:56px 32px 72px"},[["div",{"style":"border-top:1px solid rgba(246,239,228,.14); padding-top:40px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 48px"},[["p",{"style":"flex:1 1 480px; min-width:0; margin:0; max-width:640px; font-size:24px; line-height:1.3; letter-spacing:-.01em"},["Have a platform that earns money every day and can't be switched off to fix it? That's the kind I like."]],["a",{"class":"press","href":"mailto:pourya.mansouri@hotmail.com","style":"display:inline-flex; align-items:center; min-height:56px; padding:0 26px; background:#FD7F2D; color:#120B08; font-weight:600; text-decoration:none"},["Talk to me about yours"]]]]]]]]];</script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { step: 0, max: 0, mode: 'refactor', playing: false, choice: -1 };
+    this.els = []; this.lastCount = 0;
+    this.stackRef = (el) => { this.stack = el; };
+    this.tilt = (e) => {
+      if (!this.stack || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
+      this.stack.style.transform = 'rotateX(' + (55 - dy * 8) + 'deg) rotateZ(' + (-24 + dx * 12) + 'deg)';
+    };
+    this.untilt = () => { if (this.stack) this.stack.style.transform = 'rotateX(55deg) rotateZ(-24deg)'; };
+  }
+  count(st) { return st.mode === 'rewrite' ? 0 : st.step; }
+  pos(k, out) {
+    if (out) return [-80 + (k - 1) * 110 + 5, -145, 20];
+    return [-330 + (k % 2) * 100, -145 + Math.floor(k / 2) * 100, 44];
+  }
+  tf(p) { return 'translate3d(' + p[0] + 'px,' + p[1] + 'px,' + p[2] + 'px)'; }
+  componentDidUpdate() {
+    if (this.panel && this.panel.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const pk = this.state.mode + ':' + this.state.step;
+      if (pk !== this.pk) { this.pk = pk; this.panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+    }
+    const a = this.lastCount, b = this.count(this.state);
+    this.lastCount = b;
+    if (a === b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let n = 0;
+    for (let k = 1; k <= 5; k++) {
+      const was = k <= a, is = k <= b, el = this.els[k];
+      if (was === is || !el || !el.animate) continue;
+      const f = this.pos(k, was), t = this.pos(k, is);
+      const mid = [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2, 150];
+      el.animate([{ transform: this.tf(f) }, { transform: this.tf(mid) }, { transform: this.tf(t) }],
+        { duration: 1000, delay: n * 110, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'backwards' });
+      n++;
+    }
+  }
+  stop() { clearTimeout(this.timer); this.timer = null; }
+  componentWillUnmount() { this.stop(); }
+  go(step) { this.stop(); this.setState({ step: step, max: Math.max(this.state.max, step), mode: 'refactor', playing: false }); }
+  arm() {
+    this.stop();
+    this.timer = setTimeout(() => {
+      this.timer = setTimeout(() => {
+        const s = this.state.step;
+        if (s >= 5) { this.timer = null; this.setState({ playing: false }); return; }
+        this.setState({ step: s + 1, max: Math.max(this.state.max, s + 1) });
+        this.arm();
+      }, this.dwellMs || 8000);
+    }, 0);
+  }
+  togglePlay() {
+    if (this.state.playing) { this.stop(); this.setState({ playing: false }); return; }
+    this.setState({ playing: true, step: this.state.step >= 5 ? 0 : this.state.step });
+    this.arm();
+  }
+  renderVals() {
+    const names = ['Core product', 'Catalog', 'Search', 'Payments', 'Credit', 'Partners'];
+    const L = [
+      { tag: 'Concept', points: [{ t: 'One codebase, one database, one release train' }, { t: 'Every product is assumed to be a phone' }, { t: 'It earns every day, so it cannot stop' }], insight: 'A rewrite asks the business to wait. A strangler fig asks it for nothing: the shop keeps selling while the ground changes under it.',
+        title: 'One platform, one kind of product.', concept: 'Strangler fig',
+        story: 'Everything the shop does lives in one codebase that assumes every product is a mobile phone. It earns money every day, so it cannot be switched off to be fixed.',
+        explain: 'Grow the new system around the old one and move one capability at a time. The old one shrinks until it is only what still deserves to stay.',
+        real: 'Where it started: a hard-coded, mobile-phone-only sales platform.' },
+      { tag: 'How it works', points: [{ t: 'A product becomes a category plus its attributes' }, { t: 'Old phone listings keep working through the same door' }, { t: 'A new category goes live without a release of the core' }], insight: 'Look at the banner on the real page: gold jewellery, sold next to phones and fridges. That shelf is the visible half of this step.',
+        title: 'Find the seam: what is a product?', concept: 'Seam',
+        story: 'The first cut is the catalog. Once a product is described by a category and its attributes, and not by phone-shaped fields, the shop can sell anything.',
+        explain: 'A seam is a place where you can change behaviour without editing everything around it. Good refactoring starts by finding one.',
+        real: 'The result: a real multi-category marketplace for any product type, and 10× product variety within six months.' },
+      { tag: 'How it works', points: [{ t: 'Catalog changes are copied into a search index' }, { t: 'Search answers from its own copy, not the shop database' }, { t: 'Ranking can be tuned without touching checkout' }], insight: 'Search is read far more often than the catalog is written. Giving it its own shape of data is cheaper than making one database good at everything.',
+        title: 'Search follows the catalog.', concept: 'Read model',
+        story: 'Shoppers can only buy what they can find. Search becomes its own service with its own index, so it can be tuned without touching checkout.',
+        explain: 'A copy of the data shaped for one question, here "what matches these words?", and kept fresh as the source changes.',
+        real: 'Catalog and search are two of the five integration areas I design platforms around.' },
+      { tag: 'Pattern', points: [{ t: 'The shop asks one interface to take a payment' }, { t: 'Each provider sits behind its own adapter' }, { t: 'A new sales model is a new adapter, not a new shop' }], insight: 'The cart icon is a small promise: whichever provider stands behind it today can be swapped tomorrow without the shopper noticing.',
+        title: 'Give payments a clean border.', concept: 'Anti-corruption layer',
+        story: 'Payment logic leaves the core and sits behind one interface. A new provider or sales model becomes a new adapter, not a change to the shop.',
+        explain: 'A translator between your model and someone else\u2019s, so their quirks stop at the border and never leak into your code.',
+        real: 'I designed the payment and credit integrations that enabled new sales and financing models.' },
+      { tag: 'Trade-off', points: [{ t: 'Credit checks and instalment plans live in one service' }, { t: 'A slow credit partner times out there, not at the cart' }, { t: 'Cash customers never wait on a credit decision' }], insight: 'Two words in the menu, \u201ccredit purchase\u201d, hide an entire lending flow. Keeping it apart costs an extra hop and buys a shop that survives its partners.',
+        title: 'Financing gets a service of its own.', concept: 'Failure isolation',
+        story: 'Buying on credit brings its own rules, partners and risks. Kept apart, a slow credit partner cannot stop a cash customer from checking out.',
+        explain: 'A problem in one service should stay in that service. Boundaries are drawn so that failures have somewhere to stop.',
+        real: 'New financing models went live on top of the credit integration, without freezing the core product.' },
+      { tag: 'Result', points: [{ t: 'A store applies and signs online' }, { t: 'The service talks to the core through a contract' }, { t: 'It ships on its own schedule' }], insight: 'The fastest way to add a capability to a legacy system is often not to add it to the legacy system.',
+        title: 'New capabilities launch standalone.', concept: 'Standalone service',
+        story: 'Partner-store contracting never entered the legacy code at all. It launched beside it, as a service with its own release schedule.',
+        explain: 'A new capability that ships on its own. It talks to the core through a contract, so neither side waits for the other.',
+        real: 'Partner contracts went from a traditional process of about two months to a few clicks and a few days.' }
+    ];
+    const RW = { tag: 'Trade-off', points: [{ t: 'Two platforms to fund and staff at once' }, { t: 'The old one stops improving on day one' }, { t: 'No value reaches a customer until cut-over' }], insight: 'Rewrites are sometimes right: when the old system cannot be changed safely at all. That is a rarer case than it feels on a bad day.', title: 'The rewrite bet.', concept: 'Big-bang migration',
+      story: 'A second platform is built beside the first. The old one keeps selling but stops improving; the new one improves but sells nothing. The value arrives on the last day, if the last day arrives.',
+      explain: 'Switching everything at once. One cut-over, one chance, and every unwritten rule of the old system has to be rediscovered first.',
+      real: 'I took the other route at GSM: incremental refactoring instead of a rewrite. Switch back to see it.' };
+    const st = this.state, rewrite = st.mode === 'rewrite', n = this.count(st), step = st.step;
+    const tiles = names.map((name, k) => {
+      const out = k >= 1 && k <= n;
+      return {
+        name: name, tag: out ? 'STANDALONE' : '', tf: this.tf(this.pos(k, out)),
+        ref: (el) => { this.els[k] = el; },
+        top: out ? '#FD7F2D' : rewrite ? '#2A211C' : '#3A261B',
+        front: out ? '#C9500F' : '#241711', side: out ? '#8E3607' : '#170F0A',
+        edge: out ? '#FFC08F' : 'rgba(246,239,228,.3)', ink: out ? '#120B08' : '#F6EFE4'
+      };
+    });
+    const pads = [1, 2, 3, 4, 5].map((k) => {
+      const x = -80 + (k - 1) * 110;
+      return { x: x + 'px', cx: (x + 49) + 'px', edge: k <= n ? '#FD7F2D' : 'rgba(246,239,228,.5)', pipe: k <= n ? '#FD7F2D' : 'rgba(246,239,228,.2)' };
+    });
+    const slots = names.map((_, k) => ({ x: (10 + (k % 2) * 100) + 'px', y: (10 + Math.floor(k / 2) * 100) + 'px' }));
+    const chips = ['Start'].concat(names.slice(1)).map((label, k) => {
+      const on = !rewrite && k === step;
+      return { label: (k === 0 ? '' : k + ' · ') + label, on: on ? 'true' : 'false', pick: () => this.go(k),
+        bg: on ? '#FD7F2D' : 'transparent', ink: on ? '#120B08' : '#D9CFC2', edge: on ? '#FD7F2D' : 'rgba(246,239,228,.22)' };
+    });
+    const HS = [['89%', '20%', 'Category menu'], ['57%', '5.1%', 'Search bar'], ['28.1%', '5.1%', 'Cart'], ['70.4%', '20%', 'Credit purchase'], ['23.5%', '20%', 'GSM stores']];
+    const hotspots = HS.map((h, i) => {
+      const k = i + 1, on = !rewrite && k === step, done = !rewrite && k < step;
+      return { x: h[0], y: h[1], n: String(k), label: 'Marker ' + k + ': ' + h[2] + ', opens ' + names[k], on: on ? 'true' : 'false', pick: () => this.go(k),
+        bg: on ? '#FD7F2D' : done ? '#F6EFE4' : '#120B08', ink: on || done ? '#120B08' : '#F6EFE4', pulse: !rewrite && k === step + 1 ? 'block' : 'none' };
+    });
+    const LEARN = ['What a strangler fig is', 'How to find a seam in old code', 'Why search keeps its own copy of the data', 'How to keep providers at the border', 'How boundaries stop a failure from spreading', 'Why new capabilities launch standalone'];
+    const learn = LEARN.map((text, k) => { const seen = k <= st.max; return { text: text, ink: seen ? '#F6EFE4' : '#B3A396', edge: seen ? '#FD7F2D' : 'rgba(246,239,228,.35)', fill: seen ? '#FD7F2D' : 'transparent' }; });
+    const C = [
+      { text: 'Rewrite it from scratch', say: 'Tempting, and sometimes right. But the old platform is frozen while it keeps earning, the new one earns nothing until it is finished, and both need funding at the same time.' },
+      { text: 'Buy a marketplace product', say: 'It is the first question I ask, before any design. Buying wins when a capability is a commodity, and loses when it is the thing that makes the business different.' },
+      { text: 'Refactor it in increments', say: 'This is the route I took at GSM: the business stayed live and revenue kept flowing throughout. The price is discipline. Two worlds coexist for a while, and every step has to be shippable on its own.' }
+    ];
+    const choices = C.map((c, k) => {
+      const on = st.choice === k;
+      return { text: c.text, on: on ? 'true' : 'false', pick: () => this.setState({ choice: k }),
+        bg: on ? '#F6EFE4' : 'transparent', ink: on ? '#120B08' : '#F6EFE4', edge: on ? '#F6EFE4' : 'rgba(246,239,228,.28)' };
+    });
+    this.dwellMs = Math.max(6000, Math.min(16000, 2500 + ((rewrite ? RW : L[step]).story + ' ' + (rewrite ? RW : L[step]).explain).split(/\s+/).length * 260));
+    return {
+      tiles, pads, slots, chips, choices, rewrite, hotspots, learn,
+      learnCount: (st.max + 1) + '/6', next: () => this.go(step >= 5 ? 0 : step + 1), nextLabel: step >= 5 ? 'Start over' : 'Next',
+      cur: rewrite ? RW : L[step],
+      verdict: st.choice < 0 ? 'Pick one. There is no trick, only trade-offs.' : C[st.choice].say,
+      stepLabel: rewrite ? 'Rewrite · not live yet' : 'Step ' + (step + 1) + ' of 6' + (step ? ' · ' + names[step] : ''),
+      padsLabel: rewrite ? 'New platform · not live yet' : 'Standalone services',
+      monoTop: rewrite ? '#1A1512' : '#1E140E',
+      playLabel: st.playing ? 'Pause' : 'Play all', playOn: st.playing ? 'true' : 'false',
+      refOn: rewrite ? 'false' : 'true', rewOn: rewrite ? 'true' : 'false',
+      refBg: rewrite ? 'transparent' : '#F6EFE4', refInk: rewrite ? '#D9CFC2' : '#120B08',
+      rewBg: rewrite ? '#F6EFE4' : 'transparent', rewInk: rewrite ? '#120B08' : '#D9CFC2',
+      setRefactor: () => this.setState({ mode: 'refactor' }),
+      setRewrite: () => { this.stop(); this.setState({ mode: 'rewrite', playing: false }); },
+      togglePlay: () => this.togglePlay(),
+      tilt: this.tilt, untilt: this.untilt, stackRef: this.stackRef, panelRef: (el) => { this.panel = el; }
+    };
+  }
+}
+window.__dcMount(Component);
+</script>
+</body>
+</html>
