@@ -8,7 +8,7 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Vazirmatn:wght@400..900&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFAF8}
 .light{--bg:#FBFAF8;--card:#FFFFFF;--card2:#F2EEE9;--ink:#15110E;--ink2:#3D3631;--mute:#6B625B;--line:rgba(21,17,14,.1);--line2:rgba(21,17,14,.24);--acc:#B4470B;--acc2:#8E3607}
@@ -33,14 +33,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sim .tap{cursor:pointer;outline:none}
 .sim .tap:focus-visible{filter:drop-shadow(0 0 5px #FD7F2D)}
 @media (hover:hover) and (pointer:fine){.sim .tap:hover{filter:brightness(1.07) drop-shadow(0 0 7px rgba(253,127,45,.55))}}
-.sim .meters{position:absolute;left:350px;right:356px;top:22px;display:flex;justify-content:center;gap:12px 38px;pointer-events:none}
+.sim .meters{position:absolute;left:372px;right:356px;top:22px;display:flex;justify-content:center;gap:12px 38px;pointer-events:none}
 .sim .meters small{display:block;font-size:13px;color:#B3A396;white-space:nowrap}
 .sim .meters b{display:block;margin-top:2px;font-size:25px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
 .sim .meters .bad b{color:#FF8A8D}.sim .meters .ok b{color:#6FDCA9}
-.sim .say{position:absolute;left:340px;right:346px;bottom:24px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.sim .say{position:absolute;left:366px;right:346px;bottom:24px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .sim .say span{display:block;max-width:560px;font-size:21px;font-weight:500;line-height:1.35;letter-spacing:-.01em;text-align:center;text-wrap:balance;text-shadow:0 1px 10px #17100C,0 0 22px #17100C}
-.sim .phone{position:absolute;left:38px;top:calc(50% - 22px);width:264px;height:536px;box-sizing:border-box;padding:10px;border-radius:46px;background:#0B0705;border:1px solid #4A382B;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #2A1D15;transform:translateY(-50%) perspective(1100px) rotateY(12deg);transition:transform .25s ease-out}
-.sim .screen{position:relative;box-sizing:border-box;height:100%;border-radius:36px;overflow:hidden;background:#FFFDF9;color:#15110E;padding:14px 18px 16px;display:flex;flex-direction:column;font-size:15px}
+.sim .phone{--z:.69;position:absolute;left:30px;top:16px;width:calc(390px*var(--z) + 16px);height:calc(844px*var(--z) + 16px);box-sizing:border-box;padding:8px;border-radius:calc(56px*var(--z) + 8px);background:#0B0705;box-shadow:inset 0 0 0 1.5px #9A8D83,1px 0 0 #A2958C,2px 1px 0 #978A80,3px 1px 0 #8D8078,4px 2px 0 #82766D,5px 2px 0 #776B63,6px 3px 0 #6C6159,22px 44px 70px rgba(0,0,0,.55);transform:perspective(1300px) rotateY(9deg);transition:transform .25s ease-out;z-index:3}
+@media (max-height:850px) and (min-width:1121px){.sim .phone{--z:.625}}
+.sim .screen{position:relative;box-sizing:border-box;width:calc(390px*var(--z));height:calc(844px*var(--z));border-radius:calc(56px*var(--z));overflow:hidden;background:#fff;color:#15110E}
+.sim .face{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--z));transform-origin:0 0;font-family:Vazirmatn,'Geist',Tahoma,sans-serif;direction:rtl;text-align:right;line-height:1.5;overflow:hidden}
+:where(.sim .face) button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:inherit}
+:where(.sim .face) *{box-sizing:border-box}
+.sim .st{position:absolute;left:0;right:0;top:0;height:47px;direction:ltr;pointer-events:none;z-index:6}.sim .st b{position:absolute;left:36px;top:12px;font:600 17px/1.3 'Geist',sans-serif}.sim .st i{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000}.sim .st svg{position:absolute;right:28px;top:19px}
+.sim .tst{position:absolute;pointer-events:none;left:16px;right:16px;display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:20px;background:rgba(255,255,255,.97);color:#15110E;box-shadow:0 14px 36px rgba(15,15,30,.24);z-index:4}.sim .tst>i{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#E0F6EA;color:#1E9A60}.sim .tst.bad>i{background:#FBE1E2;color:#CF363C}.sim .tst.wait>i{background:#F1ECE4}.sim .tst b{display:block;font-size:17px;line-height:1.35}.sim .tst small{display:block;font:500 16px/1.3 'Geist',sans-serif;color:#6B625B;text-align:right}
+.sim .sp2{width:21px;height:21px;border-radius:50%;border:3px solid rgba(21,17,14,.2);border-top-color:#15110E}
+.sim .face .hint:not(.nsms){position:relative;overflow:visible}.sim .face .hint[data-en]::after{content:attr(data-en);position:absolute;left:50%;bottom:calc(100% + 13px);transform:translateX(-50%);padding:9px 16px 10px;border-radius:14px;background:#FD7F2D;color:#15110E;font:600 18px/1.2 'Geist',sans-serif;white-space:nowrap;direction:ltr;box-shadow:0 10px 26px rgba(0,0,0,.3);z-index:5;pointer-events:none}.sim .face .hint[data-en]::before{content:"";position:absolute;left:50%;bottom:calc(100% + 7px);width:15px;height:15px;margin-left:-7px;background:#FD7F2D;transform:rotate(45deg);z-index:5;pointer-events:none}
+.sim .face .hint[data-en].dn::after{bottom:auto;top:calc(100% + 13px)}.sim .face .hint[data-en].dn::before{bottom:auto;top:calc(100% + 7px)}
+.sim .nsms{position:absolute;left:10px;right:10px;top:54px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:24px;background:rgba(250,248,252,.97);color:#15110E;box-shadow:0 16px 40px rgba(10,10,30,.35);z-index:7;font:500 16px/1.35 'Geist',sans-serif;direction:ltr;text-align:left !important}.sim .nsms>i{flex:0 0 42px;height:42px;border-radius:11px;background:#34C759;display:grid;place-items:center;color:#fff}.sim .nsms b{display:block;font-size:16px}.sim .face button.nsms{background:rgba(250,248,252,.97);padding:14px 16px;font:500 16px/1.35 'Geist',sans-serif;color:#15110E}
 .sim .side{position:absolute;right:20px;top:20px;bottom:20px;width:318px;box-sizing:border-box;border-radius:20px;background:#FBFAF8;color:#15110E;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .sim .side-in{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
 .sim .side-in>div{display:flex;flex-direction:column;gap:12px}.sim .side-in>div:empty{display:none}
@@ -62,7 +72,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sim .sw i{flex:0 0 42px;height:26px;border-radius:13px;background:#D8D0C7;position:relative;transition:background-color .2s ease}
 .sim .sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.23,1,.32,1)}
 .sim .sw.on i::after{transform:translateX(16px)}.sim .sw.fix.on i{background:#2FA873}.sim .sw.brk.on i{background:#E5565B}
-.sim .tools{position:absolute;left:38px;width:264px;bottom:18px;display:flex;justify-content:center;gap:8px}
+.sim .tools{position:absolute;left:30px;width:286px;bottom:14px;display:flex;justify-content:center;gap:8px}
 .sim .tools button{min-height:36px;padding:0 12px;border:1px solid rgba(246,239,228,.24);border-radius:999px;background:rgba(18,11,8,.6);color:#F6EFE4;font-size:13.5px;font-weight:500}
 .sim .pop{position:absolute;width:264px;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#FFFFFF;color:#15110E;box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:4}
 .sim .pop[hidden]{display:none}
@@ -89,37 +99,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(253,127,45,.65)}70%,100%{box-shadow:0 0 0 13px rgba(253,127,45,0)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes come{from{transform:translateY(-120%)}}
-@media (prefers-reduced-motion:no-preference){.sim .hint{animation:ring 1.5s ease-out infinite}.sim .spin{animation:spin .8s linear infinite}.sim .ph-sms{animation:come .35s cubic-bezier(.23,1,.32,1)}.sim .ring .arc{transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1)}}
-.sim .ph-bar{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;padding:0 6px}
-.sim .sig{display:inline-flex;align-items:flex-end;gap:2px;height:14px}.sim .sig i{width:4px;border-radius:1px;background:#D8D0C7}.sim .sig .on{background:#15110E}.sim .sig .low{background:#E5565B}
-.sim .ph-h{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.02em}
-.sim .ph-sms{position:absolute;left:10px;right:10px;top:10px;padding:11px 14px;border-radius:18px;background:#15110E;color:#FBFAF8;font-size:14px;line-height:1.35;z-index:2;box-shadow:0 10px 24px rgba(0,0,0,.25)}.sim .ph-sms b{display:block;font-size:12.5px;color:#FFC08F}
-.sim .ring{position:relative;width:164px;height:164px;margin:12px auto 10px}.sim .ring svg{width:100%;height:100%}
-.sim .ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.sim .ring b{font-size:34px;line-height:1;letter-spacing:-.03em}.sim .ring span{margin-top:4px;font-size:13.5px;color:var(--mute)}
-.sim .row{display:flex;justify-content:space-between;padding:12px 2px;border-top:1px solid #EFE7DC;font-variant-numeric:tabular-nums}
-.sim .ph-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:16px;background:#FD7F2D;color:#15110E;font-weight:600;font-size:16px}
-.sim .ph-2{margin-top:8px;min-height:44px;border:0;border-radius:14px;background:#F2EEE9;font-weight:600;font-size:14.5px}
-.sim .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(21,17,14,.3);border-top-color:#15110E}
-.sim .ph-msg{margin-top:auto;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.3;font-weight:500;color:var(--mute);border-radius:12px;padding:0 8px}
-.sim .ph-msg.ok{background:#E4F6EC;color:#123524}.sim .ph-msg.bad{background:#FBE3E4;color:#8A1D22}
+@media (prefers-reduced-motion:no-preference){.sim .sp2,.sim .mi .sp{animation:spin .8s linear infinite}.sim .nsms{animation:come .35s cubic-bezier(.23,1,.32,1)}.sim .rg .arc{transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1)}.sim .hint{animation:ring 1.5s ease-out infinite}.sim .spin{animation:spin .8s linear infinite}.sim .ph-sms{animation:come .35s cubic-bezier(.23,1,.32,1)}.sim .ring .arc{transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1)}}
 @@CSS@@
 @media (max-width:1120px){
 .sim .stage{height:auto;overflow:clip;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px 20px;padding:0 20px 20px}
 .sim .view{position:sticky;inset:auto;top:0;z-index:3;grid-column:1/-1;height:410px;margin:0 -20px;background:#17100C;box-shadow:0 14px 26px -12px rgba(0,0,0,.7)}
 .sim .meters{left:0;right:0;top:0;padding:14px 12px 22px;gap:8px 22px;background:linear-gradient(#17100C 66%,rgba(23,16,12,0))}.sim .meters b{font-size:20px}.sim .meters small{font-size:12.5px}
 .sim .say{left:0;right:0;bottom:0;padding:26px 16px 14px;background:linear-gradient(rgba(23,16,12,0),#17100C 46%)}.sim .say span{font-size:17.5px}
-.sim .phone{position:relative;left:auto;top:auto;transform:none !important;margin:0 auto}
+.sim .phone{--z:.7;position:relative;left:auto;top:auto;transform:none !important;margin:0 auto}
 .sim .side{position:relative;right:auto;top:auto;bottom:auto;width:auto;overflow:visible}
 .sim .tools{position:static;width:auto;grid-column:1/-1;justify-content:center}
 .sim .under{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
 .sim .stage{grid-template-columns:minmax(0,1fr);border-radius:22px;padding:0 12px 16px}.sim .view{height:330px;margin:0 -12px}.sim .say span{font-size:16px;line-height:1.3}
-.sim .view{order:0}.sim .side{order:1}.sim .phone{order:2}.sim .tools{order:3}
+.sim .view{order:0}.sim .side{order:1}.sim .phone{--z:.8;order:2}.sim .tools{order:3}
 .sim .meters{gap:6px 14px;padding-top:10px}.sim .meters b{font-size:18px;white-space:nowrap}.sim .meters small{font-size:12px}
 .sim .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*clamp(16px,2.3vw,32px));padding:4px clamp(16px,2.3vw,32px)}.sim .tab{flex:0 0 auto}
 .sim .meters small{white-space:normal;line-height:1.2}
-.navt .opt{display:none}
+nav.navt{gap:0 !important;margin:0 -6px;flex-wrap:nowrap !important}.navt a{padding:0 11px;font-size:14.5px;white-space:nowrap}
+}
+@media (max-width:370px){.navt a{padding:0 9px;font-size:14px}
 }
 </style>
 </helmet>

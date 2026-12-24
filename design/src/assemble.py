@@ -1,11 +1,21 @@
-import re
-import os
-src=os.path.dirname(os.path.abspath(__file__))+'/'
-page=open(src+'page.html',encoding='utf-8').read()
-eng=open(src+'engine.js',encoding='utf-8').read().rstrip()
-les=''.join(open(src+'lessons_%s.js'%f,encoding='utf-8').read() for f in 'abc').rstrip().rstrip(',')
-assert '/*ENGINE*/' in page and '/*LESSONS*/' in page
-page=page.replace('/*ENGINE*/',eng).replace('/*LESSONS*/',les)
-assert '</script>' not in eng+les
-open(os.path.join(src,'..','Courses.dc.html'),'w',encoding='utf-8').write(page)
-print(len(page))
+# builds the lessons page from its parts. usage: assemble.py [out] [--local]
+import json, os, re, subprocess, sys
+here=os.path.dirname(os.path.abspath(__file__))+'/'
+rd=lambda f: open(here+f,encoding='utf-8').read()
+local='--local' in sys.argv; args=[a for a in sys.argv[1:] if not a.startswith('--')]
+out=args[0] if args else here+('../project/' if os.path.isdir(here+'../project') else '../')+'Courses.dc.html'
+P=[['m-home','m-shop'],['m-buy','m-home'],['m-days','m-home'],['g-laptop','g-home'],['m-done','m-shop'],['w-home','w-login'],['w-predict21','w-saved'],['w-saved','w-home'],['m-home','m-load'],['w-rk3','w-profile'],['m-done','m-buy'],['g-search','g-product'],['w-otp4','w-login'],['m-forged','m-shop'],['g-home','g-product'],['a-alert','m-home']]
+les=''.join(rd('lessons_%s.js'%f) for f in 'abc').rstrip().rstrip(',')
+used=sorted(set(re.findall(r"'([mgwa]-[a-z0-9]+)'",les))|{'m-home','g-home','w-predict21'}); large=sorted({x for p in P for x in p})
+names=['s-'+u+'.webp' for u in used]+['l-'+u+'.webp' for u in large]+['lesson-%02d.mp3'%i for i in range(1,17)]+['lessons-sheet.webp']
+if '--names' in sys.argv: print('\n'.join(names)); sys.exit()
+ids=json.loads(rd('assets.json')) if not local else {}
+url=lambda n: ('assets/lessons/'+n) if local else '/_blob/'+ids[n]
+node=lambda f: json.loads(subprocess.check_output(['node','-e','process.stdout.write(JSON.stringify(require(process.argv[1])))',here+f]))
+narr=[[{'s':[[x[0],x[1]] for x in p['s']],'i':[p['i'][0],p['i'][1]]} for p in l] for l in node('narration.js')]
+J=lambda o: json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+page=rd('lesson_page.html')
+for k,v in {'/*FACES*/':J({n[:-5]:url(n) for n in names if n.endswith('.webp') and n!='lessons-sheet.webp'}),'/*ENGINE*/':rd('engine.js').rstrip(),'/*LESSONS*/':les,'/*FILM*/':rd('film.js').rstrip(),'/*AUDIO*/':J([url('lesson-%02d.mp3'%i) for i in range(1,17)]),'/*NARR*/':J(narr),'/*TIME*/':J(json.loads(rd('timing.json'))),'/*QUIZ*/':J(node('quiz.js')),'/*POSTERS*/':J(P),'/*SHEET*/':url('lessons-sheet.webp')}.items():
+    assert page.count(k)==1,k; page=page.replace(k,v)
+assert '</script>' not in page.split('data-dc-script')[1].split('\n</script>')[0]
+open(out,'w',encoding='utf-8').write(page); print(out,len(page)//1024,'KB',len(names),'files')

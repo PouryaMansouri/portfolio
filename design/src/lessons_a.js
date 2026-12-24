@@ -12,17 +12,17 @@
     this.LESSONS = [
       { tr: 0, title: "What is a platform?", tour: 'M', sum: "The app on your phone is a window. Behind it, many small programs answer each tap together.",
         steps: [
-          ["Meet the platform", "Concept", "An app on your phone is only a window. Behind it sits a platform: many small programs that each do one job and answer your taps together.", "MyIrancell answers 7M+ people a day with about 30 such programs.",
+          ["Meet the platform", "Concept",
             { c: ["GET /balance            \u2192 gateway", "  gateway   \u2192 billing service", "  billing   \u2192 database", "\u2190 200  { \"data_left\": \"12.4 GB\" }"], h: [3], cap: "One tap, four hops, one answer." }],
-          ["The front door", "How it works", "Every request enters through a gateway. It checks who you are and points you to the right service, so no service ever faces the internet alone.", "One door means one place to lock.",
+          ["The front door", "How it works",
             { c: ["GET /balance", "Authorization: Bearer eyJhbGciOi\u2026", "", "\u2190 200 OK          (token is valid)", "\u2190 401 Unauthorized (no token)"], h: [1, 4], cap: "The gateway answers 401 itself. No service did any work." }],
-          ["Services with one job", "Concept", "Billing knows money. Packages knows offers. Neither knows what your screen looks like. Small jobs mean small failures.", "You can fix billing without touching packages, and ship both on different days.",
+          ["Services with one job", "Concept",
             { t: ["Service", "Owns", "If it stops"], r: [["Billing", "money", "bills wait"], ["Packages", "offers", "shop waits"], ["Usage", "counters", "charts wait"]], cap: "One job each, so one failure each." }],
-          ["Where the truth lives", "How it works", "Services forget everything between requests. What must be remembered goes to a database; what is asked often is kept close, in a cache.", "A service you can restart at any moment is a service you can copy ten times.",
+          ["Where the truth lives", "How it works",
             { c: ["value = cache.get(\"balance:you\")", "if value is None:              # miss", "    value = db.read_balance(you)", "    cache.set(\"balance:you\", value, ttl=60)", "return value"], h: [1, 3], cap: "Teaching code: read the cache first, fall back to the database." }]],
         scene: (k) => {
-          const iP = I(0, 10.5, 4.6, 3.6, 'Your phone'), iG = I(0.3, 4.6, 4.2, 3.6, 'Front door'), iS = I(0.2, -2.2, 10.6, 4.2, 'Services'), iD = I(8.4, 6.4, 6.5, 4.6, 'Data');
-          const ph = PH(0.6, 12.2, 0, 'Data left', k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [7.9, '12.4 GB']] : '12.4 GB', 'Refresh');
+          const iP = I(0, 10.3, 5, 3.8, 'Your phone'), iG = I(0.3, 4.6, 4.2, 3.6, 'Front door'), iS = I(0.2, -2.2, 10.6, 4.2, 'Services'), iD = I(8.4, 6.4, 6.5, 4.6, 'Data');
+          const ph = PH(0.2, 12, 0, k === 0 ? [[0, 'm-load'], [7.8, 'm-home']] : 'm-home', 'Data left', k === 0 ? [[0, '~loading\u2026'], [7.8, '12.4 GB']] : '12.4 GB', k === 0 ? { icon: [[0, 'wait'], [7.8, 'ring']], tap: [0.4, 0.5, 0.62] } : k === 1 ? { tap: [[0.4, 0.5, 0.62], [3.8, 0.5, 0.62]] } : null);
           const gw = GW(0.9, 5.8, k === 1 ? { fx: [['hot', 1.7, 3.2], ['bad', 5.1, 6.4]] } : null);
           const bill = SV(0.8, -1.2, 0, 'Billing', k === 2 ? { fx: [['bad', 3.2, TT]], led: '#F0666A' } : null), pack = SV(4.1, -1.2, 0, 'Packages'), use = SV(7.4, -1.2, 0, 'Usage');
           const db = DB(10.2, 8.6, 0, 'DB'), ca = CH(12.1, 7, 0, 'CACHE', k === 3 ? { fx: [['hot', 7, TT]] } : null);
@@ -35,15 +35,15 @@
 
       { tr: 0, title: "The life of one tap", tour: 'M', sum: "Follow a single \u201cbuy package\u201d from your thumb to the database and back, and see which work you wait for.",
         steps: [
-          ["A tap becomes a request", "Concept", "You tap \u201cbuy package\u201d. The app turns that into a small message with your identity attached, and sends it across the network.", "The network may deliver it late, twice or not at all. Everything after this assumes that.",
+          ["A tap becomes a request", "Concept",
             { c: ["POST /purchases", "Authorization: Bearer eyJhbGciOi\u2026", "Idempotency-Key: 7f3a-91c2", "", "{ \"package\": \"5GB-30d\" }"], h: [2], cap: "The key on line 3 is what makes a resend safe." }],
-          ["Checked at the door", "How it works", "The gateway verifies your token and counts your requests. Too many in a short time and it refuses politely, before any service does work.", "Refusing early is the cheapest work a platform ever does."],
-          ["Work that answers now", "How it works", "The packages service checks the offer and writes the purchase to the database. That part has to finish before you see \u201cdone\u201d.", "Keep the must-finish part as small as you can.",
+          ["Checked at the door", "How it works"],
+          ["Work that answers now", "How it works",
             { t: ["Step", "You wait?", "Time"], r: [["Check token", "yes", "2 ms"], ["Write purchase", "yes", "30 ms"], ["Activate with partner", "no", "900 ms"], ["Send SMS", "no", "400 ms"]], h: 1, cap: "Example timings. You wait for the first two rows only." }],
-          ["Work that can wait", "Pattern", "Activating the package with a partner and sending your confirmation go onto a queue. A worker picks them up a moment later.", "You got your answer in the time of one database write, not three outside calls."]],
+          ["Work that can wait", "Pattern"]],
         scene: (k) => {
-          const iP = I(0, 11, 4.6, 3.6, 'Your phone'), iG = I(0.3, 5.2, 4.2, 3.6, 'Front door'), iS = I(0.2, -1.6, 9, 4.4, 'Packages service'), iQ = I(6.4, 5.2, 9.6, 3.6, 'Queue and worker'), iX = I(17.6, 5.2, 3.6, 3.6, 'Partner');
-          const ph = PH(0.6, 12.7, 0, '5 GB \u00b7 30 days', k === 2 ? [[0, 'Buying\u2026'], [7, '^Done \u2713']] : k === 3 ? '^Done \u2713' : 'Buy?', 'Buy');
+          const iP = I(0, 10.8, 5, 3.8, 'Your phone'), iG = I(0.3, 5.2, 4.2, 3.6, 'Front door'), iS = I(0.2, -1.6, 9, 4.4, 'Packages service'), iQ = I(6.4, 5.2, 9.6, 3.6, 'Queue and worker'), iX = I(17.6, 5.2, 3.6, 3.6, 'Partner');
+          const ph = PH(0.2, 12.5, 0, k === 0 ? [[0, 'm-buy'], [0.8, 'm-wait']] : k === 1 ? 'm-wait' : k === 2 ? [[0, 'm-wait'], [7, 'm-done']] : 'm-done', '5 GB \u00b7 30 days', k === 2 ? [[0, 'Buying\u2026'], [7, '^Done']] : k === 3 ? '^Done' : k === 1 ? 'Buying\u2026' : [[0, 'Buy?'], [0.8, 'Buying\u2026']], { icon: k === 3 ? 'ok' : k === 2 ? [[0, 'wait'], [7, 'ok']] : 'wait', tap: k === 0 ? [0.45, 0.5, 0.92] : [] });
           const gw = GW(0.9, 6.4, k === 1 ? { fx: [['hot', 1.6, 6.6]] } : null), sv = SV(0.9, -0.5, 0, 'Packages'), db = DB(6.9, 0.7, 0, 'DB', k === 2 ? { fx: [['hot', 3, 4.4]] } : null);
           const tr = tray(6.9, 6.1, 4.6), wk = SV(12.6, 5.9, 0, 'Worker'), pa = TW(18.6, 6.2, 0, '');
           const q0 = [8.6, 7, 0.9];
@@ -56,16 +56,16 @@
 
       { tr: 1, title: "Contracts between teams", tour: 'M', sum: "A written promise between two teams: what you send, what you get back, and how long it may take.",
         steps: [
-          ["A promise in writing", "Concept", "An API contract says: send me this, and I will always answer with that. Two teams can then build at the same time without meeting every day.", "On MyIrancell I defined the contracts behind account, billing, usage, package and partner journeys.",
+          ["A promise in writing", "Concept",
             { c: ["GET /balance", "", "200:", "  amount:  number", "  unit:    \"GB\" | \"MB\""], cap: "A contract, written before either team writes code." }],
-          ["Change without breaking", "How it works", "A contract changes by adding, not by editing. Old apps in people\u2019s pockets keep working while new ones use the new field.", "You do not control when seven million phones update.",
+          ["Change without breaking", "How it works",
             { c: ["200:", "  amount:      number", "  unit:        \"GB\" | \"MB\"", "+ expires_at:  date      # added, optional", "- unit:        removed   # never do this"], h: [3], cap: "Adding is safe. Removing or renaming breaks old apps." }],
-          ["Time is part of the promise", "Trade-off", "\u201cI will answer\u201d needs \u201cwithin how long\u201d. A caller that waits forever for a slow service becomes slow itself, and the delay spreads.", "A timeout is a decision about who fails first."],
-          ["The numbers before the code", "Practice", "How fast, how available, how much load: these non-functional requirements are agreed before a service is built, because they decide its shape.", "It is far cheaper to argue about a number in a document than in production.",
+          ["Time is part of the promise", "Trade-off"],
+          ["The numbers before the code", "Practice",
             { t: ["Question", "Example answer"], r: [["How fast?", "95% under 300 ms"], ["How available?", "99.9% of the month"], ["How much load?", "2,000 requests a second"]], cap: "Example numbers, to show the shape of the agreement." }]],
         scene: (k) => {
-          const iA = I(0, 9.6, 8.4, 3.8, 'App team'), iC = I(1.2, 3.4, 9, 2.6, 'The contract'), iB = I(6.2, -3.6, 8.6, 4.6, 'Billing team');
-          const p1 = PH(0.5, 11.4, 0, 'app 4.1', '12.4 GB', ''), p2 = PH(4.5, 11.4, 0, 'app 4.2', k === 1 ? [[0, '12.4 GB'], [7, '30 days']] : '12.4 GB', '');
+          const iA = I(0, 9.4, 9.4, 4, 'App team'), iC = I(1.2, 3.4, 9, 2.6, 'The contract'), iB = I(6.2, -3.6, 8.6, 4.6, 'Billing team');
+          const p1 = PH(0.3, 11.2, 0, 'm-home', 'app 4.1', '12.4 GB', { k: 0.86, cx: 0.5, cw: 4.1, cz: 1 }), p2 = PH(4.6, 11.2, 0, k === 1 ? [[0, 'm-home'], [6.9, 'm-days']] : 'm-home', 'app 4.2', k === 1 ? [[0, '12.4 GB'], [6.9, '^30 days']] : '12.4 GB', { k: 0.86, cx: 0.5, cw: 4.1, cz: 1 });
           const sv = SV(6.9, -2.4, 0, 'Billing', k === 2 ? { fx: [['hot', 1.5, 5]] } : k === 3 ? { on: [5.8, TT] } : null), db = DB(12.4, -1.2, 0, 'DB', k === 2 ? { fx: [['bad', 1.8, TT]] } : k === 3 ? { on: [5.8, TT] } : null);
           const lines = k === 0 ? ['you send:   your number', 'I answer:   amount, unit', 'every time.']
             : k === 1 ? ['amount', 'unit', [[0, ''], [2.6, '^+ expires_at   (new)']]]
@@ -81,19 +81,19 @@
 
       { tr: 1, title: "Drawing service boundaries", tour: 'G', sum: "Where to cut one big system into services, and how to move across the cut without closing the shop.",
         steps: [
-          ["Cut where the business cuts", "Concept", "Catalog is not search. Payment is not credit. A good boundary follows a line the business already draws, so a change in one rarely forces a change in the other.", "At GSM, a phone-only shop became a marketplace one boundary at a time."],
-          ["One owner for each fact", "How it works", "Every piece of data has exactly one service allowed to change it. Others ask, or keep a copy they know may be slightly old.", "Two writers for one fact is how systems start to disagree with themselves.",
+          ["Cut where the business cuts", "Concept"],
+          ["One owner for each fact", "How it works",
             { t: ["Fact", "Owner", "Others"], r: [["Price", "Catalog", "copy, a moment old"], ["Stock", "Inventory", "ask when needed"], ["Paid?", "Payment", "told by event"]], h: 0, cap: "One writer per fact. Everyone else reads." }],
-          ["Find the seam", "Practice", "In old code, a seam is a place where behaviour can change without editing everything around it. Refactoring starts by finding one, or making one.", "For a shop that only sold phones, the seam is the question \u201cwhat is a product?\u201d.",
+          ["Find the seam", "Practice",
             { c: ["# before: the shop only knows phones", "def price(phone): \u2026", "", "# after: one question, asked in one place", "def price(product): \u2026", "class Phone(Product): \u2026", "class Laptop(Product): \u2026"], h: [4], cap: "Teaching code. The seam is the single place that answers \u201cwhat is a product?\u201d." }],
-          ["Move one piece at a time", "Pattern", "Route a little traffic to the new service, compare, then move the rest. The old system shrinks until only what deserves to stay is left.", "Ten times the product variety in six months, with the shop open the whole time."]],
+          ["Move one piece at a time", "Pattern"]],
         scene: (k) => {
           const iO = I(0, 5, 8, 6, 'Old shop'), iC = I(10, -0.6, 6.4, 5.4, 'Catalog service'), iS = I(12.8, 8.6, 6.4, 5.4, 'Search'), iR = I(1.6, 13.6, 4, 4, 'Router');
           const lab = k === 2 ? [[[0, 'Phones'], [4.6, 'Products']], 'Search', 'Payment'] : ['Catalog', 'Search', 'Payment'];
           const fxs = k === 0 ? [[['hot', 0.8, 3.2]], [['hot', 3.6, 6]], [['hot', 6.4, TT]]] : k === 2 ? [[['hot', 4.6, TT]], null, null] : k === 3 ? [[['off', 6.4, TT]], null, null] : [null, null, null];
           const old = [0, 1, 2].map((i) => B(0.7 + i * 2.2, 5.7, 0, 2.2, 4.6, 3.2, 'cream', { face: lab[i], size: 11, fx: fxs[i] }));
           if (k === 0) return [iO, old, NT(old[0].a, 'catalog is not search', 0.8, 3.4), NT(old[1].a, 'search is not payment', 3.6, 6.2), NT(old[2].a, 'follow the lines the business draws', 6.4, TT, 'hot')];
-          if (k === 2) return [iO, old, NT(old[1].a, 'the shop only knows phones', 0.6, 4.2), NT(old[0].a, 'the seam: what is a product?', 4.6, TT, 'hot')];
+          if (k === 2) return [I(10.4, 7.2, 5, 3.8, 'The shop'), W([[4, 8, 0], [12.9, 8, 0]]), PH(10.6, 8.9, 0, [[0, 'g-product'], [6.6, 'g-laptop']], 'What it sells', [[0, 'Phones'], [6.6, '^Laptops too']], { icon: 'tag' }), iO, old, NT(old[1].a, 'the shop only knows phones', 0.6, 4.2), NT(old[0].a, 'the seam: what is a product?', 4.6, TT, 'hot')];
           const cat = SV(10.7, 0.1, 0, 'Catalog'), cb = BD(10.3, 3.9, 0, 5.8, 2.2, 'PRICE', [k === 1 ? [[0, '249'], [2, '!239']] : '239']);
           if (k === 1) {
             const se = SV(13.5, 9.3, 0, 'Search'), sb = BD(13.1, 13.1, 0, 5.8, 2.2, 'PRICE (COPY)', [[[0, '249'], [4.8, '!239']]]);
@@ -106,15 +106,15 @@
 
       { tr: 2, title: "Queues and workers", tour: 'M', sum: "Answer the user now, do the slow work a moment later, and survive the rush in between.",
         steps: [
-          ["Now, or in a moment?", "Concept", "Some work must finish before you get an answer. The rest can happen a second later without you noticing. Sorting the two is the whole skill.", "Most slow screens are doing \u201cin a moment\u201d work while you wait.",
+          ["Now, or in a moment?", "Concept",
             { c: ["save_purchase(order)        # now", "queue.put(\"send_sms\", order) # later", "return 200                  # you are done"], h: [1], cap: "Teaching code: one line moves the slow work out of your wait." }],
-          ["The line absorbs the rush", "How it works", "When everyone arrives at once, a queue lets work pile up safely. Workers drain it at the speed the rest of the system can bear.", "A queue turns a spike into a slope."],
-          ["Delivered at least once", "Trade-off", "Queues promise a message will arrive, not that it arrives only once. A worker may see the same job twice after a crash.", "So every worker must be safe to run twice. That rule shapes everything downstream."],
-          ["When the work keeps failing", "Practice", "A job that fails is retried with a growing delay. One that fails every time is moved aside for a person to read, so it stops blocking the line.", "Never let one poisoned message hold up a million healthy ones.",
+          ["The line absorbs the rush", "How it works"],
+          ["Delivered at least once", "Trade-off"],
+          ["When the work keeps failing", "Practice",
             { t: ["Try", "Wait before it", "Result"], r: [["1", "none", "failed"], ["2", "1 s", "failed"], ["3", "4 s", "failed"], ["\u2014", "set aside", "a person reads it"]], h: 3, cap: "Example schedule. The delays grow so a sick partner gets room to recover." }]],
         scene: (k) => {
-          const iP = I(0, 12.4, 4.6, 3.6, 'Your phone'), iA = I(0.3, 6.4, 4.2, 4, 'API'), iQ = I(5.8, 6.6, 8.4, 3.4, 'Queue'), iW = I(15.4, 3.4, 4.2, 9.8, 'Workers', 'r'), iD = I(7.6, 12, 5.4, 3.2, 'Set aside');
-          const ph = PH(0.6, 14.1, 0, 'Order', k === 0 ? [[0, 'Buying\u2026'], [3.4, '^Done \u2713']] : '^Done \u2713', ''), api = SV(1.1, 7.3, 0, 'API');
+          const iP = I(0, 12.2, 5, 3.8, 'Your phone'), iA = I(0.3, 6.4, 4.2, 4, 'API'), iQ = I(5.8, 6.6, 8.4, 3.4, 'Queue'), iW = I(15.4, 3.4, 4.2, 9.8, 'Workers', 'r'), iD = I(7.6, 12, 5.4, 3.2, 'Set aside');
+          const ph = PH(0.2, 13.9, 0, k === 0 ? [[0, 'm-wait'], [3.4, 'm-done']] : 'm-done', 'Your order', k === 0 ? [[0, 'Buying\u2026'], [3.4, '^Done']] : '^Done', { icon: k === 0 ? [[0, 'wait'], [3.4, 'ok']] : 'ok', tap: k === 0 ? [0.35, 0.5, 0.92] : [] }), api = SV(1.1, 7.3, 0, 'API');
           const tr = tray(6.3, 7.4, 7.4), w1 = SV(16.2, 4.2, 0, 'Worker 1', k === 2 ? { fx: [['bad', 3, TT]], led: '#F0666A' } : null), w2 = SV(16.2, 9.6, 0, 'Worker 2');
           const slot = (i) => [12.5 - i * 1.15, 7.9], sa = (i) => [slot(i)[0] + 0.4, slot(i)[1] + 0.4, 0.9];
           const base = [W([iP.a, iA.a, iQ.a, iW.a]), iP, iA, iQ, iW, ph, api, tr, w1, w2];
@@ -131,17 +131,17 @@
 
       { tr: 2, title: "Rate limits and backpressure", tour: 'W', sum: "Why a healthy platform refuses some requests, how it says so, and how polite clients come back.",
         steps: [
-          ["Why a platform says no", "Concept", "Capacity is finite. A system that accepts everything fails for everyone; one that refuses some requests keeps working for the rest.", "Saying no quickly is a feature."],
-          ["Limits with a name on them", "How it works", "Count requests per user, per phone number and per IP address. The honest user never notices; the script that sends thousands hits a wall.", "In the World Cup game, SMS codes are limited per phone and per IP for exactly this reason.",
+          ["Why a platform says no", "Concept"],
+          ["Limits with a name on them", "How it works",
             { t: ["Counted by", "Stops"], r: [["Phone number", "one number asking for codes all day"], ["IP address", "one machine trying many numbers"], ["Account", "one user hammering an endpoint"]], cap: "Each counter stops a different kind of abuse." }],
-          ["429 and Retry-After", "How it works", "A good refusal says when to come back. The reply \u201c429 Too Many Requests, retry after 30 seconds\u201d is an instruction, not an insult.", "The game\u2019s own client obeys that header when the football data service says it.",
+          ["429 and Retry-After", "How it works",
             { c: ["HTTP/1.1 429 Too Many Requests", "Retry-After: 30", "", "{ \"error\": \"slow down\" }"], h: [1], cap: "Line 2 tells a polite client exactly how long to wait." }],
-          ["Back off, with jitter", "Pattern", "After a failure, wait longer each time, and add a little randomness. Otherwise every client retries on the same beat and causes the next failure.", "Without jitter, the retry is the outage.",
+          ["Back off, with jitter", "Pattern",
             { c: ["wait = min(cap, base * 2 ** attempt)", "wait = wait * random(0.5, 1.5)   # jitter", "sleep(wait)"], h: [1], cap: "Teaching code. Line 2 is what stops clients retrying in step." }]],
         scene: (k) => {
           if (k < 2) {
-            const iB = I(0, 6.6, 4.2, 4.2, 'A script'), iP = I(0, 12.4, 4.6, 3.6, 'A player'), iG = I(6.2, 7, 6.6, 7.4, 'Front door'), iA = I(14.4, 8.2, 4.2, 4.2, 'API');
-            const bot = B(1, 7.6, 0, 2.2, 2.2, 2.4, 'dark', { face: 'BOT' }), ph = PH(0.6, 14.1, 0, 'World Cup', 'Predict', ''), gw = GW(8, 8.2), api = SV(15.2, 9.2, 0, 'API');
+            const iB = I(0, 6.6, 4.2, 4.2, 'A script'), iP = I(0, 12.2, 5, 3.8, 'A player'), iG = I(6.2, 7, 6.6, 7.4, 'Front door'), iA = I(14.4, 8.2, 4.2, 4.2, 'API');
+            const bot = B(1, 7.6, 0, 2.2, 2.2, 2.4, 'dark', { face: 'BOT' }), ph = PH(0.2, 13.9, 0, 'w-home', 'World Cup', 'Predict', { icon: 'ball' }), gw = GW(8, 8.2), api = SV(15.2, 9.2, 0, 'API');
             const bd = BD(6.6, 13.2, 0, 5.8, 2.9, 'THIS MINUTE', k === 0 ? ['passed   3', [[0, 'refused  0'], [2.3, '`refused  2'], [3.5, '`refused  4']]] : [[[0, 'player  1 / 5'], [1.7, '^player  2 / 5']], [[0, 'script  3 / 5'], [2.9, 'script  4 / 5'], [4.1, 'script  5 / 5'], [5.3, '`script  blocked']]]);
             const base = [W([iB.a, iG.a, iA.a]), W([iP.a, iG.a]), iB, iP, iG, iA, bot, ph, gw, bd, api];
             const pass = (from, t) => run('', t, 1, [from, gw.a, api.a]), stop = (t) => [run('', t, 1, [bot.a, gw.a]), run('429', t + 1.1, 1, [gw.a, bot.a], 'bad')];

@@ -25,7 +25,7 @@ PAGES = {
     "WorldCup.dc.html": ("worldcup.html", "GSM World Cup: play a match night | Pourya Mansouri",
                          "Sign in, call the score, let 30,000 people in before kickoff, and keep the score moving when a server dies."),
     "Courses.dc.html": ("courses.html", "Platform, visualized | Pourya Mansouri",
-                        "Sixteen short animated lessons on how large systems stay up, each tied to a real project."),
+                        "Sixteen short narrated lessons on how large systems stay up: gateways, queues, locks, caches and more, each shown on a real project."),
 }
 IMAGES = {
     "/_blob/ec70be342a82616f17d3decd8b39e0c9": "assets/portrait-studio.jpg",
@@ -38,6 +38,9 @@ IMAGES = {
     "/_blob/baecdcc60ae0776130e09edb797a0564": "assets/gsm-mobile.jpg",
     "/_blob/62d6fa28fde5590cfafc0ab44f961dfd": "assets/wc-mobile.jpg",
 }
+# pictures and narration of the lessons and tours: file name -> canvas upload id
+IMAGES.update({"/_blob/" + blob: "assets/lessons/" + name
+               for name, blob in json.loads((DESIGN / "src" / "assets.json").read_text()).items()})
 VOID = {"img", "br", "hr", "input", "link", "meta", "path", "circle", "rect", "line"}
 TAG = re.compile(r'<(/?)([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*(/?)>')
 ATTR = re.compile(r'([\w:-]+)(?:="([^"]*)")?')

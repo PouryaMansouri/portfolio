@@ -1,0 +1,19 @@
+// one question per lesson: [question, [three answers], index of the right one, why]
+module.exports = [
+["The billing service stops. What should happen to the packages service?", ["It stops too, to stay consistent", "It keeps answering", "It takes over billing"], 1, "Each service has one job, so one failure stays one failure."],
+["Which part of buying a package should you wait for?", ["The SMS confirmation", "The partner\u2019s activation", "Saving the purchase"], 2, "Saving is the promise. Everything else can go onto a queue."],
+["You need to add an expiry date to an answer that old apps already read. What is safe?", ["Rename the old field", "Add a new optional field", "Replace the answer and tell everyone to update"], 1, "Old apps ignore a field they do not know. A renamed field breaks them."],
+["Two services both need the price. Who may change it?", ["Whichever is closer to the user", "Both, if they are careful", "Only the service that owns it"], 2, "One writer per fact. Everyone else asks, or keeps a copy."],
+["A queue may deliver the same job twice. What does that demand of the worker?", ["That it is safe to run twice", "That it runs faster", "That it never crashes"], 0, "Crashes happen. A worker that can repeat a job without harm makes them boring."],
+["A service answers 429 with \u201cRetry-After: 30\u201d. What does a polite client do?", ["Retry at once, a few more times", "Wait thirty seconds, then ask again", "Give up for good"], 1, "The reply is an instruction: it says exactly when to come back."],
+["Two identical predictions race into the database. What is the strongest guard?", ["A check in the app before sending", "A uniqueness rule in the database", "A longer timeout"], 1, "The database sees both, in order, and lets only one of them in."],
+["Why must a lock have an expiry?", ["So a dead worker cannot hold it forever", "To make it faster", "So two workers can share it"], 0, "If the holder crashes, time releases the lock for the next one."],
+["The balance changes in the database. What should happen to the cached copy?", ["Nothing, it will be close enough", "It should be thrown away", "It should be copied to a second cache"], 1, "Delete it, and the next read brings back the fresh number."],
+["Why is a sorted set faster than counting?", ["It keeps fewer players", "The order is already kept, so a rank is a lookup", "It skips the database forever"], 1, "The work happens once, when a score changes, not on every look."],
+["The service crashes after taking the money but before giving the package. With a transaction, what does the customer see?", ["No charge and no package", "A charge with no package", "A free package"], 0, "Both changes happen, or neither does. The half-finished state never exists."],
+["Search shows an old price for a second. Where must the price be exact?", ["On the results page", "At checkout", "In the search index"], 1, "A shelf can be a moment behind. The till cannot."],
+["Why can any copy of the service check your token?", ["They share a list of sessions", "The signature can be checked without asking anyone", "The phone tells them it is valid"], 1, "Change one letter of the token, and the signature no longer matches."],
+["An app sends a package request with the price set to zero. What does the server do?", ["Charges zero", "Asks the app to confirm", "Looks up the real price itself"], 2, "Anything a phone sends can be forged. The server decides from what it knows."],
+["A copy is alive but has lost its database for a moment. What should the platform do?", ["Restart it", "Send it no traffic until it is ready", "Send it more traffic to wake it up"], 1, "Alive and ready are two different questions, with two different answers."],
+["Which of these should wake someone at night?", ["A processor at 91%", "Six percent of requests failing", "A log file growing"], 1, "Alert on what users feel, not on what machines feel."]
+];

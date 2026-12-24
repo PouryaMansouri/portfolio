@@ -1,10 +1,5 @@
 /*CSS
 .sim .drag{cursor:grab;touch-action:none}.sim .drag:active{cursor:grabbing}
-.sim .shop{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
-.sim .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:4px;border:1px solid transparent;border-radius:14px;background:#F2EEE9;font-size:13.5px;font-weight:600;text-align:center;line-height:1.15;min-width:0}
-.sim .tile svg{flex:0 0 24px}.sim .shop+.ph-msg{min-height:44px}
-.sim .tile.no{background:transparent;border:1px dashed #CFC5BA;color:#6B625B}
-.sim .tile.new{background:#FFE9D9}
 .sim .sl{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF}
 .sim .sl label{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600}.sim .sl output{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .sim .sl input{width:100%;height:34px;margin:0;accent-color:#FD7F2D;cursor:pointer}
@@ -15,9 +10,9 @@ CSS*/
     // ---------- GSM: rebuild a shop while customers keep walking in ----------
     const PART = ['Catalog', 'Search', 'Payments', 'Credit', 'Partners'];
     const LOT = [[8.44, -2.67], [12, -6.2], [14.5, -0.22], [18, -3.8], [16.9, 5.8]];
-    const GOODS = [['Phones', -1, '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'], ['Laptops', 0, '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>'], ['Watches', 0, '<circle cx="12" cy="12" r="5"/><path d="M9.5 7.5L10 3h4l.5 4.500M9.5 16.500L10 21h4l.500-4.5"/>'], ['Headphones', 0, '<path d="M5 15v-3a7 7 0 0 1 14 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>'], ['Accessories', 1, '<path d="M8 3v5M16 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>'], ['Gift cards', 2, '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 11h18M9 6v12"/>'], ['Fridges', 3, '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v1.500M9 13v3"/>'], ['TVs', 3, '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>'], ['Gold', 4, '<circle cx="12" cy="15" r="5.5"/><path d="M9.5 6.500L12 3l2.5 3.500L12 9.500z"/>'], ['Vacuums', 4, '<path d="M14 3l-4 12"/><path d="M6 21l2.5-6h5L12 21z"/><circle cx="15" cy="4" r="1.5"/>']];
+    const GOODS = [['Phones', -1, '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>'], ['Laptops', 0, '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/>'], ['Watches', 0, '<circle cx="12" cy="12" r="5"/><path d="M9.5 7.5L10 3h4l.5 4.500M9.5 16.500L10 21h4l.500-4.5"/>'], ['Headphones', 0, '<path d="M5 15v-3a7 7 0 0 1 14 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>'], ['Accessories', 1, '<path d="M8 3v5M16 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>'], ['Gift cards', 2, '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 11h18M9 6v12"/>'], ['Fridges', 3, '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M9 6v1.500M9 13v3"/>'], ['Washers', 3, '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>'], ['Gold', 4, '<circle cx="12" cy="15" r="5.5"/><path d="M9.5 6.500L12 3l2.5 3.500L12 9.500z"/>'], ['Vacuums', 4, '<path d="M14 3l-4 12"/><path d="M6 21l2.5-6h5L12 21z"/><circle cx="15" cy="4" r="1.5"/>']];
     const WHY = [['needs an IMEI number', 'The old catalog believes everything is a phone. This has no IMEI, so it is refused.', 'ValidationError: imei is required'], ['nobody would find it', 'Thousands of small items, and a search made for a handful of phones. Nobody would find theirs.', 'SELECT \u2026 WHERE name LIKE \'%case%\'   \u2192 too slow, badly ranked'], ['only one way to pay', 'This needs a second payment provider, and the first one is wired into the shop.', 'pay() is hard-coded to one provider'], ['cash only', 'Few people pay for this in one go. The shop has no idea what an instalment is.', 'no credit check, no payment plan'], ['contract: two months', 'This comes from a partner store, and signing one takes about two months of paper.', 'partner onboarding: manual']];
-    const GAIN = ['A product is now a category with its own attributes. Laptops, watches and headphones are in.', 'Search has its own copy of the catalog, shaped for words. Small things can be found.', 'Paying is one door with many providers behind it. Gift cards are in.', 'Instalments live in one place. Fridges and TVs start to sell.', 'Partner stores sign up online, in days. Gold and vacuums arrive with them.'];
+    const GAIN = ['A product is now a category with its own attributes. Laptops, watches and headphones are in.', 'Search has its own copy of the catalog, shaped for words. Small things can be found.', 'Paying is one door with many providers behind it. Gift cards are in.', 'Instalments live in one place. Fridges and washing machines start to sell.', 'Partner stores sign up online, in days. Gold and vacuums arrive with them.'];
     class Tour extends Sim {
       constructor(root) {
         super(root, 'gsm', [
@@ -96,10 +91,10 @@ CSS*/
       gauge() { this.put(this.el.meters, this.meters().map((x) => '<div class="' + (x[2] || '') + '"><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('')); }
       meters() { const n = this.open.filter(Boolean).length; return [['Month', this.month + ' of 6', ''], ['Product variety', n + '\u00d7', n > 1 ? 'ok' : ''], ['Customers served', nf(this.served), ''], ['Turned away', nf(this.away), this.away ? 'bad' : '']]; }
       // ---- the phone: the shop itself ----
+      status() { return { time: '10:20' }; }
       screen() {
-        return '<div class="ph-bar"><span>10:20</span><span>' + this.open.filter(Boolean).length + ' of 10 shelves</span></div><div class="ph-h">The shop</div><div class="shop">' +
-          GOODS.map((g, i) => this.btn('sell', '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g[2] + '</svg><span>' + g[0] + '</span>', 'tile' + (this.open[i] ? this.fresh[i] ? ' new' : '' : ' no'), i, this.open[i] ? '' : ' aria-label="' + g[0] + ', not for sale yet"')).join('') +
-          '</div><div class="ph-msg ' + this.msg[0] + '" role="status">' + this.msg[1] + '</div>';
+        const m = this.msg, t = m[0] ? [m[0], m[0] === 'ok' ? 'سفارش ثبت شد' : 'فعلاً نمی\u200cشود'] : null;
+        return GS.wrap(GOODS.map((g, i) => this.btn('sell', GS.tile(i, this.open[i] ? this.fresh[i] ? 'new' : '' : 'no'), (this.open[i] ? '' : 'no') + (i < 3 ? ' dn' : ''), i, ' data-en="' + g[0] + '" aria-label="' + g[0] + (this.open[i] ? '' : ', not for sale yet') + '"')).join('')) + (t ? this.toast(t[0], t[1], m[1], 'top:108px') : '');
       }
       async do_sell(v) {
         const i = Number(v), g = GOODS[i], L = this.live, k = g[1], test = this.mi === 1 && k === 0 && this.out[0] === 1; if (this.busy) return; this.busy = true; if (this.hint === 'sell:' + i) this.hint = null; this.msg = ['', '\u2026']; this.paint();

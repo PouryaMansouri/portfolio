@@ -6,7 +6,7 @@
     const join = (list) => { const a = list.reduce((o, v) => o.concat(v), []); return { L: a[0].L, d: a[a.length - 1].d, s: a.map((i) => i.s).join(''), a: a[a.length - 1].a }; };
     const GATE = (x, y, name, pal) => { const p = pal || 'cream'; return join([B(x, y, 0, 0.7, 1.3, 2.9, p), B(x + 2.3, y, 0, 0.7, 1.3, 2.9, p), B(x, y, 2.9, 3, 1.3, 0.8, p, { face: name, size: 10.5 })]); };
     const tray = (x, y, w) => B(x, y, 0, w, 1.8, 0.3, 'dark', { L: 0.5 });
-    const cubeSvg = (c, q) => '<g stroke="#2B1B12" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,' + -2 * q + ' ' + q + ',' + -1.5 * q + ' 0,' + -q + ' ' + -q + ',' + -1.5 * q + '" fill="' + c[0] + '"/><polygon points="' + -q + ',' + -1.5 * q + ' 0,' + -q + ' 0,0 ' + -q + ',' + -0.5 * q + '" fill="' + c[1] + '"/><polygon points="' + q + ',' + -1.5 * q + ' 0,' + -q + ' 0,0 ' + q + ',' + -0.5 * q + '" fill="' + c[2] + '"/></g>';
+    const cubeSvg = (pal, q) => '<circle cy="' + -q + '" r="' + q * 2.8 + '" fill="url(#' + gp + 'g-' + pal + ')"/>' + boxAt([0, -2.2 * q], q * 1.2, q * 1.2, q * 1.2, q / 3, pal);
     const pegSvg = (c, bag) => '<g stroke="#2B1B12" stroke-width="1.2" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="6.5" ry="3.4" fill="' + c[2] + '"/><path d="M-6.5,0V-11a6.5,4.4 0 0 1 13,0V0a6.5,3.4 0 0 1 -13,0z" fill="' + c[1] + '"/><circle cx="0" cy="-19" r="5.6" fill="' + c[0] + '"/>' + (bag ? '<path d="M6,-10h9v10h-9z" fill="#FBF4E8"/><path d="M8,-10a2.5,3 0 0 1 5,0" fill="none"/>' : '') + '</g>';
 
     class Live {
@@ -14,7 +14,7 @@
         this.host = host; this.nodes = new Map(); this.movers = []; this.timers = []; this.loops = [];
         this.speed = 1; this.now = 0; this.raf = 0; this.on = false;
         this.pad = { l: 40, r: 40, t: 40, b: 40 }; this.cam = null; this.focus = null; this.focusAt = -9e9;
-        host.innerHTML = '<svg role="group" aria-label="Live diagram. Parts can be selected." style="display:block;width:100%;height:100%"><path class="grid" stroke="rgba(246,239,228,.06)" stroke-width="1" fill="none"/><g></g><g></g><g></g><g></g></svg>';
+        host.innerHTML = '<svg role="group" aria-label="Live diagram. Parts can be selected." style="display:block;width:100%;height:100%">' + defs('L') + '<path class="grid" stroke="rgba(246,239,228,.06)" stroke-width="1" fill="none"/><g></g><g></g><g></g><g></g></svg>';
         this.svg = host.firstChild; const g = this.svg.querySelectorAll('g');
         this.gRoad = g[0]; this.gProp = g[1]; this.gTok = g[2]; this.gNote = g[3];
         if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(host); }
@@ -80,7 +80,7 @@
       send(label, path, pal, o) {
         o = o || {};
         const c = PAL[pal || 'hot'], g = document.createElementNS(NS, 'g');
-        let s = o.peg ? pegSvg(c, o.bag) : cubeSvg(c, o.small ? 5 : 9);
+        let s = o.peg ? pegSvg(c, o.bag) : cubeSvg(pal || 'hot', o.small ? 5 : 9);
         if (label) { const wd = label.length * 7.5 + 20; s += '<g><rect x="' + -wd / 2 + '" y="-50" width="' + wd + '" height="24" rx="12" fill="#120B08" stroke="' + c[1] + '" stroke-width="1.6"/><text y="-37.5" font-size="12.5" fill="#F6EFE4" font-weight="500" text-anchor="middle" dominant-baseline="central" font-family="\'Geist Mono\',monospace">' + esc(label) + '</text></g>'; }
         g.innerHTML = s; if (o.dim) g.setAttribute('opacity', '.5'); this.gTok.appendChild(g);
         const pts2 = path.map((p) => this.pt(p));
@@ -150,12 +150,12 @@
         this.live.phonePt = () => this.phoneAt();
         this.live.onTick = (dt) => { if (this.step) this.step(dt); };
         this.mq = window.matchMedia('(max-width: 1120px)');
-        const size = () => { this.live.narrow = this.mq.matches; const w = this.el.stage.clientWidth; this.live.pad = w > 1250 ? { l: 350, r: 356, t: 104, b: 104 } : { l: 316, r: 322, t: 104, b: 104 }; this.live.fit(); };
+        const size = () => { this.live.narrow = this.mq.matches; const w = this.el.stage.clientWidth; this.live.pad = w > 1250 ? { l: 372, r: 356, t: 104, b: 104 } : { l: 334, r: 322, t: 104, b: 104 }; this.live.fit(); };
         this.size = size; size(); if (this.mq.addEventListener) this.mq.addEventListener('change', size); window.addEventListener('resize', size);
         root.addEventListener('click', (e) => this.click(e));
         root.addEventListener('keydown', (e) => { const g = e.target.closest && e.target.closest('g.tap'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.tapNode(g.getAttribute('data-id')); } if (e.key === 'Escape') this.closePop(); });
         root.addEventListener('input', (e) => { const n = e.target.getAttribute('data-in'); if (n && this['in_' + n]) this['in_' + n](Number(e.target.value)); });
-        this.el.stage.addEventListener('pointermove', (e) => { if (calm || this.live.narrow || e.pointerType === 'touch') return; const r = this.el.stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; this.el.phone.style.transform = 'translateY(-50%) perspective(1100px) rotateY(' + (10 + x * 14).toFixed(1) + 'deg) rotateX(' + (-y * 8).toFixed(1) + 'deg)'; });
+        this.el.stage.addEventListener('pointermove', (e) => { if (calm || this.live.narrow || e.pointerType === 'touch') return; const r = this.el.stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; this.el.phone.style.transform = 'perspective(1300px) rotateY(' + (9 + x * 11).toFixed(1) + 'deg) rotateX(' + (-y * 8).toFixed(1) + 'deg)'; });
         this.el.stage.addEventListener('pointerleave', () => { this.el.phone.style.transform = ''; });
       }
       destroy() { this.live.destroy(); window.removeEventListener('resize', this.size); }
@@ -172,6 +172,11 @@
         if (act) { const b = Array.from(el.querySelectorAll('[data-act]')).find((x) => x.getAttribute('data-act') + '|' + x.getAttribute('data-arg') === act); if (b) b.focus({ preventScroll: true }); }
       }
       btn(act, label, cls, arg, more) { return '<button type="button" data-act="' + act + '"' + (arg != null ? ' data-arg="' + arg + '"' : '') + ' class="' + (cls || '') + (this.hint === act + (arg != null ? ':' + arg : '') ? ' hint' : '') + '"' + (more || '') + '>' + label + '</button>'; }
+      // the phone face is drawn at 390 x 844 and scaled down; status bar and island are the same for every app
+      face() { return '<div class="face">' + this.screen() + this.top() + '</div>'; }
+      top() { const o = this.status ? this.status() : {}, c = o.light ? '#fff' : '#111', b = o.bars == null ? 4 : o.bars; return '<div class="st" style="color:' + c + '" aria-hidden="true"><b' + (o.id ? ' data-b="' + o.id + '"' : '') + '>' + (o.time || '21:04') + '</b><i></i><svg width="70" height="14" viewBox="0 0 70 14" fill="currentColor">' + [[0, 8.4], [4.9, 6], [9.8, 3.4], [14.7, 0.8]].map((v, i) => '<rect x="' + v[0] + '" y="' + v[1] + '" width="3.2" height="' + (13 - v[1]) + '" rx=".9"' + (i < b ? (b === 1 ? ' fill="#E5484D"' : '') : ' opacity=".25"') + '/>').join('') + '<path d="M31.7 3.2c2.4 0 4.6.9 6.3 2.500l1.2-1.300A10.900 10.900 0 0 0 31.700 1.400c-2.900 0-5.600 1.100-7.500 3l1.200 1.300a9.100 9.100 0 0 1 6.300-2.500zm0 3.800c1.400 0 2.700.500 3.700 1.400l1.200-1.300a7.200 7.200 0 0 0-9.800 0L28 8.400a5.400 5.400 0 0 1 3.700-1.400zm-2.300 3 2.300 2.600L34 10a3.400 3.400 0 0 0-4.600 0z"' + (b === 1 ? ' opacity=".25"' : '') + '/><rect x="45.600" y="1.400" width="20.600" height="11" rx="3.200" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="47.200" y="3" width="15" height="7.800" rx="1.900"/></svg></div>'; }
+      // a line of feedback that belongs to the app itself, with an English line for the reader
+      toast(kind, fa, en, at) { return '<div class="tst ' + kind + '" role="status" style="' + (at || 'bottom:112px') + '"><i>' + (kind === 'ok' ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>' : kind === 'wait' ? '<u class="sp2"></u>' : '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5.500v8M12 18.400h.01"/></svg>') + '</i><span>' + (fa ? '<b>' + fa + '</b>' : '') + '<small lang="en" dir="ltr">' + en + '</small></span></div>'; }
       sw(arg, name, sub, on, kind) { if (this.mini) kind += ' mini'; return '<button type="button" role="switch" aria-checked="' + on + '" data-act="sw" data-arg="' + arg + '" class="sw ' + kind + (on ? ' on' : '') + (this.hint === 'sw:' + arg ? ' hint' : '') + '"><span class="sw-t"><b>' + name + '</b><small>' + sub + '</small></span><i aria-hidden="true"></i></button>'; }
       paint() {
         const M = this.missions, m = M[this.mi], st = this.saved;
@@ -184,7 +189,7 @@
         const c = this.controls ? this.controls(m) : ''; this.put(this.el.s1, h); this.put(this.el.s2, c); h = this.extra ? this.extra(m) : '';
         if (this.won) h += this.mi + 1 < M.length ? this.btn('mission', 'Next: ' + M[this.mi + 1].title + ' \u2192', 'go', this.mi + 1) : '<a class="go" href="' + this.nextHref + '">' + this.nextName + ' \u2192</a>';
         this.put(this.el.s3, h);
-        this.put(this.el.screen, this.screen());
+        this.put(this.el.screen, this.face());
         this.put(this.el.meters, this.meters().map((x) => '<div class="' + (x[2] || '') + '"><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join(''));
         this.paintUnder(); if (!this.busy) this.guide();
       }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Platform, visualized | Pourya Mansouri</title>
-<meta name="description" content="Sixteen short animated lessons on how large systems stay up, each tied to a real project.">
+<meta name="description" content="Sixteen short narrated lessons on how large systems stay up: gateways, queues, locks, caches and more, each shown on a real project.">
 <meta name="theme-color" content="#120B08">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FD7F2D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' text-anchor='middle' fill='%23120B08'%3EPM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,36 +12,96 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFAF8}
-.light{--bg:#FBFAF8;--card:#FFFFFF;--card2:#F2EEE9;--ink:#15110E;--ink2:#3D3631;--mute:#6B625B;--line:rgba(21,17,14,.1);--line2:rgba(21,17,14,.24);--grid:rgba(21,17,14,.06);--acc:#B4470B;--acc2:#8E3607}
-.dark{--bg:#120B08;--card:#1A110C;--card2:#2A1A12;--ink:#F6EFE4;--ink2:#D9CFC2;--mute:#B3A396;--line:rgba(246,239,228,.14);--line2:rgba(246,239,228,.28);--grid:rgba(246,239,228,.07);--acc:#FD7F2D;--acc2:#FFC08F}
+.light{--bg:#FBFAF8;--card:#FFFFFF;--card2:#F2EEE9;--ink:#15110E;--ink2:#3D3631;--mute:#6B625B;--line:rgba(21,17,14,.1);--line2:rgba(21,17,14,.24);--acc:#B4470B;--acc2:#8E3607}
 a{color:var(--acc)}a:hover{color:var(--acc2)}
 button{font:inherit;color:inherit;cursor:pointer}
-button:disabled{opacity:.4;cursor:default}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease}
-.press:active{transform:scale(.97)}
-.mono{font-family:'Geist Mono',monospace}
-.kick{font-family:'Geist Mono',monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
-.stage{position:relative;aspect-ratio:4/3;max-height:660px;width:100%;overflow:hidden;background:#17100C;border-radius:14px;perspective:1600px}
-.scene{position:absolute;inset:0;will-change:transform}
-.loopbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#FD7F2D;transform-origin:left;transform:scaleX(0)}
-@keyframes flow{to{stroke-dashoffset:-20}}
-@keyframes loop{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:no-preference){.flow{animation:flow 1s linear infinite}.loopbar{animation:loop 9s linear infinite}}
-@media (prefers-reduced-motion:reduce){.scene *{animation:none !important}}
-.navbtn{display:none}
-.xcode{margin:0;padding:14px 0;background:#17100C;border-radius:10px;overflow-x:auto;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.65;color:#F6EFE4}
-.xcode div{padding:0 16px;white-space:pre;border-left:3px solid transparent;min-height:1.65em}
-.xcode .hi{background:rgba(253,127,45,.2);border-left-color:#FD7F2D}
-.xtab{width:100%;border-collapse:collapse;font-size:15px}
-.xtab th{text-align:left;padding:8px 10px;font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line2)}
-.xtab td{padding:9px 10px;border-bottom:1px solid var(--line)}
-.xtab tr.hi td{background:rgba(253,127,45,.14);font-weight:600}
-.xcap{margin:10px 0 0;font-size:14.5px;color:var(--mute)}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.player:focus-visible{outline:1px dashed var(--line2);outline-offset:10px}
-@media (max-width:620px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{aspect-ratio:1/.92}.cap{font-size:18px !important}}
-@media (max-width:980px){.navbtn{display:flex}.navlist{display:none}.navlist.open{display:block}.side{max-width:none !important}}
+:focus-visible{outline:2px solid #FD7F2D;outline-offset:3px}
+.navt a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15.5px;transition:background-color .2s ease}
+.navt a.on{background:var(--ink);color:var(--bg)}
+.film{--e:cubic-bezier(.23,1,.32,1);scroll-margin-top:10px}
+.film button,.film a{transition:transform .14s var(--e),background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+.film button:active{transform:scale(.97)}
+.film .head{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:46px;margin-bottom:14px}
+.film .crumb{display:flex;align-items:baseline;gap:14px;min-width:0;font-size:16px;color:var(--mute)}.film .crumb span{white-space:nowrap}.film .crumb b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.film .hr{display:flex;align-items:center;gap:18px;flex:0 0 auto}.film .done{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--mute);white-space:nowrap}
+.film .chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--card2);font-weight:600;font-size:15.5px;white-space:nowrap}
+.film .stage{position:relative;height:clamp(500px,calc(100vh - 168px),770px);height:clamp(500px,calc(100svh - 168px),770px);border-radius:30px;overflow:hidden;background:#140D09;color:#F6EFE4;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 30px 70px -30px rgba(40,20,8,.55);--g:rgba(253,127,45,.2);--g2:rgba(249,181,28,.1)}
+.film .stage[data-tour="G"]{--g:rgba(63,125,246,.22);--g2:rgba(25,197,255,.09)}.film .stage[data-tour="W"]{--g:rgba(52,84,255,.24);--g2:rgba(185,255,60,.05)}
+.film .stage:fullscreen{height:100vh;border-radius:0}
+.film .glow{position:absolute;inset:0;background:radial-gradient(900px 560px at 74% 18%,var(--g),transparent 70%),radial-gradient(700px 520px at 12% 96%,var(--g2),transparent 70%),radial-gradient(1200px 760px at 50% 44%,#2A1D15 0%,#17100C 60%,#100A07 100%)}
+.film .tilt{position:absolute;inset:58px 34px 92px;will-change:transform}.film .scene{position:absolute;inset:0}
+.film .shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 190px at 0 0,rgba(16,10,7,.8),transparent 100%),linear-gradient(0deg,rgba(16,10,7,.6),transparent 20%)}
+.film .mast{position:absolute;left:34px;top:26px;pointer-events:none}.film .mast small{display:block;font-size:15px;color:#FFB37A;font-weight:500}.film .mast b{display:block;margin-top:2px;font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.film .cap{position:absolute;left:34px;right:34px;bottom:96px;display:flex;justify-content:center;pointer-events:none;transition:transform .35s var(--e)}
+.film .cap span{max-width:860px;padding:9px 20px 11px;border-radius:16px;background:rgba(14,8,5,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:22px;line-height:1.36;font-weight:500;letter-spacing:-.008em;text-align:center;text-wrap:balance}
+.film .cap span:empty,.film.nocc .cap,.film[data-mode="loop"] .cap{display:none}
+.film .bar{position:absolute;left:20px;right:20px;bottom:18px;display:flex;align-items:center;gap:4px;height:62px;box-sizing:border-box;padding:0 12px 0 10px;border-radius:22px;background:rgba(28,19,14,.74);border:1px solid rgba(246,239,228,.12);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);transition:opacity .35s ease,transform .35s var(--e)}
+.film .ib{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:14px;background:transparent;color:#F6EFE4;padding:0}.film .ib[hidden]{display:none}
+.film .ib.pp{background:#FD7F2D;color:#15110E;border-radius:50%;margin-right:6px}.film .ib.tx{font-size:15px;font-weight:600}.film .ib[data-a="cc"][aria-pressed="false"]{opacity:.45}
+@media (hover:hover) and (pointer:fine){.film .ib:not(.pp):hover{background:rgba(246,239,228,.12)}.film .chip:hover{background:#E9E3DB}.film .big:hover{background:#FF9450}.film .ghost:hover{background:rgba(246,239,228,.14)}.film .card:hover .th{transform:translateY(-4px)}.film .qa>button:not(:disabled):hover{border-color:#FD7F2D}.film .tr span:hover{color:var(--ink)}}
+.film .seek{position:relative;flex:1 1 auto;height:44px;display:flex;align-items:center;margin:0 14px;cursor:pointer;touch-action:none}
+.film .track{display:flex;gap:4px;width:100%;height:6px}.film .track i{display:block;height:6px;border-radius:3px;background:rgba(246,239,228,.22);overflow:hidden}.film .track u{display:block;height:100%;background:#FD7F2D;border-radius:3px;transform:scaleX(0);transform-origin:left}
+.film .knob{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.film .tm{font-size:14.5px;font-variant-numeric:tabular-nums;color:#D9CFC2;white-space:nowrap;padding:0 8px}
+.film.idle .bar{opacity:0;transform:translateY(10px)}.film.idle .cap{transform:translateY(62px)}.film.idle .stage{cursor:none}
+.film.wait .pp svg{opacity:.4}
+.film[data-mode="poster"] :is(.tilt,.mast,.cap,.bar,.shade){visibility:hidden}.film:not([data-mode="poster"]) .poster{display:none}
+.film .poster{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center}
+.film .pt{padding:0 0 0 clamp(32px,5vw,76px)}.film .pt small{font-size:17px;color:#FFB37A;font-weight:500}
+.film .pt h1{margin:12px 0 0;font-size:clamp(42px,5vw,74px);line-height:1;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.film .pt p{margin:20px 0 0;max-width:500px;font-size:20px;line-height:1.45;color:#D9CFC2;text-wrap:pretty}
+.film .pt em{display:block;margin-top:18px;font-style:normal;font-size:14.5px;color:#A89A8D}
+.film .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.film .big{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px 0 20px;border:0;border-radius:999px;background:#FD7F2D;color:#15110E;font-weight:600;font-size:18px}.film .big span{opacity:.66;font-weight:500;font-variant-numeric:tabular-nums}
+.film .ghost{min-height:56px;padding:0 24px;border:1px solid rgba(246,239,228,.26);border-radius:999px;background:transparent;font-weight:600;font-size:17px}
+.film .pp3{position:relative;height:100%;perspective:1700px;pointer-events:none}.film .pg{position:absolute;inset:0;transform-style:preserve-3d}
+.film .dev{position:absolute;top:50%;left:50%;height:min(80%,610px);aspect-ratio:736/1574;box-sizing:border-box;padding:8px;border-radius:52px;background:#0B0705;box-shadow:inset 0 0 0 1.5px #9A8D83,1px 0 0 #A2958C,2px 1px 0 #978A80,3px 1px 0 #8D8078,4px 2px 0 #82766D,5px 2px 0 #776B63,6px 3px 0 #6C6159,7px 3px 0 #615750,8px 4px 0 #564D46,36px 60px 90px rgba(0,0,0,.6)}
+.film .dev img{display:block;width:100%;height:100%;border-radius:45px}
+.film .dev::after{content:"";position:absolute;inset:8px;border-radius:45px;background:linear-gradient(118deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 34%,transparent 35%)}
+.film .d0{transform:translate(-42%,-50%) rotateY(-20deg) rotateX(5deg) rotateZ(1.500deg) translateZ(60px)}.film .d1{transform:translate(-108%,-47%) rotateY(-20deg) rotateX(5deg) rotateZ(1.500deg) translateZ(-150px);filter:brightness(.62)}
+.film .end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,8,5,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:center;padding:24px;z-index:3}.film .end[hidden]{display:none}
+.film .end small{font-size:17px;color:#FFB37A}.film .end h3{margin:10px 0 0;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.035em;line-height:1.05;font-weight:600;text-wrap:balance}.film .end p{margin:16px auto 0;max-width:520px;font-size:18.500px;color:#D9CFC2;line-height:1.45}.film .end .row{justify-content:center}
+.film .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.film .tabs button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px 8px 10px;border:0;border-radius:18px;background:var(--card2);text-align:left;font-weight:600;font-size:16px;line-height:1.2}
+.film .tabs span{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#FFFFFF;font-size:15px;color:var(--ink)}
+.film .tabs [aria-selected="true"]{background:var(--ink);color:#FBFAF8}
+.film .read{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4.4vw,72px);margin-top:clamp(36px,4vw,60px);align-items:start}
+.film .tag{font-size:16px;font-weight:500;color:var(--acc)}
+.film .words h2{margin:6px 0 0;font-size:clamp(32px,3.4vw,50px);line-height:1.04;letter-spacing:-.04em;font-weight:600;text-wrap:balance}
+.film .tr{margin:20px 0 0;font-size:clamp(20px,1.7vw,24px);line-height:1.52;letter-spacing:-.012em;color:var(--ink2);text-wrap:pretty}
+.film [data-say]{cursor:pointer;border-radius:6px;transition:color .25s ease,opacity .25s ease}.film .tr .now{color:var(--ink)}.film .tr .was{color:var(--ink2)}.film .tr .yet{color:#A39A91}
+.film .insw{display:flex;gap:14px;align-items:flex-start;margin-top:26px;padding:18px 22px 19px 18px;border-radius:20px;background:#FFF1E6;color:#8E3607;font-size:18.500px;line-height:1.42;font-weight:500}.film .insw svg{flex:0 0 24px;margin-top:2px}.film .insw .yet{opacity:.55}
+.film .aside{display:flex;flex-direction:column;gap:16px}
+.film .ex{border-radius:22px;background:var(--card);box-shadow:0 1px 2px rgba(21,17,14,.05),0 14px 40px -12px rgba(21,17,14,.14);padding:10px 10px 4px}.film .ex p{margin:12px 12px 14px;font-size:15.500px;line-height:1.45;color:var(--mute)}
+.film .xcode{padding:16px 0;background:#17100C;border-radius:14px;overflow-x:auto;font-family:'Geist Mono',monospace;font-size:13.500px;line-height:1.75;color:#F6EFE4}.film .xcode div{padding:0 18px;white-space:pre;border-left:3px solid transparent;min-height:1.75em;width:max-content;min-width:100%;box-sizing:border-box}.film .xcode .hi{background:rgba(253,127,45,.2);border-left-color:#FD7F2D}
+.film .xt{overflow-x:auto;padding:4px 6px}.film table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}.film th{text-align:left;padding:10px;font-size:14px;color:var(--mute);font-weight:500;border-bottom:1px solid var(--line2)}.film td{padding:12px 10px;border-bottom:1px solid var(--line)}.film tr:last-child td{border-bottom:0}.film tr.hi td{background:#FFF1E6;font-weight:600}
+.film .tourl{display:flex;align-items:center;gap:20px;height:128px;box-sizing:border-box;padding:0 24px 0 26px;border-radius:22px;background:var(--card2);color:var(--ink);text-decoration:none;overflow:hidden}.film .tourl img{align-self:flex-start;flex:0 0 104px;width:104px;height:auto;margin-top:20px;border:4px solid #15110E;border-radius:19px;box-sizing:border-box;transform:rotate(-7deg);box-shadow:0 12px 26px rgba(21,17,14,.28)}
+.film .tourl span{display:flex;flex-direction:column;gap:1px}.film .tourl small{font-size:14.500px;color:var(--mute)}.film .tourl b{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.2}.film .tourl i{font-style:normal;margin-top:5px;font-size:15.500px;font-weight:600;color:var(--acc)}
+.film .quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px clamp(28px,4.4vw,72px);margin-top:clamp(56px,6vw,92px);padding:clamp(28px,3.6vw,52px);border-radius:30px;background:var(--card);box-shadow:0 1px 2px rgba(21,17,14,.05),0 24px 60px -24px rgba(21,17,14,.2)}
+.film .quiz small{font-size:16px;font-weight:500;color:var(--acc)}.film .quiz h2{margin:8px 0 0;font-size:clamp(26px,2.5vw,37px);line-height:1.12;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+.film .qa{display:flex;flex-direction:column;gap:10px}.film .qa>button{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 20px 10px 14px;border:1.500px solid var(--line2);border-radius:18px;background:transparent;text-align:left;font-size:17.500px;font-weight:500;line-height:1.3}.film .qa>button>span{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--card2);font-size:15px;font-weight:600}
+.film .qa .good{border-color:#4FC48F;background:#E9F8F0}.film .qa .good>span{background:#4FC48F;color:#0E2A1D}.film .qa .wrong{border-color:#E9979A;background:#FDF0F0}.film .qa .dim{opacity:.5}.film .qa>button:disabled{cursor:default}
+.film .why p{margin:8px 0 16px;font-size:17.500px;line-height:1.45;color:var(--ink2)}.film .why .big{font-size:16.500px;min-height:52px;text-align:left;line-height:1.2;padding:8px 26px 8px 18px}
+.film .lib{margin-top:clamp(72px,8vw,120px);scroll-margin-top:28px}.film .lh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}.film .lh h2{margin:0;font-size:clamp(34px,4vw,58px);letter-spacing:-.04em;line-height:1.04;font-weight:600}.film .lh p{margin:0;font-size:17px;color:var(--mute)}
+.film .lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}.film .lh{grid-column:1/-1}.film .lib section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-content:start}.film .lib h3{grid-column:1/-1;margin:0;font-size:17px;font-weight:600;color:var(--mute)}
+.film .card{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:transparent;text-align:left}.film .card b{margin-top:13px;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.22}.film .card small{margin-top:5px;font-size:15px;line-height:1.42;color:var(--mute)}
+.film .th{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;background-size:400% 400%;background-color:#17100C;overflow:hidden;transition:transform .3s var(--e)}.film .th em{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:9px;background:rgba(14,8,5,.78);color:#F6EFE4;font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.film .th u{position:absolute;left:0;right:0;bottom:0;height:4px;background:#FD7F2D;transform:scaleX(0);transform-origin:left}
+.film .card.cur .th{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #FD7F2D}
+@media (max-width:1120px){.film .lib{grid-template-columns:minmax(0,1fr)}.film .read,.film .quiz{grid-template-columns:minmax(0,1fr)}.film .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1000px){.film .poster{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.film .pt{padding-right:0}.film .pt h1{font-size:44px;text-wrap:balance}.film .d1{opacity:0}}
+@media (max-width:760px){
+nav.navt{gap:0 !important;margin:0 -6px;flex-wrap:nowrap !important}.navt a{padding:0 11px;font-size:14.5px;white-space:nowrap}
+.film .head{margin-bottom:10px}.film .crumb b,.film .done{display:none}
+.film .stage{height:clamp(500px,calc(100svh - 150px),640px);border-radius:24px}
+.film .tilt{inset:70px 0 128px}.film .mast{left:20px;right:20px;top:18px}.film .mast b{font-size:21px}.film .mast small{font-size:14px}
+.film .cap{left:12px;right:12px;bottom:118px}.film .cap span{font-size:17.500px;padding:7px 14px 9px;line-height:1.32}
+.film .bar{left:10px;right:10px;bottom:10px;height:auto;flex-wrap:wrap;padding:2px 8px 8px}.film .bar{gap:2px}.film .seek{order:-1;flex:1 0 calc(100% - 20px);margin:0 10px;height:36px}.film .ib{flex-basis:42px;width:42px}.film .ib.pp{margin-right:2px}.film .tm{margin-right:auto;font-size:13.500px;padding:0 4px}.film .ib.tx,.film .fs{display:none}
+.film.idle .cap{transform:translateY(96px)}
+.film .poster{display:block}.film .pt{padding:30px 22px 0}.film .pt h1{font-size:40px;margin-top:8px}.film .pt p{font-size:17px;margin-top:12px}.film .pt small{font-size:15.500px}.film .row{margin-top:20px;gap:10px}.film .big{min-height:52px;font-size:17px}.film .ghost{min-height:52px;font-size:16px;padding:0 18px}.film .pt em{display:none}
+.film .pp3{position:absolute;left:0;right:0;top:372px;height:430px}.film .dev{height:430px;border-radius:38px;padding:6px;top:0}.film .dev img,.film .dev::after{border-radius:32px}.film .dev::after{inset:6px}.film .d0{transform:translate(-26%,0) rotateY(-18deg) rotateX(5deg) rotateZ(1.500deg)}.film .d1{transform:translate(-92%,8%) rotateY(-18deg) rotateX(5deg) rotateZ(1.500deg) translateZ(-90px)}
+.film .tabs{gap:8px}.film .tabs button{min-height:54px;padding:6px 10px 6px 8px;font-size:14.500px;gap:9px;border-radius:16px}.film .tabs span{flex-basis:28px;height:28px;font-size:13.500px}
+.film .lib section{gap:14px}.film .card b{font-size:16.500px}.film .card small{display:none}.film .tourl{padding:0 16px 0 18px;gap:16px}.film .tourl b{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -50,16 +110,22 @@ button:disabled{opacity:.4;cursor:default}
 <script src="site/vendor/react.production.min.js"></script>
 <script src="site/vendor/react-dom.production.min.js"></script>
 <script src="site/dc-lite.js"></script>
-<script>window.__TPL=[["div",{"class":"light","style":"background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden"},[["header",{"style":"border-bottom:1px solid var(--line)"},[["div",{"style":"max-width:1480px; margin:0 auto; padding:10px 28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px"},[["a",{"href":"index.html","class":"kick","style":"display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none"},[["span",{"aria-hidden":"true"},["←"]]," Pourya Mansouri"]],["div",{"style":"font-size:20px; font-weight:600; letter-spacing:-.01em"},["Platform, visualized"]],["div",{"style":"display:flex; align-items:center; gap:12px"},[["div",{"aria-hidden":"true","style":"width:120px; height:6px; border-radius:3px; background:var(--line)"},[["div",{"style":"height:6px; border-radius:3px; background:#FD7F2D; width:{{ donePct }}"},[]]]],["div",{"class":"mono","style":"font-size:13px; color:var(--mute)"},["{{ doneLabel }}"]]]]]]]],["div",{"style":"max-width:1480px; margin:0 auto; padding:22px 28px 72px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:24px 32px"},[["nav",{"class":"side","aria-label":"Lessons","style":"flex:1 1 236px; max-width:264px; min-width:0"},[["button",{"class":"press navbtn","onClick":"{{ toggleNav }}","aria-expanded":"{{ navOpen }}","style":"align-items:center; justify-content:space-between; width:100%; min-height:48px; padding:0 14px; border:1px solid var(--line2); border-radius:10px; background:var(--card); font-weight:600"},["All 16 lessons ",["span",{"aria-hidden":"true"},["{{ navIcon }}"]]]],["div",{"class":"{{ navClass }}"},[["p",{"style":"margin:0 0 16px; font-size:15px; color:var(--mute)"},["Sixteen animated lessons on how large systems stay up. Four steps each."]],["sc-for",{"list":"{{ tracks }}","as":"t","hint-placeholder-count":"8"},[["div",{"style":"margin-bottom:14px"},[["div",{"class":"kick","style":"color:var(--mute); padding:0 0 5px; font-size:11.5px"},["{{ t.n }} · {{ t.name }}"]],["sc-for",{"list":"{{ t.lessons }}","as":"l","hint-placeholder-count":"2"},[["button",{"class":"press","onClick":"{{ l.pick }}","aria-pressed":"{{ l.on }}","style":"display:flex; align-items:center; gap:10px; width:100%; min-height:44px; margin-bottom:3px; padding:6px 10px; border:0; border-radius:8px; border-left:4px solid {{ l.edge }}; background:{{ l.bg }}; color:{{ l.ink }}; text-align:left; font-size:15px; font-weight:{{ l.weight }}"},[["span",{"class":"mono","style":"font-size:12px; color:{{ l.numInk }}"},["{{ l.num }}"]],["span",{"style":"flex:1 1 auto; min-width:0"},["{{ l.title }}"]],["span",{"aria-hidden":"true","style":"flex:0 0 13px; height:13px; border-radius:50%; box-sizing:border-box; border:2px solid {{ l.dotEdge }}; background:{{ l.dot }}"},[]]]]]]]]]]]]]],["main",{"class":"player","ref":"{{ playerRef }}","tabIndex":"0","onKeyDown":"{{ onKey }}","aria-label":"Lesson player","style":"flex:999 1 660px; min-width:0"},[["div",{"style":"display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 28px"},[["div",{"style":"flex:1 1 420px; min-width:0"},[["div",{"class":"kick","style":"color:var(--acc)"},["{{ crumb }}"]],["h1",{"ref":"{{ titleRef }}","style":"margin:6px 0 0; font-size:clamp(32px,3.6vw,50px); line-height:1.04; letter-spacing:-.035em; font-weight:600; text-wrap:balance"},["{{ lessonTitle }}"]],["p",{"style":"margin:8px 0 0; max-width:640px; font-size:17.5px; color:var(--ink2)"},["{{ lessonSum }}"]]]],["a",{"href":"{{ seenHref }}","style":"display:inline-flex; align-items:center; min-height:44px; font-size:15.5px; font-weight:600; text-decoration:none"},["Where it mattered: {{ seenLabel }} →"]]]],["div",{"style":"margin-top:16px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:20px 24px"},[["div",{"style":"flex:1.8 1 520px; min-width:0"},[["div",{"class":"stage","onPointerMove":"{{ tilt }}","onPointerLeave":"{{ untilt }}"},[["div",{"class":"scene","ref":"{{ sceneRef }}"},[]],["div",{"style":"position:absolute; left:20px; right:20px; top:16px; pointer-events:none"},[["div",{"class":"kick","style":"color:#FFC08F"},["{{ stageStep }}"]],["div",{"class":"cap","ref":"{{ capRef }}","style":"margin-top:3px; font-size:24px; font-weight:600; letter-spacing:-.015em; line-height:1.15; color:#F6EFE4"},["{{ cur.title }}"]]]],["div",{"ref":"{{ coverRef }}","aria-hidden":"true","style":"position:absolute; inset:0; display:grid; place-items:center; padding:24px; background:#17100C; opacity:0; pointer-events:none"},[["div",{"style":"text-align:center"},[["div",{"class":"kick","style":"color:#FFC08F"},["{{ kicker }}"]],["div",{"style":"margin-top:10px; font-size:clamp(28px,4.2vw,56px); font-weight:600; letter-spacing:-.03em; line-height:1.05; color:#F6EFE4"},["{{ lessonTitle }}"]]]]]]]],["div",{"class":"chips","style":"margin-top:12px"},[["sc-for",{"list":"{{ chips }}","as":"c","hint-placeholder-count":"4"},[["button",{"class":"press","onClick":"{{ c.pick }}","aria-pressed":"{{ c.on }}","style":"display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:70px; padding:10px 12px; border:1px solid {{ c.edge }}; border-radius:10px; background:{{ c.bg }}; color:{{ c.ink }}; text-align:left"},[["span",{"class":"mono","style":"font-size:12px"},["{{ c.n }}"]],["span",{"style":"font-size:14.5px; font-weight:600; line-height:1.2"},["{{ c.title }}"]]]]]]]],["div",{"style":"margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center"},[["button",{"class":"press","onClick":"{{ back }}","disabled":"{{ atStart }}","style":"flex:0 1 96px; min-height:50px; border:1px solid var(--line2); border-radius:10px; background:transparent; font-weight:500"},["Back"]],["button",{"class":"press","onClick":"{{ togglePlay }}","aria-pressed":"{{ playOn }}","style":"flex:0 1 128px; min-height:50px; border:1px solid var(--line2); border-radius:10px; background:transparent; font-weight:500"},["{{ playLabel }}"]],["button",{"class":"press","onClick":"{{ next }}","style":"flex:1 1 220px; min-height:50px; padding:0 16px; border:0; border-radius:10px; background:#FD7F2D; color:#120B08; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis"},["{{ nextLabel }}"]]]],["p",{"style":"margin:12px 0 0; font-size:14.5px; color:var(--mute)"},["Each scene replays every nine seconds. Arrow keys step, Space plays the lesson. Scenes, code and numbers are teaching models, not diagrams or figures from a production system."]]]],["div",{"aria-live":"polite","style":"flex:1 1 340px; min-width:0; display:flex; flex-direction:column; gap:14px"},[["div",{"ref":"{{ panelRef }}","style":"background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; display:flex; flex-direction:column; gap:14px"},[["div",{"style":"display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"},[["span",{"class":"mono","style":"font-size:13px; color:var(--mute)"},["{{ stepLabel }}"]],["span",{"class":"mono","style":"padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-size:12px; color:var(--acc2)"},["{{ cur.tag }}"]]]],["h2",{"style":"margin:0; font-size:27px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance"},["{{ cur.title }}"]],["p",{"style":"margin:0; font-size:18px"},["{{ cur.body }}"]],["div",{"ref":"{{ extraRef }}"},[]],["div",{"style":"display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-radius:10px; background:rgba(253,127,45,.1); border:1px solid rgba(253,127,45,.4)"},[["svg",{"aria-hidden":"true","width":"20","height":"20","viewBox":"0 0 20 20","fill":"none","stroke":"#FD7F2D","stroke-width":"1.8","stroke-linecap":"round","stroke-linejoin":"round","style":"flex:0 0 20px; margin-top:3px"},[["path",{"d":"M10 2.5a5.5 5.5 0 0 0-3 10.1V14h6v-1.4a5.5 5.5 0 0 0-3-10.1zM7.5 17h5"},[]]]],["p",{"style":"margin:0; font-size:16px"},[["strong",{"style":"font-weight:600"},["Insight."]]," {{ cur.insight }}"]]]]]],["sc-if",{"value":"{{ finished }}","hint-placeholder-val":"{{ false }}"},[["div",{"style":"padding:20px 22px; border-radius:14px; background:var(--ink); color:var(--bg)"},[["div",{"class":"kick"},["Lesson finished"]],["div",{"style":"margin-top:6px; font-size:19px; font-weight:600"},["Up next: {{ nextTitle }}"]],["button",{"class":"press","onClick":"{{ goNext }}","style":"margin-top:14px; min-height:48px; padding:0 20px; border:0; border-radius:10px; background:#FD7F2D; color:#120B08; font-weight:600"},["Start the next lesson →"]]]]]]]]]]]]]]]]];</script>
+<script>window.__TPL=[["div",{"class":"light","style":"background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:18px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:clip"},[["header",{"style":"max-width:1440px; margin:0 auto; box-sizing:border-box; padding:14px clamp(16px,2.3vw,32px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px"},[["a",{"href":"index.html","style":"display:flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none; font-weight:600; font-size:17px"},[["span",{"aria-hidden":"true","style":"width:10px; height:10px; border-radius:50%; background:#FD7F2D"},[]],"Pourya Mansouri"]],["nav",{"class":"navt","aria-label":"Pages","style":"display:flex; flex-wrap:wrap; align-items:center; gap:4px"},[["a",{"href":"myirancell.html"},["MyIrancell"]],["a",{"href":"gsm.html"},["GSM"]],["a",{"href":"worldcup.html"},["World Cup"]],["a",{"class":"on","href":"courses.html","aria-current":"page"},["Lessons"]]]]]],["main",{"style":"max-width:1440px; margin:0 auto; box-sizing:border-box; padding:0 clamp(16px,2.3vw,32px) clamp(56px,6vw,88px)"},[["div",{"class":"film","ref":"{{ filmRef }}","style":"min-height:860px"},[]],["p",{"style":"margin:clamp(48px,5vw,72px) 0 0; max-width:820px; font-size:15px; color:var(--mute)"},["Scenes, code and numbers are teaching models, not diagrams or figures from a production system. The World Cup and GSM screens are captures of the real apps with example data; the MyIrancell screens are redrawn from its published images."]]]]]]];</script>
 <script>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.TOURS = { M: ['MyIrancell tour', 'myirancell.html'], G: ['GSM marketplace tour', 'gsm.html'], W: ['World Cup tour', 'worldcup.html'] };
-    this.TRACKS = ['Foundations', 'Services', 'Traffic', 'Concurrency', 'Memory', 'Data', 'Security', 'Operations'];
+    this.state = {};
+    this.filmRef = (el) => { this.filmEl = el; };
+  }
+  componentDidMount() { if (this.filmEl && !this.film) { const kit = this.makeFilm(); this.film = new kit.Film(this.filmEl, kit.data); } }
+  componentWillUnmount() { if (this.film) { this.film.destroy(); this.film = null; } }
+  renderVals() { return { filmRef: this.filmRef }; }
+  makeFilm() {
+    this.FACES = {"s-a-alert":"assets/lessons/s-a-alert.webp","s-a-quiet":"assets/lessons/s-a-quiet.webp","s-g-home":"assets/lessons/s-g-home.webp","s-g-laptop":"assets/lessons/s-g-laptop.webp","s-g-product":"assets/lessons/s-g-product.webp","s-g-search":"assets/lessons/s-g-search.webp","s-m-buy":"assets/lessons/s-m-buy.webp","s-m-days":"assets/lessons/s-m-days.webp","s-m-done":"assets/lessons/s-m-done.webp","s-m-forged":"assets/lessons/s-m-forged.webp","s-m-home":"assets/lessons/s-m-home.webp","s-m-home104":"assets/lessons/s-m-home104.webp","s-m-load":"assets/lessons/s-m-load.webp","s-m-wait":"assets/lessons/s-m-wait.webp","s-w-home":"assets/lessons/s-w-home.webp","s-w-otp":"assets/lessons/s-w-otp.webp","s-w-otp4":"assets/lessons/s-w-otp4.webp","s-w-otpbad":"assets/lessons/s-w-otpbad.webp","s-w-predict21":"assets/lessons/s-w-predict21.webp","s-w-profile":"assets/lessons/s-w-profile.webp","s-w-rk3":"assets/lessons/s-w-rk3.webp","s-w-rk4":"assets/lessons/s-w-rk4.webp","s-w-rk4212":"assets/lessons/s-w-rk4212.webp","s-w-saved":"assets/lessons/s-w-saved.webp","l-a-alert":"assets/lessons/l-a-alert.webp","l-g-home":"assets/lessons/l-g-home.webp","l-g-laptop":"assets/lessons/l-g-laptop.webp","l-g-product":"assets/lessons/l-g-product.webp","l-g-search":"assets/lessons/l-g-search.webp","l-m-buy":"assets/lessons/l-m-buy.webp","l-m-days":"assets/lessons/l-m-days.webp","l-m-done":"assets/lessons/l-m-done.webp","l-m-forged":"assets/lessons/l-m-forged.webp","l-m-home":"assets/lessons/l-m-home.webp","l-m-load":"assets/lessons/l-m-load.webp","l-m-shop":"assets/lessons/l-m-shop.webp","l-w-home":"assets/lessons/l-w-home.webp","l-w-login":"assets/lessons/l-w-login.webp","l-w-otp4":"assets/lessons/l-w-otp4.webp","l-w-predict21":"assets/lessons/l-w-predict21.webp","l-w-profile":"assets/lessons/l-w-profile.webp","l-w-rk3":"assets/lessons/l-w-rk3.webp","l-w-saved":"assets/lessons/l-w-saved.webp"};
     // ---------- scene engine: a small isometric drawing kit (SVG strings) ----------
     const U = 26, KX = 0.866, KY = 0.5, TT = 9;
-    let bb = [0, 0, 0, 0], kf = '', uid = 0, kp = 'k', rc = 0;
+    let bb = [0, 0, 0, 0], rc = 0;
     const warn = [];
     const fits = (spec, cap, what) => { (typeof spec === 'string' ? [[0, spec]] : spec).forEach((v) => { if (v[1].length > cap) warn.push(what + ' too long (' + v[1].length + '>' + Math.floor(cap) + '): ' + v[1]); }); };
     const P = (x, y, z) => {
@@ -71,25 +137,22 @@ class Component extends DCLogic {
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     // palettes: top, left face, right face, outline, ink
     const PAL = {
-      slab: ['#EFE3D0', '#D6C4AA', '#C0AB8F', '#2B1B12', '#2B1B12'],
-      cream: ['#FBF4E8', '#E6D8C3', '#D0BFA6', '#2B1B12', '#2B1B12'],
-      hot: ['#FFA466', '#FD7F2D', '#D9601A', '#2B1B12', '#2B1B12'],
-      dark: ['#54402F', '#33251B', '#241912', '#0E0806', '#F6EFE4'],
-      bad: ['#F58A8D', '#E5565B', '#BE3D42', '#2B1B12', '#2B1B12'],
-      ok: ['#8BE3B8', '#4FC48F', '#379C6E', '#2B1B12', '#2B1B12'],
-      off: ['#8A7868', '#6B5B4E', '#574A3F', '#2B1B12', '#F6EFE4']
+      slab: ['#F6ECDD', '#D9C7AE', '#B9A387', '#2B1B12', '#2B1B12', '#FFFBF3'],
+      cream: ['#FFFAF2', '#EDE0CD', '#CDBBA2', '#2B1B12', '#2B1B12', '#FFFFFF'],
+      hot: ['#FFB07A', '#FD7F2D', '#D65C14', '#2B1B12', '#2B1B12', '#FFD2B0'],
+      dark: ['#5A4635', '#382A1F', '#251A13', '#0E0806', '#F6EFE4', '#8A715C'],
+      bad: ['#FA9A9C', '#E5565B', '#B8383E', '#2B1B12', '#2B1B12', '#FFC9CA'],
+      ok: ['#A2EFCA', '#4FC48F', '#33966A', '#2B1B12', '#2B1B12', '#D3FBE6'],
+      off: ['#96857A', '#73645A', '#5A4D45', '#2B1B12', '#F6EFE4', '#B5A79C']
     };
+    // shading shared by every part of one drawing; gp is the id prefix of the drawing in progress
+    let gp = 'L', gid = 0, cues = [], acts = [];
+    const defs = (p) => '<defs>' + Object.keys(PAL).map((k) => { const c = PAL[k]; return '<linearGradient id="' + p + 't-' + k + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[5] + '"/><stop offset=".55" stop-color="' + c[0] + '"/></linearGradient><linearGradient id="' + p + 'c-' + k + '"><stop offset="0" stop-color="' + c[1] + '"/><stop offset=".28" stop-color="' + c[5] + '"/><stop offset=".6" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient><radialGradient id="' + p + 'g-' + k + '"><stop offset="0" stop-color="' + c[1] + '" stop-opacity=".55"/><stop offset="1" stop-color="' + c[1] + '" stop-opacity="0"/></radialGradient>'; }).join('') + '<linearGradient id="' + p + 'scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241812"/><stop offset="1" stop-color="#120B08"/></linearGradient><linearGradient id="' + p + 'gls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+    const n1 = (v) => Math.round(v * 10) / 10;
     const INK = { '!': '#FD7F2D', '^': '#4FC48F', '`': '#F0666A', '~': '#9A8878' };
     const pct = (t) => Math.max(0, Math.min(100, Math.round((t / TT) * 1000) / 10));
-    // visible only between t0 and t1 seconds of the loop; without motion, the end state shows
-    const fade = (t0, t1) => {
-      if (t0 <= 0 && t1 >= TT) return '';
-      const n = kp + uid++; let s = '';
-      s += t0 <= 0 ? '0%{opacity:1}' : '0%,' + pct(t0) + '%{opacity:0}' + pct(t0 + 0.3) + '%{opacity:1}';
-      s += t1 >= TT ? '100%{opacity:1}' : pct(t1 - 0.3) + '%{opacity:1}' + pct(t1) + '%,100%{opacity:0}';
-      kf += '@keyframes ' + n + '{' + s + '}';
-      return ' style="animation:' + n + ' ' + TT + 's linear infinite;opacity:' + (t1 >= TT ? 1 : 0) + '"';
-    };
+    // visible only between t0 and t1 seconds of the scene; the end state shows when nothing drives it
+    const fade = (t0, t1) => (t0 <= 0 && t1 >= TT ? '' : ' data-f="' + n1(t0 * 10) / 10 + ',' + n1(t1 * 10) / 10 + '" opacity="' + (t1 >= TT ? 1 : 0) + '"');
     const gOn = (o, s) => (o && o.on ? '<g' + fade(o.on[0], o.on[1]) + '>' + s + '</g>' : s);
     const mL = (p) => 'matrix(.866,.5,0,1,' + p[0] + ',' + p[1] + ')';
     const mR = (p) => 'matrix(.866,-.5,0,1,' + p[0] + ',' + p[1] + ')';
@@ -102,13 +165,32 @@ class Component extends DCLogic {
         let str = v[1], f = fill;
         if (INK[str[0]]) { f = INK[str[0]]; str = str.slice(1); }
         if (!str) return '';
-        return '<text transform="' + m + '" font-size="' + size + '" fill="' + f + '" font-weight="' + (o.w || 600) + '" text-anchor="' + (o.anchor || 'middle') + '" dominant-baseline="central" font-family="' + (o.mono ? "'Geist Mono',monospace" : "'Geist',sans-serif") + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#2B1B12" stroke-width="3" paint-order="stroke" stroke-linejoin="round"' : '') + (a.length > 1 || v[0] > 0 ? fade(v[0], i + 1 < a.length ? a[i + 1][0] : TT) : '') + '>' + esc(str) + '</text>';
+        return '<text transform="' + m + '" font-size="' + size + '" fill="' + f + '" font-weight="' + (o.w || 600) + '" text-anchor="' + (o.anchor || 'middle') + '" dominant-baseline="central" font-family="' + (o.mono ? "'Geist Mono',monospace" : "'Geist',sans-serif") + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#2B1B12" stroke-width="3" paint-order="stroke" stroke-linejoin="round"' : '') + (o.mono ? ' xml:space="preserve"' : '') + (a.length > 1 || v[0] > 0 ? fade(v[0], i + 1 < a.length ? a[i + 1][0] : TT) : '') + '>' + esc(str) + '</text>';
       }).join('');
     };
+    // a box with rounded corners, drawn at a screen point (the back corner of its top face); sizes in local px
+    const boxAt = (p, W, D, H, r, pal) => {
+      const c = PAL[pal], id = gp + 'b' + gid++, a = n1(r * 0.2929), k = r * 0.55 + 1.5, e = (W - D) / 2, A = 'A' + r + ',' + r + ' 0 0 0 ';
+      return '<g transform="' + mT(p) + '"><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + n1(e - k) + '" y1="' + n1(k - e) + '" x2="' + n1(e + k) + '" y2="' + n1(-e - k) + '"><stop offset="0" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient>'
+        + '<path d="M' + a + ',' + n1(D - a) + 'l' + n1(H) + ',' + n1(H) + A + n1(r + H) + ',' + n1(D + H) + 'L' + n1(W - r + H) + ',' + n1(D + H) + A + n1(W + H) + ',' + n1(D - r + H) + 'L' + n1(W + H) + ',' + n1(r + H) + A + n1(W - a + H) + ',' + n1(a + H) + 'l' + n1(-H) + ',' + n1(-H) + 'z" fill="url(#' + id + ')"/>'
+        + '<rect width="' + n1(W) + '" height="' + n1(D) + '" rx="' + r + '" fill="url(#' + gp + 't-' + pal + ')"/><rect x=".7" y=".7" width="' + n1(W - 1.4) + '" height="' + n1(D - 1.4) + '" rx="' + n1(r - 0.6) + '" fill="none" stroke="' + c[5] + '" stroke-opacity=".75" stroke-width="1.1"/></g>';
+    };
+    // soft contact shadow on the ground under a box
+    const under = (x, y, z, w, d, r, grow, op) => grow.map((g) => '<rect transform="' + mT(P(x - g, y - g, z)) + '" width="' + n1((w + 2 * g) * U) + '" height="' + n1((d + 2 * g) * U) + '" rx="' + n1(r + g * U) + '" fill="#1A0F08" opacity="' + op + '"/>').join('');
     const prism = (x, y, z, w, d, h, pal) => {
-      const c = PAL[pal];
-      const A = P(x, y, z + h), B = P(x + w, y, z + h), C = P(x + w, y + d, z + h), D = P(x, y + d, z + h), E = P(x, y + d, z), F = P(x + w, y + d, z), G = P(x + w, y, z);
-      return '<g stroke="' + c[3] + '" stroke-width="1.5" stroke-linejoin="round"><polygon points="' + pts([D, C, F, E]) + '" fill="' + c[1] + '"/><polygon points="' + pts([B, C, F, G]) + '" fill="' + c[2] + '"/><polygon points="' + pts([A, B, C, D]) + '" fill="' + c[0] + '"/></g>';
+      const slab = pal === 'slab';
+      P(x + w, y, z + h); P(x + w, y + d, z + h); P(x, y + d, z + h); P(x, y + d, z); P(x + w, y + d, z); P(x + w, y, z);
+      const keep = bb.slice(), r = n1(Math.min(slab ? 13 : 8, w * U / 2 - 0.5, d * U / 2 - 0.5));
+      const sh = slab ? under(x, y, z - 1.1, w, d, r, [0.1, 0.4, 0.75, 1.15], 0.1) : z >= 0 && z < 0.05 && h > 0.35 ? under(x, y, z, w, d, r, [0.08, 0.17, 0.27, 0.38], 0.055) : '';
+      bb = keep;
+      return sh + boxAt(P(x, y, z + h), w * U, d * U, h * U, r, pal);
+    };
+    // an upright panel (screen, phone, card) with rounded corners; the front faces us. Inner parts use local px.
+    const panel = (x, y, z, w, d, h, r, front, top, side, inner) => {
+      const W = w * U, H = h * U, s = d * U, id = gp + 'b' + gid++, a = n1(r * 0.2929), k = r * 0.55 + 1.5, A = 'A' + r + ',' + r + ' 0 0 1 ';
+      P(x, y, z + h); P(x + w, y, z + h); P(x + w, y + d, z); P(x, y + d, z);
+      return '<g transform="' + mL(P(x, y + d, z + h)) + '"><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + n1(W / 2 - k) + '" y1="' + n1(W / 2 - k) + '" x2="' + n1(W / 2 + k) + '" y2="' + n1(W / 2 + k) + '"><stop offset="0" stop-color="' + top + '"/><stop offset="1" stop-color="' + side + '"/></linearGradient>'
+        + '<path d="M' + a + ',' + a + 'l' + n1(s) + ',' + n1(-s) + A + n1(r + s) + ',' + n1(-s) + 'L' + n1(W - r + s) + ',' + n1(-s) + A + n1(W + s) + ',' + n1(r - s) + 'L' + n1(W + s) + ',' + n1(H - r - s) + A + n1(W - a + s) + ',' + n1(H - a - s) + 'l' + n1(-s) + ',' + n1(s) + 'z" fill="url(#' + id + ')"/><rect width="' + n1(W) + '" height="' + n1(H) + '" rx="' + r + '" fill="' + front + '"/>' + (inner || '') + '</g>';
     };
     const fx = (o, draw) => ((o && o.fx) || []).map((f) => '<g' + fade(f[1], f[2]) + '>' + draw(f[0]) + '</g>').join('');
     // a quad on a left-facing wall (the plane y = const)
@@ -118,7 +200,8 @@ class Component extends DCLogic {
     // island: a labelled floor plate
     const I = (x, y, w, d, label, side) => {
       let s = prism(x, y, -0.8, w, d, 0.8, 'slab');
-      if (label) s += side === 'r' ? txt(label, mR(P(x + w, y + d / 2, -0.4)), 13.5, '#2B1B12', { w: 700 }) : txt(label, mL(P(x + w / 2, y + d, -0.4)), 13.5, '#2B1B12', { w: 700 });
+      const fz = n1(Math.min(13.5, ((side === 'r' ? d : w) * U - 18) / (String(label).length * 0.55)));
+      if (label) s += side === 'r' ? txt(label, mR(P(x + w, y + d / 2, -0.4)), fz, '#2B1B12', { w: 700 }) : txt(label, mL(P(x + w / 2, y + d, -0.4)), fz, '#2B1B12', { w: 700 });
       return { L: 0, d: x + y + (w + d) / 2, s: s, x: x, y: y, cx: x + w / 2, cy: y + d / 2, a: [x + w / 2, y + d / 2, 0] };
     };
     // plain block; o.top / o.face / o.faceR are labels, o.fx recolours it for a while
@@ -136,27 +219,59 @@ class Component extends DCLogic {
       o = o || {};
       const w = 2.5, d = 2.2, h = 3.1, pal = o.pal || 'cream';
       let s = prism(x, y, z, w, d, h, pal) + fx(o, (p) => prism(x, y, z, w, d, h, p));
-      s += txt(name, mL(P(x + w / 2, y + d, z + h - 0.55)), 12, PAL[pal][4], { w: 700 });
-      [1.55, 0.75].forEach((zz) => { s += fq(x + 0.25, x + w - 0.25, y + d, z + zz - 0.22, z + zz + 0.22, '#2B1B12'); const p = P(x + w - 0.5, y + d, z + zz); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.4" fill="' + (o.led || '#4FC48F') + '"/>'; });
+      s += txt(name, mL(P(x + w / 2 - 0.03, y + d, z + h - 0.55)), name.length > 7 ? 10.8 : 12, PAL[pal][4], { w: 700 });
+      [1.55, 0.75].forEach((zz) => { s += '<rect transform="' + mL(P(x + 0.25, y + d, z + zz + 0.24)) + '" width="' + n1((w - 0.5) * U) + '" height="12.5" rx="4" fill="#2B1B12"/><rect transform="' + mL(P(x + 0.5, y + d, z + zz + 0.04)) + '" width="24" height="2" rx="1" fill="#8A715C"/>'; const p = P(x + w - 0.52, y + d, z + zz - 0.02); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + (o.led || '#4FC48F') + '" opacity=".28"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.3" fill="' + (o.led || '#4FC48F') + '"/>'; });
       return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
     };
-    // phone standing up, screen towards us: caption, big value, button
-    const PH = (x, y, z, cap, val, btn, o) => {
-      const w = 3.4, d = 0.4, h = 5.6;
-      let s = prism(x, y, z, w, d, h, 'dark') + fq(x + 0.16, x + w - 0.16, y + d, z + 0.45, z + h - 0.3, '#FFF7EC');
-      fits(cap, 15, 'phone cap'); fits(val, 10, 'phone val');
-      s += txt(cap, mL(P(x + w / 2, y + d, z + h - 1)), 10.5, '#65584D', { w: 600 });
-      s += txt(val, mL(P(x + w / 2, y + d, z + h - 1.85)), 15, '#120B08', { w: 700 });
-      if (btn) s += fq(x + 0.4, x + w - 0.4, y + d, z + 0.95, z + 1.75, '#FD7F2D', '#2B1B12') + txt(btn, mL(P(x + w / 2, y + d, z + 1.35)), 10.5, '#120B08', { w: 700 });
+    // phone: a real app screen on a real-looking body, with one part of the interface lifted off the glass.
+    // face: 'm-home' or [[t, 'm-load'], [t, 'm-home']]; cap and val label the lifted card; o.tap = [t, u, v] shows a finger tap
+    const FACE = this.FACES || {};
+    const ICON = {
+      ring: '<circle cx="12" cy="12" r="9" fill="none" stroke="#F1E7D3" stroke-width="4"/><path d="M12 3a9 9 0 1 1-7.8 13.5" fill="none" stroke="#F9B51C" stroke-width="4" stroke-linecap="round"/>',
+      ok: '<circle cx="12" cy="12" r="11" fill="#E0F6EA"/><path d="m7 12.4 3.4 3.4L17.2 9" fill="none" stroke="#219A61" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      wait: '<circle cx="12" cy="12" r="9" fill="none" stroke="#EDE6DA" stroke-width="3.4"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#8D8375" stroke-width="3.4" stroke-linecap="round"/>',
+      bad: '<circle cx="12" cy="12" r="11" fill="#FBE1E2"/><path d="M12 6.4v6.8M12 17h.01" fill="none" stroke="#C9343A" stroke-width="2.8" stroke-linecap="round"/>',
+      find: '<circle cx="10.6" cy="10.6" r="6.6" fill="none" stroke="#3F7DF6" stroke-width="2.8"/><path d="m15.6 15.6 5 5" stroke="#3F7DF6" stroke-width="2.8" stroke-linecap="round"/>',
+      tag: '<path d="M3 4.4h8.4L21 14l-7 7-9.6-9.6z" fill="#3F7DF6"/><circle cx="8" cy="9" r="1.9" fill="#fff"/>',
+      ball: '<circle cx="12" cy="12" r="10.4" fill="#fff" stroke="#1D4ED8" stroke-width="1.6"/><path d="m12 7.2 4.6 3.3-1.8 5.4H9.2l-1.8-5.4z" fill="#1D4ED8"/>',
+      cup: '<path d="M7 3.6h10v6a5 5 0 0 1-10 0z" fill="#F4B323"/><path d="M7 5.4H3.8c0 3 1 5 3.6 5.2M17 5.4h3.2c0 3-1 5-3.6 5.2" fill="none" stroke="#F4B323" stroke-width="1.8"/><path d="M10.8 14h2.4v3.4h-2.4zM7.6 17.4h8.8v2.8H7.6z" fill="#D9920B"/>',
+      lock: '<rect x="4.4" y="10" width="15.2" height="10.8" rx="3" fill="#1D4ED8"/><path d="M7.8 10V7.6a4.2 4.2 0 0 1 8.4 0V10" fill="none" stroke="#1D4ED8" stroke-width="2.4"/>',
+      bell: '<path d="M5.4 16.6V11a6.6 6.6 0 0 1 13.2 0v5.6l1.6 2H3.8z" fill="#E5484D"/><path d="M9.8 20.4a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="#E5484D" stroke-width="2"/>'
+    };
+    const PH = (x, y, z, face, cap, val, o) => {
+      o = o || {};
+      const q = o.k || 1, w = 4.3 * q, d = 0.46 * q, h = 9.3 * q, W = w * U, H = h * U, b = n1(3.4 * q), r = n1(17 * q);
+      const frames = typeof face === 'string' ? [[0, face]] : face;
+      let inner = '<rect x=".6" y=".6" width="' + n1(W - 1.2) + '" height="' + n1(H - 1.2) + '" rx="' + n1(r - 0.4) + '" fill="none" stroke="#8D8078" stroke-width="1.2"/>';
+      frames.forEach((f, i) => { inner += '<image href="' + (FACE['s-' + f[1]] || FACE[f[1]] || '') + '" x="' + b + '" y="' + b + '" width="' + n1(W - 2 * b) + '" height="' + n1(H - 2 * b) + '" preserveAspectRatio="none"' + (i ? fade(f[0], TT) : '') + '/>'; });
+      inner += '<path d="M' + b + ',' + n1(r) + 'V' + n1(H * 0.72) + 'L' + n1(W * 0.72) + ',' + b + 'H' + n1(r) + 'A' + r + ',' + r + ' 0 0 0 ' + b + ',' + r + 'z" fill="url(#' + gp + 'gls)" opacity=".5"/>';
+      (o.tap && o.tap.length ? (Array.isArray(o.tap[0]) ? o.tap : [o.tap]) : []).forEach((t) => {
+        const px = n1(b + (W - 2 * b) * t[1]), py = n1(b + (H - 2 * b) * t[2]);
+        cues.push([t[0], 'tap']);
+        inner += '<g data-r="' + t[0] + ',' + px + ',' + py + '" opacity="0"><circle r="9" fill="#FD7F2D" fill-opacity=".35" stroke="#FD7F2D" stroke-width="2"/></g>';
+      });
+      const keep = bb.slice(), sh = under(x, y, z, w, d, 6, [0.1, 0.22, 0.36], 0.08); bb = keep;
+      let s = sh + panel(x, y, z, w, d, h, r, '#0B0705', '#A2958C', '#5B4F48', inner);
+      const bt = (a, c) => '<polygon points="' + pts([P(x + w, y + d * 0.32, z + a), P(x + w, y + d * 0.68, z + a), P(x + w, y + d * 0.68, z + c), P(x + w, y + d * 0.32, z + c)]) + '" fill="#8D8078"/>';
+      s += bt(h * 0.62, h * 0.74);
+      // the lifted card
+      if (val) {
+        const ico = o.icon || 'ring', icons = typeof ico === 'string' ? [[0, ico]] : ico, long = (v, per) => Math.max.apply(null, (typeof v === 'string' ? [[0, v]] : v).map((f) => f[1].replace(/^[\^`~!]/, '').length * per)), cw = o.cw || Math.max(4, (62 + Math.max(long(cap, 6.1), long(val, 10.2))) / U), ch = 2, cx = x + (o.cx == null ? w * 0.5 : o.cx), cz = z + (o.cz == null ? h * 0.13 : o.cz), cy = y + d + 0.62;
+        fits(cap, 17, 'phone cap'); fits(val, 12, 'phone val');
+        const T = (spec, tx, ty, size, col, wt) => { const a = typeof spec === 'string' ? [[0, spec]] : spec; return a.map((v, i) => { let str = v[1], f = col; const ink = { '^': '#1E9A60', '`': '#CF363C', '~': '#8D8375', '!': '#C9560F' }[str[0]]; if (ink) { f = ink; str = str.slice(1); } return '<text x="' + tx + '" y="' + ty + '" font-size="' + size + '" fill="' + f + '" font-weight="' + wt + '" dominant-baseline="central" font-family="\'Geist\',sans-serif"' + (a.length > 1 || v[0] > 0 ? fade(v[0], i + 1 < a.length ? a[i + 1][0] : TT) : '') + '>' + esc(str) + '</text>'; }).join(''); };
+        const body = icons.map((v, i) => '<g' + (icons.length > 1 ? fade(v[0], i + 1 < icons.length ? icons[i + 1][0] : TT) : '') + '><g transform="translate(9,12.5) scale(1.12)">' + ICON[v[1]] + '</g></g>').join('') + T(cap, 45, 17, 11.5, '#7A6E62', 500) + T(val, 45, 35, 17.5, '#15110E', 700);
+        s += '<g opacity=".3">' + panel(cx - 0.12, y + d + 0.02, cz - 0.42, cw * 0.62, 0.01, ch, 11, '#0B0705', '#0B0705', '#0B0705') + '</g>' + panel(cx, cy, cz, cw, 0.14, ch, 11, '#FFFFFF', '#FFFFFF', '#CFC3B4', body);
+      }
       return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
     };
     // board: an upright dark screen with a title and lines of text
     const BD = (x, y, z, w, h, title, lines, o) => {
       const d = 0.35;
-      let s = prism(x, y, z, w, d, h, 'dark') + fq(x + 0.14, x + w - 0.14, y + d, z + 0.14, z + h - 0.14, '#160E0A', '#6B5644');
+      const kb = bb.slice(), sb = under(x, y, z, w, d, 5, [0.08, 0.18, 0.3], 0.07); bb = kb;
+      let s = sb + panel(x, y, z, w, d, h, 10, '#33251B', '#7D6654', '#2A1D15', '<rect x="3.4" y="3.4" width="' + n1(w * U - 6.8) + '" height="' + n1(h * U - 6.8) + '" rx="7.4" fill="url(#' + gp + 'scr)"/>' + (title ? '<path d="M11,26H' + n1(w * U - 11) + '" stroke="#F6EFE4" stroke-opacity=".12"/>' : ''));
       if (title) fits(title, ((w - 0.84) * U) / 6.9, 'title');
       (lines || []).forEach((ln) => fits(ln, ((w - 0.84) * U) / 7.5 + 1, 'line'));
-      if (title) s += txt(title, mL(P(x + 0.42, y + d, z + h - 0.58)), 10, '#FFB37A', { w: 500, anchor: 'start', mono: 1, ls: '.08em' });
+      if (title) s += txt(title, mL(P(x + 0.42, y + d, z + h - 0.56)), 10.5, '#FFB37A', { w: 600, anchor: 'start', ls: '.05em' });
       (lines || []).forEach((ln, i) => { s += txt(ln, mL(P(x + 0.42, y + d, z + h - (title ? 1.3 : 0.62) - i * 0.7)), 12.5, '#F6EFE4', { w: 500, anchor: 'start', mono: 1 }); });
       return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
     };
@@ -168,11 +283,11 @@ class Component extends DCLogic {
       const b = P(cx, cy, z), t = P(cx, cy, z + h);
       const draw = (pal) => {
         const c = PAL[pal];
-        let g = '<g stroke="' + c[3] + '" stroke-width="1.5"><path d="M' + (t[0] - rx) + ',' + t[1] + 'V' + b[1] + 'A' + rx + ',' + ry + ' 0 0 0 ' + (b[0] + rx) + ',' + b[1] + 'V' + t[1] + 'Z" fill="' + c[1] + '"/>';
-        [1, 2].forEach((i) => { const yy = t[1] + ((b[1] - t[1]) * i) / 3; g += '<path d="M' + (t[0] - rx) + ',' + yy + 'A' + rx + ',' + ry + ' 0 0 0 ' + (t[0] + rx) + ',' + yy + '" fill="none"/>'; });
-        return g + '<ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="' + rx + '" ry="' + ry + '" fill="' + c[0] + '"/></g>';
+        let g = '<path d="M' + (t[0] - rx) + ',' + t[1] + 'V' + b[1] + 'A' + rx + ',' + ry + ' 0 0 0 ' + (b[0] + rx) + ',' + b[1] + 'V' + t[1] + 'Z" fill="url(#' + gp + 'c-' + pal + ')"/>';
+        [1, 2].forEach((i) => { const yy = t[1] + ((b[1] - t[1]) * i) / 3; g += '<path d="M' + (t[0] - rx + 1) + ',' + yy + 'A' + (rx - 1) + ',' + ry + ' 0 0 0 ' + (t[0] + rx - 1) + ',' + yy + '" fill="none" stroke="#2B1B12" stroke-opacity=".3" stroke-width="1.6"/><path d="M' + (t[0] - rx + 1) + ',' + (yy + 1.6) + 'A' + (rx - 1) + ',' + ry + ' 0 0 0 ' + (t[0] + rx - 1) + ',' + (yy + 1.6) + '" fill="none" stroke="' + c[5] + '" stroke-opacity=".6" stroke-width="1"/>'; });
+        return g + '<ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="' + rx + '" ry="' + ry + '" fill="url(#' + gp + 't-' + pal + ')" stroke="' + c[5] + '" stroke-opacity=".75" stroke-width="1.1"/>';
       };
-      let s = draw(o.pal || 'cream') + fx(o, draw);
+      let s = '<ellipse cx="' + b[0] + '" cy="' + (b[1] + 2) + '" rx="' + (rx + 5) + '" ry="' + (ry + 4) + '" fill="#1A0F08" opacity=".14"/><ellipse cx="' + b[0] + '" cy="' + (b[1] + 2) + '" rx="' + (rx + 11) + '" ry="' + (ry + 8) + '" fill="#1A0F08" opacity=".1"/>' + draw(o.pal || 'cream') + fx(o, draw);
       if (label) s += txt(label, 'translate(' + t[0] + ',' + t[1] + ')', 11.5, '#2B1B12', { w: 700 });
       return item(1, cx + cy + z * 0.01, s, [cx, cy, z + h], o);
     };
@@ -205,51 +320,60 @@ class Component extends DCLogic {
     // token: a request, reply or job that travels. way = [[t, [x, y, z]], ...]
     const TK = (label, way, pal, o) => {
       o = o || {};
-      const c = PAL[pal || 'hot'], q = 9, n = kp + uid++;
-      const cube = '<g stroke="#2B1B12" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,' + -q + ' ' + q + ',' + -q / 2 + ' 0,0 ' + -q + ',' + -q / 2 + '" fill="' + c[0] + '" transform="translate(0,' + -q + ')"/><polygon points="' + -q + ',' + -q * 1.5 + ' 0,' + -q + ' 0,0 ' + -q + ',' + -q / 2 + '" fill="' + c[1] + '"/><polygon points="' + q + ',' + -q * 1.5 + ' 0,' + -q + ' 0,0 ' + q + ',' + -q / 2 + '" fill="' + c[2] + '"/></g>';
+      const c = PAL[pal || 'hot'];
+      const cube = '<circle cy="-9" r="25" fill="url(#' + gp + 'g-' + (pal || 'hot') + ')"/>' + boxAt([0, -20], 11, 11, 11, 3, pal || 'hot');
       let pill = '';
-      if (label) { const wd = label.length * 7.4 + 18; pill = '<rect x="' + -wd / 2 + '" y="-49" width="' + wd + '" height="22" rx="11" fill="#120B08" stroke="' + c[1] + '" stroke-width="1.6"/><text y="-37.5" font-size="12" fill="#F6EFE4" font-weight="500" text-anchor="middle" dominant-baseline="central" font-family="\'Geist Mono\',monospace">' + esc(label) + '</text>'; }
+      if (label) { const wd = label.length * 7.4 + 18; pill = '<rect x="' + -wd / 2 + '" y="-49" width="' + wd + '" height="22" rx="11" fill="#120B08" fill-opacity=".94" stroke="' + c[1] + '" stroke-width="1.3"/><text y="-37.5" font-size="12" fill="#F6EFE4" font-weight="500" text-anchor="middle" dominant-baseline="central" font-family="\'Geist Mono\',monospace">' + esc(label) + '</text>'; }
+      cues.push([way[0][0], pal === 'ok' ? 'back' : pal === 'bad' ? 'bad' : 'go']);
       const pos = way.map((w) => [w[0], P(w[1][0], w[1][1], w[1][2])]);
+      acts.push(pos);
       P(way[0][1][0], way[0][1][1], way[0][1][2] + 1.8);
-      const at = (p, dy) => 'transform:translate(' + p[0] + 'px,' + (p[1] - (dy || 0)) + 'px)';
-      let s = '';
-      if (pos[0][0] > 0) s += '0%,' + pct(pos[0][0] - 0.3) + '%{opacity:0;' + at(pos[0][1]) + '}';
-      pos.forEach((w, i) => {
-        s += pct(w[0]) + '%{opacity:1;' + at(w[1]) + ';animation-timing-function:ease-in}';
-        const nx = pos[i + 1];
-        if (nx) { const dist = Math.hypot(nx[1][0] - w[1][0], nx[1][1] - w[1][1]); if (dist > 4 && o.hop !== 0) s += pct((w[0] + nx[0]) / 2) + '%{opacity:1;' + at([(w[1][0] + nx[1][0]) / 2, (w[1][1] + nx[1][1]) / 2], Math.min(34, dist * 0.2)) + ';animation-timing-function:ease-out}'; }
-      });
       const last = pos[pos.length - 1];
-      if (o.stay) s += '100%{opacity:1;' + at(last[1]) + '}';
-      else if (last[0] + 0.3 < TT) s += pct(last[0] + 0.3) + '%,100%{opacity:0;' + at(last[1]) + '}';
-      kf += '@keyframes ' + n + '{' + s + '}';
-      return { L: 2, d: last[0], s: '<g style="animation:' + n + ' ' + TT + 's linear infinite;opacity:' + (o.stay ? 1 : 0) + ';' + at(last[1]) + '">' + cube + pill + '</g>' };
+      return { L: 2, d: last[0], s: '<g data-w="' + pos.map((w) => n1(w[0] * 10) / 10 + ',' + w[1][0] + ',' + w[1][1]).join(' ') + '"' + (o.stay ? ' data-stay="1"' : '') + ' opacity="' + (o.stay ? 1 : 0) + '" transform="translate(' + last[1][0] + ',' + last[1][1] + ')">' + cube + pill + '</g>' };
     };
     // note: a short caption pinned above a point for part of the loop
     const NT = (pt, text, t0, t1, kind) => {
       if (text.length > 38) warn.push('note too long: ' + text);
       const p = P(pt[0], pt[1], (pt[2] || 0) + 1.5), wd = text.length * 7.3 + 24;
       P(pt[0], pt[1], (pt[2] || 0) + 2.9);
+      acts.push([[t0 || 0, p], [t1 == null ? TT : t1, p]]);
       const col = { bad: ['#F0666A', '#120B08'], ok: ['#4FC48F', '#120B08'], hot: ['#FD7F2D', '#120B08'] }[kind] || ['#FFFDF8', '#120B08'];
       bb[0] = Math.min(bb[0], p[0] - wd / 2); bb[2] = Math.max(bb[2], p[0] + wd / 2);
-      const s = '<g' + fade(t0 == null ? 0 : t0, t1 == null ? TT : t1) + '><path d="M' + (p[0] - 6) + ',' + (p[1] - 1) + 'l6,9l6,-9z" fill="' + col[0] + '"/><rect x="' + (p[0] - wd / 2) + '" y="' + (p[1] - 27) + '" width="' + wd + '" height="27" rx="13.5" fill="' + col[0] + '"/><text x="' + p[0] + '" y="' + (p[1] - 13) + '" font-size="13" fill="' + col[1] + '" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="\'Geist\',sans-serif">' + esc(text) + '</text></g>';
+      cues.push([t0 || 0, kind === 'ok' ? 'win' : kind === 'bad' ? 'no' : 'note']);
+      const s = '<g' + fade(t0 == null ? 0 : t0, t1 == null ? TT : t1) + '><rect x="' + (p[0] - wd / 2) + '" y="' + (p[1] - 23) + '" width="' + wd + '" height="27" rx="13.5" fill="#0B0603" opacity=".34"/><path d="M' + (p[0] - 6) + ',' + (p[1] - 1) + 'l6,9l6,-9z" fill="' + col[0] + '"/><rect x="' + (p[0] - wd / 2) + '" y="' + (p[1] - 27) + '" width="' + wd + '" height="27" rx="13.5" fill="' + col[0] + '"/><text x="' + p[0] + '" y="' + (p[1] - 13) + '" font-size="13" fill="' + col[1] + '" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="\'Geist\',sans-serif">' + esc(text) + '</text></g>';
       return { L: 3, d: t0 || 0, s: s };
     };
     // draw one step of one lesson
     const renderScene = (fn, k) => {
-      bb = [1e9, 1e9, -1e9, -1e9]; kf = ''; uid = 0; kp = 's' + (rc = (rc + 1) % 1000) + 'k';
+      bb = [1e9, 1e9, -1e9, -1e9]; cues = []; acts = []; gp = 's' + (rc = (rc + 1) % 1000) + 'k';
       const flat = (a, out) => { a.forEach((v) => { if (Array.isArray(v)) flat(v, out); else if (v && v.s != null) out.push(v); }); return out; };
       const items = flat(fn(k), []);
       items.sort((p, q) => p.L - q.L || p.d - q.d);
-      let x0 = bb[0] - 46, y0 = bb[1] - 96, x1 = bb[2] + 46, y1 = bb[3] + 54;
-      const mw = 660, mh = 490;
+      let x0 = bb[0] - 30, y0 = bb[1] - 12, x1 = bb[2] + 30, y1 = bb[3] + 16;
+      const mw = 620, mh = 380;
       if (x1 - x0 < mw) { const e = (mw - (x1 - x0)) / 2; x0 -= e; x1 += e; }
       if (y1 - y0 < mh) { const e = (mh - (y1 - y0)) / 2; y0 -= e; y1 += e; }
       let grid = '';
-      for (let c = Math.floor((y0 - x1 * 0.5774) / 52) * 52; c < y1 - x0 * 0.5774; c += 52) grid += 'M' + x0 + ',' + (x0 * 0.5774 + c) + 'L' + x1 + ',' + (x1 * 0.5774 + c);
-      for (let c = Math.floor((y0 + x0 * 0.5774) / 52) * 52; c < y1 + x1 * 0.5774; c += 52) grid += 'M' + x0 + ',' + (-x0 * 0.5774 + c) + 'L' + x1 + ',' + (-x1 * 0.5774 + c);
+      const gx0 = x0 - 900, gx1 = x1 + 900, gy0 = y0 - 500, gy1 = y1 + 500;
+      for (let c = Math.floor((gy0 - gx1 * 0.5774) / 52) * 52; c < gy1 - gx0 * 0.5774; c += 52) grid += 'M' + n1(gx0) + ',' + n1(gx0 * 0.5774 + c) + 'L' + n1(gx1) + ',' + n1(gx1 * 0.5774 + c);
+      for (let c = Math.floor((gy0 + gx0 * 0.5774) / 52) * 52; c < gy1 + gx1 * 0.5774; c += 52) grid += 'M' + n1(gx0) + ',' + n1(-gx0 * 0.5774 + c) + 'L' + n1(gx1) + ',' + n1(-gx1 * 0.5774 + c);
       const r = (v) => Math.round(v);
-      return '<svg viewBox="' + r(x0) + ' ' + r(y0) + ' ' + r(x1 - x0) + ' ' + r(y1 - y0) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated diagram for this step" style="display:block;width:100%;height:100%"><style>' + kf + '</style><path d="' + grid + '" stroke="rgba(246,239,228,.055)" stroke-width="1" fill="none"/>' + items.map((i) => i.s).join('') + '</svg>';
+      return '<svg viewBox="' + r(x0) + ' ' + r(y0) + ' ' + r(x1 - x0) + ' ' + r(y1 - y0) + '" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" style="display:block;width:100%;height:100%;overflow:visible">' + defs(gp)  + '<path d="' + grid + '" stroke="rgba(246,239,228,.045)" stroke-width="1" fill="none"/>' + items.map((i) => i.s).join('') + '</svg>';
+    };
+    // the scene as a function of time: collect the moving parts once, then set them for any second
+    const parts = (svg) => {
+      const num = (e, a) => e.getAttribute(a).split(/[ ,]/).map(Number), all = (q) => Array.from(svg.querySelectorAll(q));
+      return { f: all('[data-f]').map((e) => ({ e: e, v: num(e, 'data-f') })), r: all('[data-r]').map((e) => ({ e: e, v: num(e, 'data-r') })), w: all('[data-w]').map((e) => { const v = num(e, 'data-w'), p = []; for (let i = 0; i < v.length; i += 3) p.push([v[i], v[i + 1], v[i + 2]]); return { e: e, p: p, stay: e.hasAttribute('data-stay') }; }) };
+    };
+    const op = (x, o) => { o = o < 0.004 ? 0 : o > 0.996 ? 1 : Math.round(o * 100) / 100; if (x.o === o) return; if (o === 0) x.e.setAttribute('visibility', 'hidden'); else if (!x.o) x.e.removeAttribute('visibility'); x.o = o; x.e.setAttribute('opacity', o); };
+    const seek = (S, t) => {
+      S.f.forEach((x) => { const a = x.v[0], b = x.v[1]; op(x, Math.min(a <= 0 ? 1 : (t - a) / 0.3, b >= TT ? 1 : (b - t) / 0.3, 1)); });
+      S.r.forEach((x) => { const u = (t - x.v[0]) / 0.55, o = u < -0.6 || u > 1 ? 0 : u < 0 ? 1 + u / 0.6 : 1 - u; op(x, o); if (o) x.e.setAttribute('transform', 'translate(' + x.v[1] + ',' + x.v[2] + ') scale(' + (u < 0 ? 0.8 - u * 1.4 : 0.8 + 1.5 * u).toFixed(2) + ')'); });
+      S.w.forEach((x) => {
+        const p = x.p, n = p.length - 1; op(x, Math.min(1, (t - p[0][0]) / 0.3 + 1, x.stay ? 1 : 1 - (t - p[n][0]) / 0.3)); if (!x.o) return;
+        let i = 0; while (i < n - 1 && t >= p[i + 1][0]) i++; const a = p[i], b = p[Math.min(i + 1, n)], u = Math.max(0, Math.min(1, (t - a[0]) / Math.max(0.01, b[0] - a[0]))), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        x.e.setAttribute('transform', 'translate(' + (a[1] + (b[1] - a[1]) * e).toFixed(1) + ',' + (a[2] + (b[2] - a[2]) * e - Math.sin(Math.PI * u) * Math.min(34, Math.hypot(b[1] - a[1], b[2] - a[2]) * 0.2)).toFixed(1) + ')');
+      });
     };
     // ---------- shared pieces ----------
     const run = (label, t0, dt, list, pal, o) => TK(label, list.map((p, i) => [t0 + i * dt, p]), pal, o);
@@ -265,17 +389,17 @@ class Component extends DCLogic {
     this.LESSONS = [
       { tr: 0, title: "What is a platform?", tour: 'M', sum: "The app on your phone is a window. Behind it, many small programs answer each tap together.",
         steps: [
-          ["Meet the platform", "Concept", "An app on your phone is only a window. Behind it sits a platform: many small programs that each do one job and answer your taps together.", "MyIrancell answers 7M+ people a day with about 30 such programs.",
+          ["Meet the platform", "Concept",
             { c: ["GET /balance            \u2192 gateway", "  gateway   \u2192 billing service", "  billing   \u2192 database", "\u2190 200  { \"data_left\": \"12.4 GB\" }"], h: [3], cap: "One tap, four hops, one answer." }],
-          ["The front door", "How it works", "Every request enters through a gateway. It checks who you are and points you to the right service, so no service ever faces the internet alone.", "One door means one place to lock.",
+          ["The front door", "How it works",
             { c: ["GET /balance", "Authorization: Bearer eyJhbGciOi\u2026", "", "\u2190 200 OK          (token is valid)", "\u2190 401 Unauthorized (no token)"], h: [1, 4], cap: "The gateway answers 401 itself. No service did any work." }],
-          ["Services with one job", "Concept", "Billing knows money. Packages knows offers. Neither knows what your screen looks like. Small jobs mean small failures.", "You can fix billing without touching packages, and ship both on different days.",
+          ["Services with one job", "Concept",
             { t: ["Service", "Owns", "If it stops"], r: [["Billing", "money", "bills wait"], ["Packages", "offers", "shop waits"], ["Usage", "counters", "charts wait"]], cap: "One job each, so one failure each." }],
-          ["Where the truth lives", "How it works", "Services forget everything between requests. What must be remembered goes to a database; what is asked often is kept close, in a cache.", "A service you can restart at any moment is a service you can copy ten times.",
+          ["Where the truth lives", "How it works",
             { c: ["value = cache.get(\"balance:you\")", "if value is None:              # miss", "    value = db.read_balance(you)", "    cache.set(\"balance:you\", value, ttl=60)", "return value"], h: [1, 3], cap: "Teaching code: read the cache first, fall back to the database." }]],
         scene: (k) => {
-          const iP = I(0, 10.5, 4.6, 3.6, 'Your phone'), iG = I(0.3, 4.6, 4.2, 3.6, 'Front door'), iS = I(0.2, -2.2, 10.6, 4.2, 'Services'), iD = I(8.4, 6.4, 6.5, 4.6, 'Data');
-          const ph = PH(0.6, 12.2, 0, 'Data left', k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [7.9, '12.4 GB']] : '12.4 GB', 'Refresh');
+          const iP = I(0, 10.3, 5, 3.8, 'Your phone'), iG = I(0.3, 4.6, 4.2, 3.6, 'Front door'), iS = I(0.2, -2.2, 10.6, 4.2, 'Services'), iD = I(8.4, 6.4, 6.5, 4.6, 'Data');
+          const ph = PH(0.2, 12, 0, k === 0 ? [[0, 'm-load'], [7.8, 'm-home']] : 'm-home', 'Data left', k === 0 ? [[0, '~loading\u2026'], [7.8, '12.4 GB']] : '12.4 GB', k === 0 ? { icon: [[0, 'wait'], [7.8, 'ring']], tap: [0.4, 0.5, 0.62] } : k === 1 ? { tap: [[0.4, 0.5, 0.62], [3.8, 0.5, 0.62]] } : null);
           const gw = GW(0.9, 5.8, k === 1 ? { fx: [['hot', 1.7, 3.2], ['bad', 5.1, 6.4]] } : null);
           const bill = SV(0.8, -1.2, 0, 'Billing', k === 2 ? { fx: [['bad', 3.2, TT]], led: '#F0666A' } : null), pack = SV(4.1, -1.2, 0, 'Packages'), use = SV(7.4, -1.2, 0, 'Usage');
           const db = DB(10.2, 8.6, 0, 'DB'), ca = CH(12.1, 7, 0, 'CACHE', k === 3 ? { fx: [['hot', 7, TT]] } : null);
@@ -288,15 +412,15 @@ class Component extends DCLogic {
 
       { tr: 0, title: "The life of one tap", tour: 'M', sum: "Follow a single \u201cbuy package\u201d from your thumb to the database and back, and see which work you wait for.",
         steps: [
-          ["A tap becomes a request", "Concept", "You tap \u201cbuy package\u201d. The app turns that into a small message with your identity attached, and sends it across the network.", "The network may deliver it late, twice or not at all. Everything after this assumes that.",
+          ["A tap becomes a request", "Concept",
             { c: ["POST /purchases", "Authorization: Bearer eyJhbGciOi\u2026", "Idempotency-Key: 7f3a-91c2", "", "{ \"package\": \"5GB-30d\" }"], h: [2], cap: "The key on line 3 is what makes a resend safe." }],
-          ["Checked at the door", "How it works", "The gateway verifies your token and counts your requests. Too many in a short time and it refuses politely, before any service does work.", "Refusing early is the cheapest work a platform ever does."],
-          ["Work that answers now", "How it works", "The packages service checks the offer and writes the purchase to the database. That part has to finish before you see \u201cdone\u201d.", "Keep the must-finish part as small as you can.",
+          ["Checked at the door", "How it works"],
+          ["Work that answers now", "How it works",
             { t: ["Step", "You wait?", "Time"], r: [["Check token", "yes", "2 ms"], ["Write purchase", "yes", "30 ms"], ["Activate with partner", "no", "900 ms"], ["Send SMS", "no", "400 ms"]], h: 1, cap: "Example timings. You wait for the first two rows only." }],
-          ["Work that can wait", "Pattern", "Activating the package with a partner and sending your confirmation go onto a queue. A worker picks them up a moment later.", "You got your answer in the time of one database write, not three outside calls."]],
+          ["Work that can wait", "Pattern"]],
         scene: (k) => {
-          const iP = I(0, 11, 4.6, 3.6, 'Your phone'), iG = I(0.3, 5.2, 4.2, 3.6, 'Front door'), iS = I(0.2, -1.6, 9, 4.4, 'Packages service'), iQ = I(6.4, 5.2, 9.6, 3.6, 'Queue and worker'), iX = I(17.6, 5.2, 3.6, 3.6, 'Partner');
-          const ph = PH(0.6, 12.7, 0, '5 GB \u00b7 30 days', k === 2 ? [[0, 'Buying\u2026'], [7, '^Done \u2713']] : k === 3 ? '^Done \u2713' : 'Buy?', 'Buy');
+          const iP = I(0, 10.8, 5, 3.8, 'Your phone'), iG = I(0.3, 5.2, 4.2, 3.6, 'Front door'), iS = I(0.2, -1.6, 9, 4.4, 'Packages service'), iQ = I(6.4, 5.2, 9.6, 3.6, 'Queue and worker'), iX = I(17.6, 5.2, 3.6, 3.6, 'Partner');
+          const ph = PH(0.2, 12.5, 0, k === 0 ? [[0, 'm-buy'], [0.8, 'm-wait']] : k === 1 ? 'm-wait' : k === 2 ? [[0, 'm-wait'], [7, 'm-done']] : 'm-done', '5 GB \u00b7 30 days', k === 2 ? [[0, 'Buying\u2026'], [7, '^Done']] : k === 3 ? '^Done' : k === 1 ? 'Buying\u2026' : [[0, 'Buy?'], [0.8, 'Buying\u2026']], { icon: k === 3 ? 'ok' : k === 2 ? [[0, 'wait'], [7, 'ok']] : 'wait', tap: k === 0 ? [0.45, 0.5, 0.92] : [] });
           const gw = GW(0.9, 6.4, k === 1 ? { fx: [['hot', 1.6, 6.6]] } : null), sv = SV(0.9, -0.5, 0, 'Packages'), db = DB(6.9, 0.7, 0, 'DB', k === 2 ? { fx: [['hot', 3, 4.4]] } : null);
           const tr = tray(6.9, 6.1, 4.6), wk = SV(12.6, 5.9, 0, 'Worker'), pa = TW(18.6, 6.2, 0, '');
           const q0 = [8.6, 7, 0.9];
@@ -309,16 +433,16 @@ class Component extends DCLogic {
 
       { tr: 1, title: "Contracts between teams", tour: 'M', sum: "A written promise between two teams: what you send, what you get back, and how long it may take.",
         steps: [
-          ["A promise in writing", "Concept", "An API contract says: send me this, and I will always answer with that. Two teams can then build at the same time without meeting every day.", "On MyIrancell I defined the contracts behind account, billing, usage, package and partner journeys.",
+          ["A promise in writing", "Concept",
             { c: ["GET /balance", "", "200:", "  amount:  number", "  unit:    \"GB\" | \"MB\""], cap: "A contract, written before either team writes code." }],
-          ["Change without breaking", "How it works", "A contract changes by adding, not by editing. Old apps in people\u2019s pockets keep working while new ones use the new field.", "You do not control when seven million phones update.",
+          ["Change without breaking", "How it works",
             { c: ["200:", "  amount:      number", "  unit:        \"GB\" | \"MB\"", "+ expires_at:  date      # added, optional", "- unit:        removed   # never do this"], h: [3], cap: "Adding is safe. Removing or renaming breaks old apps." }],
-          ["Time is part of the promise", "Trade-off", "\u201cI will answer\u201d needs \u201cwithin how long\u201d. A caller that waits forever for a slow service becomes slow itself, and the delay spreads.", "A timeout is a decision about who fails first."],
-          ["The numbers before the code", "Practice", "How fast, how available, how much load: these non-functional requirements are agreed before a service is built, because they decide its shape.", "It is far cheaper to argue about a number in a document than in production.",
+          ["Time is part of the promise", "Trade-off"],
+          ["The numbers before the code", "Practice",
             { t: ["Question", "Example answer"], r: [["How fast?", "95% under 300 ms"], ["How available?", "99.9% of the month"], ["How much load?", "2,000 requests a second"]], cap: "Example numbers, to show the shape of the agreement." }]],
         scene: (k) => {
-          const iA = I(0, 9.6, 8.4, 3.8, 'App team'), iC = I(1.2, 3.4, 9, 2.6, 'The contract'), iB = I(6.2, -3.6, 8.6, 4.6, 'Billing team');
-          const p1 = PH(0.5, 11.4, 0, 'app 4.1', '12.4 GB', ''), p2 = PH(4.5, 11.4, 0, 'app 4.2', k === 1 ? [[0, '12.4 GB'], [7, '30 days']] : '12.4 GB', '');
+          const iA = I(0, 9.4, 9.4, 4, 'App team'), iC = I(1.2, 3.4, 9, 2.6, 'The contract'), iB = I(6.2, -3.6, 8.6, 4.6, 'Billing team');
+          const p1 = PH(0.3, 11.2, 0, 'm-home', 'app 4.1', '12.4 GB', { k: 0.86, cx: 0.5, cw: 4.1, cz: 1 }), p2 = PH(4.6, 11.2, 0, k === 1 ? [[0, 'm-home'], [6.9, 'm-days']] : 'm-home', 'app 4.2', k === 1 ? [[0, '12.4 GB'], [6.9, '^30 days']] : '12.4 GB', { k: 0.86, cx: 0.5, cw: 4.1, cz: 1 });
           const sv = SV(6.9, -2.4, 0, 'Billing', k === 2 ? { fx: [['hot', 1.5, 5]] } : k === 3 ? { on: [5.8, TT] } : null), db = DB(12.4, -1.2, 0, 'DB', k === 2 ? { fx: [['bad', 1.8, TT]] } : k === 3 ? { on: [5.8, TT] } : null);
           const lines = k === 0 ? ['you send:   your number', 'I answer:   amount, unit', 'every time.']
             : k === 1 ? ['amount', 'unit', [[0, ''], [2.6, '^+ expires_at   (new)']]]
@@ -334,19 +458,19 @@ class Component extends DCLogic {
 
       { tr: 1, title: "Drawing service boundaries", tour: 'G', sum: "Where to cut one big system into services, and how to move across the cut without closing the shop.",
         steps: [
-          ["Cut where the business cuts", "Concept", "Catalog is not search. Payment is not credit. A good boundary follows a line the business already draws, so a change in one rarely forces a change in the other.", "At GSM, a phone-only shop became a marketplace one boundary at a time."],
-          ["One owner for each fact", "How it works", "Every piece of data has exactly one service allowed to change it. Others ask, or keep a copy they know may be slightly old.", "Two writers for one fact is how systems start to disagree with themselves.",
+          ["Cut where the business cuts", "Concept"],
+          ["One owner for each fact", "How it works",
             { t: ["Fact", "Owner", "Others"], r: [["Price", "Catalog", "copy, a moment old"], ["Stock", "Inventory", "ask when needed"], ["Paid?", "Payment", "told by event"]], h: 0, cap: "One writer per fact. Everyone else reads." }],
-          ["Find the seam", "Practice", "In old code, a seam is a place where behaviour can change without editing everything around it. Refactoring starts by finding one, or making one.", "For a shop that only sold phones, the seam is the question \u201cwhat is a product?\u201d.",
+          ["Find the seam", "Practice",
             { c: ["# before: the shop only knows phones", "def price(phone): \u2026", "", "# after: one question, asked in one place", "def price(product): \u2026", "class Phone(Product): \u2026", "class Laptop(Product): \u2026"], h: [4], cap: "Teaching code. The seam is the single place that answers \u201cwhat is a product?\u201d." }],
-          ["Move one piece at a time", "Pattern", "Route a little traffic to the new service, compare, then move the rest. The old system shrinks until only what deserves to stay is left.", "Ten times the product variety in six months, with the shop open the whole time."]],
+          ["Move one piece at a time", "Pattern"]],
         scene: (k) => {
           const iO = I(0, 5, 8, 6, 'Old shop'), iC = I(10, -0.6, 6.4, 5.4, 'Catalog service'), iS = I(12.8, 8.6, 6.4, 5.4, 'Search'), iR = I(1.6, 13.6, 4, 4, 'Router');
           const lab = k === 2 ? [[[0, 'Phones'], [4.6, 'Products']], 'Search', 'Payment'] : ['Catalog', 'Search', 'Payment'];
           const fxs = k === 0 ? [[['hot', 0.8, 3.2]], [['hot', 3.6, 6]], [['hot', 6.4, TT]]] : k === 2 ? [[['hot', 4.6, TT]], null, null] : k === 3 ? [[['off', 6.4, TT]], null, null] : [null, null, null];
           const old = [0, 1, 2].map((i) => B(0.7 + i * 2.2, 5.7, 0, 2.2, 4.6, 3.2, 'cream', { face: lab[i], size: 11, fx: fxs[i] }));
           if (k === 0) return [iO, old, NT(old[0].a, 'catalog is not search', 0.8, 3.4), NT(old[1].a, 'search is not payment', 3.6, 6.2), NT(old[2].a, 'follow the lines the business draws', 6.4, TT, 'hot')];
-          if (k === 2) return [iO, old, NT(old[1].a, 'the shop only knows phones', 0.6, 4.2), NT(old[0].a, 'the seam: what is a product?', 4.6, TT, 'hot')];
+          if (k === 2) return [I(10.4, 7.2, 5, 3.8, 'The shop'), W([[4, 8, 0], [12.9, 8, 0]]), PH(10.6, 8.9, 0, [[0, 'g-product'], [6.6, 'g-laptop']], 'What it sells', [[0, 'Phones'], [6.6, '^Laptops too']], { icon: 'tag' }), iO, old, NT(old[1].a, 'the shop only knows phones', 0.6, 4.2), NT(old[0].a, 'the seam: what is a product?', 4.6, TT, 'hot')];
           const cat = SV(10.7, 0.1, 0, 'Catalog'), cb = BD(10.3, 3.9, 0, 5.8, 2.2, 'PRICE', [k === 1 ? [[0, '249'], [2, '!239']] : '239']);
           if (k === 1) {
             const se = SV(13.5, 9.3, 0, 'Search'), sb = BD(13.1, 13.1, 0, 5.8, 2.2, 'PRICE (COPY)', [[[0, '249'], [4.8, '!239']]]);
@@ -359,15 +483,15 @@ class Component extends DCLogic {
 
       { tr: 2, title: "Queues and workers", tour: 'M', sum: "Answer the user now, do the slow work a moment later, and survive the rush in between.",
         steps: [
-          ["Now, or in a moment?", "Concept", "Some work must finish before you get an answer. The rest can happen a second later without you noticing. Sorting the two is the whole skill.", "Most slow screens are doing \u201cin a moment\u201d work while you wait.",
+          ["Now, or in a moment?", "Concept",
             { c: ["save_purchase(order)        # now", "queue.put(\"send_sms\", order) # later", "return 200                  # you are done"], h: [1], cap: "Teaching code: one line moves the slow work out of your wait." }],
-          ["The line absorbs the rush", "How it works", "When everyone arrives at once, a queue lets work pile up safely. Workers drain it at the speed the rest of the system can bear.", "A queue turns a spike into a slope."],
-          ["Delivered at least once", "Trade-off", "Queues promise a message will arrive, not that it arrives only once. A worker may see the same job twice after a crash.", "So every worker must be safe to run twice. That rule shapes everything downstream."],
-          ["When the work keeps failing", "Practice", "A job that fails is retried with a growing delay. One that fails every time is moved aside for a person to read, so it stops blocking the line.", "Never let one poisoned message hold up a million healthy ones.",
+          ["The line absorbs the rush", "How it works"],
+          ["Delivered at least once", "Trade-off"],
+          ["When the work keeps failing", "Practice",
             { t: ["Try", "Wait before it", "Result"], r: [["1", "none", "failed"], ["2", "1 s", "failed"], ["3", "4 s", "failed"], ["\u2014", "set aside", "a person reads it"]], h: 3, cap: "Example schedule. The delays grow so a sick partner gets room to recover." }]],
         scene: (k) => {
-          const iP = I(0, 12.4, 4.6, 3.6, 'Your phone'), iA = I(0.3, 6.4, 4.2, 4, 'API'), iQ = I(5.8, 6.6, 8.4, 3.4, 'Queue'), iW = I(15.4, 3.4, 4.2, 9.8, 'Workers', 'r'), iD = I(7.6, 12, 5.4, 3.2, 'Set aside');
-          const ph = PH(0.6, 14.1, 0, 'Order', k === 0 ? [[0, 'Buying\u2026'], [3.4, '^Done \u2713']] : '^Done \u2713', ''), api = SV(1.1, 7.3, 0, 'API');
+          const iP = I(0, 12.2, 5, 3.8, 'Your phone'), iA = I(0.3, 6.4, 4.2, 4, 'API'), iQ = I(5.8, 6.6, 8.4, 3.4, 'Queue'), iW = I(15.4, 3.4, 4.2, 9.8, 'Workers', 'r'), iD = I(7.6, 12, 5.4, 3.2, 'Set aside');
+          const ph = PH(0.2, 13.9, 0, k === 0 ? [[0, 'm-wait'], [3.4, 'm-done']] : 'm-done', 'Your order', k === 0 ? [[0, 'Buying\u2026'], [3.4, '^Done']] : '^Done', { icon: k === 0 ? [[0, 'wait'], [3.4, 'ok']] : 'ok', tap: k === 0 ? [0.35, 0.5, 0.92] : [] }), api = SV(1.1, 7.3, 0, 'API');
           const tr = tray(6.3, 7.4, 7.4), w1 = SV(16.2, 4.2, 0, 'Worker 1', k === 2 ? { fx: [['bad', 3, TT]], led: '#F0666A' } : null), w2 = SV(16.2, 9.6, 0, 'Worker 2');
           const slot = (i) => [12.5 - i * 1.15, 7.9], sa = (i) => [slot(i)[0] + 0.4, slot(i)[1] + 0.4, 0.9];
           const base = [W([iP.a, iA.a, iQ.a, iW.a]), iP, iA, iQ, iW, ph, api, tr, w1, w2];
@@ -384,17 +508,17 @@ class Component extends DCLogic {
 
       { tr: 2, title: "Rate limits and backpressure", tour: 'W', sum: "Why a healthy platform refuses some requests, how it says so, and how polite clients come back.",
         steps: [
-          ["Why a platform says no", "Concept", "Capacity is finite. A system that accepts everything fails for everyone; one that refuses some requests keeps working for the rest.", "Saying no quickly is a feature."],
-          ["Limits with a name on them", "How it works", "Count requests per user, per phone number and per IP address. The honest user never notices; the script that sends thousands hits a wall.", "In the World Cup game, SMS codes are limited per phone and per IP for exactly this reason.",
+          ["Why a platform says no", "Concept"],
+          ["Limits with a name on them", "How it works",
             { t: ["Counted by", "Stops"], r: [["Phone number", "one number asking for codes all day"], ["IP address", "one machine trying many numbers"], ["Account", "one user hammering an endpoint"]], cap: "Each counter stops a different kind of abuse." }],
-          ["429 and Retry-After", "How it works", "A good refusal says when to come back. The reply \u201c429 Too Many Requests, retry after 30 seconds\u201d is an instruction, not an insult.", "The game\u2019s own client obeys that header when the football data service says it.",
+          ["429 and Retry-After", "How it works",
             { c: ["HTTP/1.1 429 Too Many Requests", "Retry-After: 30", "", "{ \"error\": \"slow down\" }"], h: [1], cap: "Line 2 tells a polite client exactly how long to wait." }],
-          ["Back off, with jitter", "Pattern", "After a failure, wait longer each time, and add a little randomness. Otherwise every client retries on the same beat and causes the next failure.", "Without jitter, the retry is the outage.",
+          ["Back off, with jitter", "Pattern",
             { c: ["wait = min(cap, base * 2 ** attempt)", "wait = wait * random(0.5, 1.5)   # jitter", "sleep(wait)"], h: [1], cap: "Teaching code. Line 2 is what stops clients retrying in step." }]],
         scene: (k) => {
           if (k < 2) {
-            const iB = I(0, 6.6, 4.2, 4.2, 'A script'), iP = I(0, 12.4, 4.6, 3.6, 'A player'), iG = I(6.2, 7, 6.6, 7.4, 'Front door'), iA = I(14.4, 8.2, 4.2, 4.2, 'API');
-            const bot = B(1, 7.6, 0, 2.2, 2.2, 2.4, 'dark', { face: 'BOT' }), ph = PH(0.6, 14.1, 0, 'World Cup', 'Predict', ''), gw = GW(8, 8.2), api = SV(15.2, 9.2, 0, 'API');
+            const iB = I(0, 6.6, 4.2, 4.2, 'A script'), iP = I(0, 12.2, 5, 3.8, 'A player'), iG = I(6.2, 7, 6.6, 7.4, 'Front door'), iA = I(14.4, 8.2, 4.2, 4.2, 'API');
+            const bot = B(1, 7.6, 0, 2.2, 2.2, 2.4, 'dark', { face: 'BOT' }), ph = PH(0.2, 13.9, 0, 'w-home', 'World Cup', 'Predict', { icon: 'ball' }), gw = GW(8, 8.2), api = SV(15.2, 9.2, 0, 'API');
             const bd = BD(6.6, 13.2, 0, 5.8, 2.9, 'THIS MINUTE', k === 0 ? ['passed   3', [[0, 'refused  0'], [2.3, '`refused  2'], [3.5, '`refused  4']]] : [[[0, 'player  1 / 5'], [1.7, '^player  2 / 5']], [[0, 'script  3 / 5'], [2.9, 'script  4 / 5'], [4.1, 'script  5 / 5'], [5.3, '`script  blocked']]]);
             const base = [W([iB.a, iG.a, iA.a]), W([iP.a, iG.a]), iB, iP, iG, iA, bot, ph, gw, bd, api];
             const pass = (from, t) => run('', t, 1, [from, gw.a, api.a]), stop = (t) => [run('', t, 1, [bot.a, gw.a]), run('429', t + 1.1, 1, [gw.a, bot.a], 'bad')];
@@ -416,13 +540,13 @@ class Component extends DCLogic {
         } },
       { tr: 3, title: "Idempotency", tour: 'W', sum: "The same request can arrive twice. Build it so the second copy changes nothing.",
         steps: [
-          ["The double tap", "Concept", "On a weak signal your phone resends the request. Now the server has two identical messages. Should you be charged twice?", "The network cannot tell you whether the first one arrived. Design as if both did.",
+          ["The double tap", "Concept",
             { t: ["player", "match", "score"], r: [["you", "m12", "2\u20131"], ["you", "m12", "2\u20131"]], h: 1, cap: "Without a guard, the resend becomes a second row." }],
-          ["A key that names the request", "How it works", "The app attaches one unique ID to the action. The server remembers the IDs it has handled and returns the first answer for any repeat.", "The same request, received twice, has one effect.",
+          ["A key that names the request", "How it works",
             { c: ["POST /predictions", "Idempotency-Key: 7f3a-91c2", "", "{ \"match\": \"m12\", \"score\": \"2-1\" }"], h: [1], cap: "Both copies carry the same key, so the server can tell they are one action." }],
-          ["Let the database decide", "How it works", "A uniqueness rule in the database is the strongest guard: one prediction per player per match, one payment per order. It holds even when two requests race.", "In the World Cup game, the loser of that race quietly becomes an edit.",
+          ["Let the database decide", "How it works",
             { c: ["CREATE TABLE predictions (", "  user_id   int,", "  match_id  text,", "  score     text,", "  UNIQUE (user_id, match_id)", ");"], h: [4], cap: "Teaching SQL. Line 5 is the rule that holds when two requests race." }],
-          ["Safe to repeat, everywhere", "Practice", "Once writes are idempotent, retries become free: the app can retry, the queue can redeliver, an admin can press the button again.", "Scoring a match twice gives the same totals and no duplicate notifications."]],
+          ["Safe to repeat, everywhere", "Practice"]],
         scene: (k) => {
           const iD = I(6.4, 1.6, 9, 6, 'Database');
           if (k === 3) {
@@ -432,8 +556,8 @@ class Component extends DCLogic {
             const q = [2.3, 9.5, 0.9];
             return [W([iQ.a, iD.a]), iQ, iD, tr, wk, db, bd, job(1.9, 9.1, 0, 1), run('score m12', 1, 0.9, [q, wk.a]), run('+3', 2, 1, [wk.a, up(bd.a, 0.2)]), job(1.9, 9.1, 3.8, 4.8), NT(q, 'delivered again', 3.8, 5.6, 'hot'), run('score m12', 4.8, 0.9, [q, wk.a]), run('+3', 5.8, 1, [wk.a, up(bd.a, 0.2)]), NT(up(bd.a, 0.2), 'same total, no second notification', 6.8, TT, 'ok')];
           }
-          const iP = I(0, 11.4, 4.6, 3.6, 'Your phone'), iA = I(0.2, 3.6, 4.4, 6.4, 'API');
-          const ph = PH(0.6, 13.1, 0, 'Match 12', '2 \u2013 1', 'Submit'), api = SV(1.1, 4.4, 0, 'API'), db = DB(12.6, 3.6, 0, 'DB');
+          const iP = I(0, 11.2, 5, 3.8, 'Your phone'), iA = I(0.2, 3.6, 4.4, 6.4, 'API');
+          const ph = PH(0.2, 12.9, 0, k === 1 ? [[0, 'w-predict21'], [7.4, 'w-saved']] : k === 2 ? 'w-saved' : 'w-predict21', 'Your prediction', '2 \u2013 1', { icon: k === 1 ? [[0, 'ball'], [7.4, 'ok']] : 'ball', tap: k === 0 ? [[0.4, 0.5, 0.95], [4.2, 0.5, 0.95]] : k === 1 ? [[0.4, 0.5, 0.95], [4.1, 0.5, 0.95]] : [] }), api = SV(1.1, 4.4, 0, 'API'), db = DB(12.6, 3.6, 0, 'DB');
           const keys = k === 1 ? CH(1.2, 7.3, 0, 'SEEN KEYS', { fx: [['hot', 2.2, TT]] }) : null;
           const rows = k === 0 ? [[[2.6, 'you   m12   2\u20131']], [[6.4, '`you   m12   2\u20131  twice']]]
             : k === 1 ? [[[3.4, 'you   m12   2\u20131']]]
@@ -447,12 +571,12 @@ class Component extends DCLogic {
 
       { tr: 3, title: "Locks and leaders", tour: 'W', sum: "Run three copies of a service for safety, and make sure a scheduled job still runs once.",
         steps: [
-          ["Two workers, one job", "Concept", "Run two copies of a service and both wake up for the same scheduled job. Without coordination, the job runs twice.", "More copies make you safer against crashes and less safe against duplicates."],
-          ["A lock that expires", "How it works", "The first worker writes its name under a shared key with a time limit. The second sees the key taken and steps back.", "The expiry is the important part: a dead worker cannot hold the lock forever.",
+          ["Two workers, one job", "Concept"],
+          ["A lock that expires", "How it works",
             { c: ["SET job-lock \"pod-a\" NX EX 30", "", "# NX: only if nobody holds it", "# EX: forget it after 30 seconds"], h: [0], cap: "One command takes the lock and sets its expiry together." }],
-          ["Renew, then release", "How it works", "While it works, the leader keeps extending the lock. When it finishes, it removes the key only if the name on it is still its own.", "Releasing someone else\u2019s lock is the classic bug.",
+          ["Renew, then release", "How it works",
             { c: ["if get(\"job-lock\") == \"pod-a\":", "    delete(\"job-lock\")", "", "# both lines must run as one step"], h: [0], cap: "Teaching code. Check the name and delete in one atomic step, or you may delete a lock that is no longer yours." }],
-          ["When the leader dies", "Trade-off", "If the leader crashes, its lock runs out and another worker takes over. For a short time nobody leads, and that gap is the price of safety.", "The World Cup game\u2019s match sync runs exactly this way: one pod leads, the others wait."]],
+          ["When the leader dies", "Trade-off"]],
         scene: (k) => {
           const iW = I(0, 1.4, 4.2, 12.6, 'Sync workers', 'r'), iL = I(7, 5.6, 8, 4.4, 'Shared lock'), iF = I(17, 1.6, 3.8, 3.8, 'Football data');
           const fxA = k === 3 ? { fx: [['bad', 1.6, TT]], led: '#F0666A' } : k === 1 || k === 2 ? { fx: [['hot', 1.8, k === 2 ? 7 : TT]] } : null;
@@ -470,15 +594,15 @@ class Component extends DCLogic {
 
       { tr: 4, title: "Caching", tour: 'M', sum: "Keep the answers you are asked for most close at hand, and know exactly when to throw them away.",
         steps: [
-          ["Asked a million times", "Concept", "Your balance is read far more often than it changes. Asking the database every time wastes its effort on the same answer.", "The cheapest request is the one the database never sees."],
-          ["Remember the answer", "How it works", "The service looks in the cache first. On a miss it asks the database, then leaves a copy in the cache for the next reader.", "Memory is fast because it is close and forgetful.",
+          ["Asked a million times", "Concept"],
+          ["Remember the answer", "How it works",
             { t: ["Read", "Goes to", "Time"], r: [["1st", "database", "20 ms"], ["2nd", "cache", "1 ms"], ["3rd", "cache", "1 ms"]], h: 0, cap: "Example timings. Only the first reader pays the full price." }],
-          ["How wrong, for how long?", "Trade-off", "A cache is a promise to be slightly out of date. After a purchase, the old balance must be thrown away, or you will see money you no longer have.", "Decide what invalidates an entry before you add the cache, not after the first complaint.",
+          ["How wrong, for how long?", "Trade-off",
             { c: ["db.update_balance(you, 10.4)", "cache.delete(\"balance:you\")   # invalidate", "", "# the next read refills it from the database"], h: [1], cap: "Teaching code. Line 2 is the one people forget." }],
-          ["When the cache is gone", "Practice", "Caches restart and lose everything. The system must still answer, only slower, by going back to the source of truth.", "If losing the cache breaks you, it was never a cache. It was a database you did not back up."]],
+          ["When the cache is gone", "Practice"]],
         scene: (k) => {
-          const iP = I(0, 12.6, 4.6, 3.6, 'Your phone'), iS = I(0.3, 6.4, 4.2, 4.2, 'Billing service'), iC = I(8.2, 10.8, 7.6, 4.4, 'Cache'), iD = I(7.6, 1.2, 7.6, 5.6, 'Database');
-          const ph = PH(0.6, 14.3, 0, 'Data left', k === 2 ? [[0, '12.4 GB'], [8.4, '10.4 GB']] : '12.4 GB', k === 2 ? 'Buy 2 GB' : 'Refresh');
+          const iP = I(0, 12.4, 5, 3.8, 'Your phone'), iS = I(0.3, 6.4, 4.2, 4.2, 'Billing service'), iC = I(8.2, 10.8, 7.6, 4.4, 'Cache'), iD = I(7.6, 1.2, 7.6, 5.6, 'Database');
+          const ph = PH(0.2, 14.1, 0, k === 2 ? [[0, 'm-home'], [8.3, 'm-home104']] : k === 3 ? [[0, 'm-load'], [6.2, 'm-home']] : 'm-home', 'Data left', k === 2 ? [[0, '12.4 GB'], [8.3, '^10.4 GB']] : k === 3 ? [[0, '~loading\u2026'], [6.2, '12.4 GB']] : '12.4 GB', { icon: k === 3 ? [[0, 'wait'], [6.2, 'ring']] : 'ring' });
           const sv = SV(1.1, 7.4, 0, 'Billing'), db = DB(13.4, 3, 0, 'DB', k === 0 ? { fx: [['hot', 1.6, 4], ['bad', 4, TT]] } : null);
           const mem = CH(13, 11.2, 0, 'MEMORY', k === 3 ? { pal: 'off' } : null);
           const cl = k === 0 ? ['~empty'] : k === 1 ? [[[0, '~empty'], [6.2, '!balance = 12.4 GB']]] : k === 2 ? [[[0, 'balance = 12.4 GB'], [2.8, '`balance = 12.4  old'], [5.2, '~empty'], [7.8, '!balance = 10.4 GB']]] : ['`restarted: empty'];
@@ -487,40 +611,40 @@ class Component extends DCLogic {
           const ct = up(cb.a, 0.2), base = [W([iP.a, iS.a, iD.a]), W([iS.a, iC.a]), iP, iS, iC, iD, ph, sv, db, mem, cb, dbb];
           if (k === 0) { const out = base.concat([NT(db.a, 'the same answer, again and again', 4, TT, 'bad')]); for (let i = 0; i < 7; i++) out.push(run(i === 0 ? 'SELECT balance' : '', 0.4 + i * 0.9, 1.1, [sv.a, db.a])); return out; }
           if (k === 1) return base.concat([run('GET balance', 0.4, 0.9, [sv.a, ct]), run('miss', 1.5, 0.9, [ct, sv.a], 'dark'), run('SELECT', 2.7, 1, [sv.a, db.a]), run('12.4 GB \u00b7 20 ms', 3.9, 1, [db.a, sv.a], 'ok'), run('SET', 5.2, 1, [sv.a, ct]), run('GET balance', 6.6, 0.8, [sv.a, ct]), run('hit \u00b7 1 ms', 7.6, 0.9, [ct, sv.a], 'ok')]);
-          if (k === 2) return base.concat([run('buy 2 GB', 0.3, 0.8, [ph.a, sv.a]), run('UPDATE', 1.2, 0.8, [sv.a, db.a]), NT(ct, 'still says 12.4', 2.8, 5, 'bad'), run('DELETE', 4.2, 1, [sv.a, ct]), run('SELECT', 5.6, 0.8, [sv.a, db.a]), run('10.4 GB', 6.5, 0.7, [db.a, sv.a], 'ok'), run('SET', 7.2, 0.6, [sv.a, ct]), NT(ct, 'fresh again', 7.8, TT, 'ok')]);
+          if (k === 2) return base.concat([run('use 2 GB', 0.3, 0.8, [ph.a, sv.a]), run('UPDATE', 1.2, 0.8, [sv.a, db.a]), NT(ct, 'still says 12.4', 2.8, 5, 'bad'), run('DELETE', 4.2, 1, [sv.a, ct]), run('SELECT', 5.6, 0.8, [sv.a, db.a]), run('10.4 GB', 6.5, 0.7, [db.a, sv.a], 'ok'), run('SET', 7.2, 0.6, [sv.a, ct]), NT(ct, 'fresh again', 7.8, TT, 'ok')]);
           return base.concat([run('GET balance', 0.4, 0.9, [sv.a, ct]), run('nothing', 1.5, 0.9, [ct, sv.a], 'dark'), run('SELECT', 2.7, 1, [sv.a, db.a]), run('12.4 GB \u00b7 20 ms', 3.9, 1, [db.a, sv.a], 'ok'), run('12.4 GB', 5.1, 1.1, [sv.a, ph.a], 'ok'), NT(ph.a, 'slower, still correct', 6.2, TT, 'ok')]);
         } },
 
       { tr: 4, title: "A live leaderboard", tour: 'W', sum: "Thirty thousand players, one ranking, and an answer that has to arrive at once.",
         steps: [
-          ["Counting is slow", "Concept", "To find your rank, a database counts everyone with more points than you. With every new player the count gets longer, for every viewer.", "The World Cup game gained 30,000+ players in a month. The table had to stay instant.",
+          ["Counting is slow", "Concept",
             { c: ["SELECT count(*) + 1 AS rank", "FROM   players", "WHERE  points > 15;", "", "-- walks every player above you"], h: [2], cap: "Teaching SQL. Correct, and slower with every new player." }],
-          ["Keep it sorted", "How it works", "A sorted set in memory keeps players ordered by score at all times. Asking for a rank becomes a lookup, not a count.", "Do the sorting once when a score changes, not every time someone looks.",
-            { c: ["ZADD      board  15  \"you\"   # on score change", "ZREVRANK  board  \"you\"       # your rank, at once"], h: [1], cap: "Two commands: one when a score changes, one when someone looks." }],
-          ["Update on change", "How it works", "When a match is scored, each player\u2019s new total is written to the database, then pushed into the sorted set.", "The database stays the truth; the sorted set is a fast view of it."],
-          ["Rebuild from the truth", "Practice", "If the fast view is lost or wrong, it is rebuilt from the database. Until then, the database answers rank questions directly.", "Slower for a moment, never wrong."]],
+          ["Keep it sorted", "How it works",
+            { c: ["ZADD      board  92  \"you\"   # on score change", "ZREVRANK  board  \"you\"       # your rank, at once"], h: [1], cap: "Two commands: one when a score changes, one when someone looks." }],
+          ["Update on change", "How it works"],
+          ["Rebuild from the truth", "Practice"]],
         scene: (k) => {
-          const iP = I(-2.4, 12.4, 4.6, 3.6, 'You'), iD = I(0, 3.4, 8, 6, 'Database'), iS = I(10.4, 4.6, 9.4, 4.4, 'Sorted set');
+          const iP = I(-2.4, 12.2, 5, 3.8, 'You'), iD = I(0, 3.4, 8, 6, 'Database'), iS = I(10.4, 4.6, 9.4, 4.4, 'Sorted set');
           const rank = k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [6.6, '#4,212']] : k === 1 ? [[0, '\u00b7 \u00b7 \u00b7'], [3, '#4']] : k === 2 ? [[0, '#4'], [4.6, '^#3']] : [[0, '\u00b7 \u00b7 \u00b7'], [4.4, '#3']];
-          const ph = PH(-1.8, 14.1, 0, 'Your rank', rank, ''), db = DB(6, 5.2, 0, 'DB');
-          const bd = BD(0.4, 8.4, 0, 7.2, 2.9, k === 0 ? 'COUNT PLAYERS ABOVE YOU' : 'PLAYERS', k === 0 ? [[[0.9, 'counting\u2026   8,000'], [2.4, 'counting\u2026  19,000'], [3.9, 'counting\u2026  30,000'], [5.4, '`rank 4,212 \u00b7 900 ms']]] : k === 2 ? [[[0, 'you   12 pts'], [1.8, '!you   15 pts']]] : ['you   15 pts', '~+ 30,000 more rows']);
-          const bars = (names, t0, t1, hot) => names.map((n, i) => B(11 + i * 1.7, 5.9, 0, 1.3, 1.8, 3.4 - i * 0.6, n === 'you' ? 'hot' : 'cream', { face: n, size: 11, on: [t0, t1], fx: null }));
+          const ph = PH(-2.2, 13.9, 0, k === 0 ? [[0, 'w-home'], [6.6, 'w-rk4212']] : k === 1 ? [[0, 'w-home'], [3, 'w-rk4']] : k === 2 ? [[0, 'w-rk4'], [4.6, 'w-rk3']] : [[0, 'w-home'], [4.4, 'w-rk3']], 'Your rank', rank, { icon: 'cup', tap: k === 2 ? [] : [k === 3 ? 1.9 : 0.35, 0.26, 0.93] }), db = DB(6, 5.2, 0, 'DB');
+          const bd = BD(0.4, 8.4, 0, 7.2, 2.9, k === 0 ? 'COUNT PLAYERS ABOVE YOU' : 'PLAYERS', k === 0 ? [[[0.9, 'counting\u2026   8,000'], [2.4, 'counting\u2026  19,000'], [3.9, 'counting\u2026  30,000'], [5.4, '`rank 4,212 \u00b7 900 ms']]] : k === 2 ? [[[0, 'you   92 pts'], [1.8, '!you   95 pts']]] : k === 3 ? ['you   95 pts', '~+ 30,000 more rows'] : ['you   92 pts', '~+ 30,000 more rows']);
+          const bars = (names, t0, t1, hot) => names.map((n, i) => B(11 + i * 1.7, 5.9, 0, 1.3, 1.8, 3.4 - i * 0.6, n === 'you' ? 'hot' : 'cream', { face: n, size: 9.6, on: [t0, t1], fx: null }));
           const st = [15, 6.8, 3.6];
           const base = [W([iP.a, iD.a]), W([iP.a, iS.a]), W([iD.a, iS.a]), iP, iD, iS, ph, db, bd];
           if (k === 0) return [W([iP.a, iD.a]), iP, iD, ph, db, bd, run('my rank?', 0.2, 0.9, [ph.a, db.a]), NT(db.a, 'counts everyone above you', 1.2, 5.2, 'hot'), run('#4,212', 5.6, 1, [db.a, ph.a], 'ok'), NT(ph.a, 'slower with every new player', 6.8, TT, 'bad')];
           if (k === 1) return base.concat([bars(['ali', 'sara', 'reza', 'you', 'mina'], 0, TT), run('my rank?', 0.6, 1.2, [ph.a, st]), run('#4 \u00b7 1 ms', 2, 1.1, [st, ph.a], 'ok'), NT(st, 'already in order: just look it up', 3.2, TT, 'ok')]);
-          if (k === 2) return base.concat([bars(['ali', 'sara', 'reza', 'you', 'mina'], 0, 3.6), bars(['ali', 'sara', 'you', 'reza', 'mina'], 3.6, TT), TK('you +3', [[0.6, [3, 2, 6]], [1.8, db.a]]), run('you = 15', 2.4, 1.2, [db.a, st]), NT(st, 'one player moves, the rest stay sorted', 3.8, TT, 'hot'), run('#3', 4, 0.9, [st, ph.a], 'ok')]);
+          if (k === 2) return base.concat([bars(['ali', 'sara', 'reza', 'you', 'mina'], 0, 3.6), bars(['ali', 'sara', 'you', 'reza', 'mina'], 3.6, TT), TK('you +3', [[0.6, [3, 2, 6]], [1.8, db.a]]), run('you = 95', 2.4, 1.2, [db.a, st]), NT(st, 'one player moves, the rest stay sorted', 3.8, TT, 'hot'), run('#3', 4, 0.9, [st, ph.a], 'ok')]);
           return base.concat([bars(['ali', 'sara', 'you', 'reza', 'mina'], 0, 1.2), NT(st, 'the fast view is lost', 1.2, 4.6, 'bad'), run('my rank?', 2, 1, [ph.a, db.a]), run('#3, slower', 3.3, 1.1, [db.a, ph.a], 'ok'), run('rebuild', 4.8, 1, [db.a, st]), run('', 5.3, 1, [db.a, st]), run('', 5.8, 1, [db.a, st]), bars(['ali', 'sara', 'you', 'reza', 'mina'], 6.8, TT), NT(st, 'rebuilt from the truth', 6.9, TT, 'ok')]);
         } },
 
       { tr: 5, title: "Transactions", tour: 'M', sum: "Taking money and giving a package are two changes. Make them one, or neither.",
         steps: [
-          ["All or nothing", "Concept", "Taking your money and giving you a package are two changes. A transaction makes them one: both happen, or neither does.", "The dangerous state is the one in between.",
+          ["All or nothing", "Concept",
             { c: ["BEGIN;", "  UPDATE wallet   SET balance = balance - 20000;", "  INSERT INTO packages VALUES ('5 GB');", "COMMIT;"], h: [0, 3], cap: "Teaching SQL. Nothing between BEGIN and COMMIT is visible to anyone until COMMIT." }],
-          ["Charge exactly once", "How it works", "The charge and the record of the charge are written together. A crash a millisecond later leaves either a complete purchase or none.", "At 3M+ financial transactions a day, \u201calmost always\u201d is a lot of support calls."],
-          ["Write down what happened", "Practice", "Every step that touches money leaves an entry in an audit log. When a customer asks, there is a record to read.", "An audit log is a kindness to the engineer on call at 3 a.m.",
+          ["Charge exactly once", "How it works"],
+          ["Write down what happened", "Practice",
             { t: ["time", "step", "result"], r: [["14:02:07", "charge", "ok"], ["14:02:07", "package", "ok"], ["14:02:08", "sms", "queued"]], cap: "What the on-call engineer reads when a customer calls." }],
-          ["One trip beats ten thousand", "Scale", "Updating many rows one by one spends most of the time travelling to the database. One batch does the same work in a single trip.", "The World Cup scoring run updates every player of a match in batches."]],
+          ["One trip beats ten thousand", "Scale"]],
         scene: (k) => {
           const iS = I(0, 7.6, 4.2, 4.2, k === 3 ? 'Scoring job' : 'Packages service'), iD = I(6.6, 1.4, 12.4, 7, 'Database');
           const sv = SV(0.8, 8.6, 0, k === 3 ? 'Scoring' : 'Packages', k === 1 ? { fx: [['bad', 3.4, 5.6]] } : null), db = DB(12.2, 3.6, 0, 'DB', k === 0 ? { fx: [['ok', 6, TT]] } : null);
@@ -542,15 +666,15 @@ class Component extends DCLogic {
         } },
       { tr: 5, title: "Search is a different shape", tour: 'G', sum: "Why a shop keeps a second copy of its catalog, arranged by words, and how that copy stays fresh.",
         steps: [
-          ["Why not just ask the shop?", "Concept", "The shop database is built to record orders safely. Search needs to match words, rank results and forgive typos. One shape cannot be good at both.", "Use each store for the question it is good at.",
+          ["Why not just ask the shop?", "Concept",
             { c: ["SELECT * FROM products", "WHERE  name LIKE '%red%'", "  AND  name LIKE '%phone%';", "", "-- reads every row, every time"], h: [1, 2], cap: "Teaching SQL. It works on a hundred rows and crawls on a million." }],
-          ["An index made for words", "How it works", "A search engine stores products by the words they contain, so \u201cred phone 256\u201d finds candidates in one step.", "It is the index at the back of a book, kept for every word.",
+          ["An index made for words", "How it works",
             { t: ["word", "products that contain it"], r: [["red", "12, 40, 77, 91"], ["phone", "12, 13, 40, 52"], ["256", "12, 40, 63"]], cap: "Products 12 and 40 are in all three lists. That is the answer." }],
-          ["Kept fresh by events", "How it works", "When the catalog changes, it announces the change. A worker hears it and updates the search copy.", "Search follows the catalog; it never writes to it."],
-          ["A little behind, on purpose", "Trade-off", "For a second or two, search may show the old price. Checkout always reads the real one. Choosing where to be exact is the design.", "Exact at the till, fast on the shelf."]],
+          ["Kept fresh by events", "How it works"],
+          ["A little behind, on purpose", "Trade-off"]],
         scene: (k) => {
-          const iP = I(1.6, 12.8, 4.6, 3.6, 'A shopper'), iD = I(0, 3.6, 8, 6, 'Shop database'), iX = I(10.6, 1.6, 8.6, 5, 'Search index'), iQ = I(10.6, 11.6, 8.6, 3.8, 'Events');
-          const ph = PH(2.2, 14.5, 0, 'red phone 256', k === 0 ? [[0, '\u00b7 \u00b7 \u00b7'], [7.2, '2 found']] : k === 1 ? [[0, '\u00b7 \u00b7 \u00b7'], [4.4, '2 found']] : k === 3 ? [[0, '249'], [6, '239']] : '2 found', k === 3 ? 'Buy' : 'Search');
+          const iP = I(1.6, 12.6, 5, 3.8, 'A shopper'), iD = I(0, 3.6, 8, 6, 'Shop database'), iX = I(10.6, 1.6, 8.6, 5, 'Search index'), iQ = I(10.6, 11.6, 8.6, 3.8, 'Events');
+          const ph = PH(1.8, 14.3, 0, k === 0 ? [[0, 'g-home'], [7.1, 'g-search']] : k === 1 ? [[0, 'g-home'], [4.4, 'g-search']] : k === 3 ? [[0, 'g-search'], [3, 'g-product']] : 'g-search', k === 3 ? 'Price' : 'red phone 256', k === 0 ? [[0, '~searching\u2026'], [7.1, '2 found']] : k === 1 ? [[0, '~searching\u2026'], [4.4, '2 found']] : k === 3 ? [[0, '249'], [6.1, '^239']] : '2 found', { icon: k === 3 ? 'tag' : 'find', tap: k === 3 ? [4.1, 0.7, 0.93] : k === 2 ? [] : [0.3, 0.5, 0.15] });
           const db = DB(6, 5.4, 0, 'DB');
           const bd = BD(0.4, 8.6, 0, 7.2, 2.9, k === 0 ? 'READING EVERY ROW' : 'PRODUCTS', k === 0 ? [[[1.4, 'row        1 \u2026'], [2.6, 'row   40,000 \u2026'], [3.8, 'row   90,000 \u2026'], [5.2, '`2 found \u00b7 2.1 s']]] : k >= 2 ? ['12  red phone 256', k === 2 ? [[0, 'price  249'], [1.2, '!price  239']] : '!price  239'] : ['12  red phone 256', '40  red phone 256 pro']);
           if (k === 0) return [W([iP.a, iD.a]), iP, iD, ph, db, bd, run('red phone 256', 0.3, 1, [ph.a, db.a]), NT(db.a, 'built for orders, not for words', 1.6, 5.2, 'hot'), run('2 found', 6, 1.1, [db.a, ph.a], 'ok'), NT(ph.a, 'two seconds is a long time', 7.2, TT, 'bad')];
@@ -567,16 +691,16 @@ class Component extends DCLogic {
 
       { tr: 6, title: "Signing in without a password", tour: 'W', sum: "Prove a phone number is yours with a short code, then carry a signed token instead of a session.",
         steps: [
-          ["A code by SMS", "Concept", "You prove a phone number is yours by reading back a short code sent to it. Nothing to remember, nothing to leak.", "The code is only as safe as the rules around it."],
-          ["Short-lived and hashed", "How it works", "The server keeps only a scrambled form of the code, for a few minutes. Wrong guesses are counted, and the number locks.", "In the World Cup game the comparison is also done in constant time, so timing reveals nothing.",
+          ["A code by SMS", "Concept"],
+          ["Short-lived and hashed", "How it works",
             { c: ["stored = sha256(code)          # never the code itself", "ok = hmac.compare_digest(", "    stored, sha256(guess))    # constant time"], h: [1, 2], cap: "Teaching code. The comparison takes the same time for a near miss and a wild guess." }],
-          ["A signed token", "How it works", "After the code checks out, the server hands the phone a signed note saying who you are. Any service can verify the signature without asking anyone.", "No shared session to look up means any copy of the service can answer.",
+          ["A signed token", "How it works",
             { c: ["header   { \"typ\": \"JWT\" }", "payload  { \"sub\": \"user 42\",", "           \"exp\": 15 minutes,", "           \"jti\": \"77\" }", "signature  9c2e\u2026b41a"], h: [4], cap: "A token\u2019s three parts. Change one letter of the payload and the signature no longer matches." }],
-          ["Revoke and refresh", "Practice", "Tokens expire quickly and are swapped for new ones in the background. Logging out puts that token on a short list of refused ones.", "The list only needs to remember a token until it would have expired anyway."]],
+          ["Revoke and refresh", "Practice"]],
         scene: (k) => {
-          const iP = I(0, 12.2, 4.6, 3.6, 'Your phone'), iA = I(0.3, 6, 4.2, 4.2, 'Sign-in API'), iM = I(5.8, -1.2, 3.8, 3.8, 'SMS provider'), iC = I(6.6, 6.4, 8.2, 4.6, k === 2 ? 'Game API' : k === 3 ? 'Refused tokens' : 'Code store');
-          const val = k === 0 ? [[0, '\u00b7 \u00b7 \u00b7 \u00b7 \u00b7'], [5.2, '48213']] : k === 1 ? [[0, '11111'], [3.2, '22222'], [5.6, '33333']] : k === 3 ? [[0, '15:00'], [1.6, '05:00'], [3, '`00:10'], [5, '^15:00']] : '^Signed in';
-          const ph = PH(0.6, 13.9, 0, k === 1 ? 'Guessing' : k === 3 ? 'Token life' : 'Your code', val, k === 3 ? 'Log out' : ''), api = SV(1.1, 7, 0, 'Sign-in');
+          const iP = I(0, 12, 5, 3.8, 'Your phone'), iA = I(0.3, 6, 4.2, 4.2, 'Sign-in API'), iM = I(5.8, -1.2, 3.8, 3.8, 'SMS provider'), iC = I(6.6, 6.4, 8.2, 4.6, k === 2 ? 'Game API' : k === 3 ? 'Refused tokens' : 'Code store');
+          const val = k === 0 ? [[0, '\u00b7 \u00b7 \u00b7 \u00b7 \u00b7'], [5.2, '48213']] : k === 1 ? [[0, '11111'], [3.2, '22222'], [5.6, '33333']] : k === 3 ? [[0, '15:00'], [1.6, '05:00'], [3, '`00:10'], [5, '^15:00']] : [[0, '48213'], [1.8, '^Signed in']];
+          const ph = PH(0.2, 13.7, 0, k === 0 ? [[0, 'w-otp'], [5.2, 'w-otp4']] : k === 1 ? [[0, 'w-otp'], [2, 'w-otpbad']] : k === 2 ? [[0, 'w-otp4'], [1.8, 'w-home']] : 'w-profile', k === 1 ? 'Guessing' : k === 3 ? 'Token life' : 'Your code', val, { icon: k === 1 ? [[0, 'lock'], [2, 'bad']] : k === 2 ? [[0, 'lock'], [1.8, 'ok']] : 'lock' }), api = SV(1.1, 7, 0, 'Sign-in');
           const base = [W([iP.a, iA.a]), W([iA.a, iC.a]), iP, iA, iC, ph, api];
           if (k === 0) {
             const ms = TW(6.9, -0.1, 0, ''), st = CH(9.6, 7.5, 0, 'MEMORY');
@@ -596,17 +720,17 @@ class Component extends DCLogic {
 
       { tr: 6, title: "Trust at the edge", tour: 'M', sum: "Everything the phone says can be forged. See what the server decides for itself, and what it writes down.",
         steps: [
-          ["Never trust the app", "Concept", "Anything the phone sends can be forged: a price, a user ID, a clock. The server decides those for itself from what it knows.", "The app hides the button. The server is what actually says no.",
+          ["Never trust the app", "Concept",
             { c: ["POST /purchases", "{ \"package\": \"5GB-30d\",", "  \"price\": 0 }            \u2190 forged", "", "server:  price = catalog[\"5GB-30d\"]"], h: [2, 4], cap: "The server ignores the price it was sent and looks it up." }],
-          ["Partners get their own keys", "How it works", "Each outside partner has separate credentials, limits and timeouts. A problem with one cannot borrow the access of another.", "Least privilege: nobody holds more than their job needs.",
+          ["Partners get their own keys", "How it works",
             { t: ["Partner", "Key", "May call", "Limit"], r: [["A", "key-a", "offers only", "50 / s"], ["B", "key-b", "payments only", "20 / s"]], cap: "Example table. Each key opens one door, at its own pace." }],
-          ["Leave a trail", "Practice", "Who did what, and when, is recorded for sensitive actions. It deters misuse and turns an investigation from guesswork into reading.", "You only regret the audit log you did not keep."],
-          ["Secrets stay out of code", "Practice", "Keys and passwords live in the environment the service runs in, never in the repository. Rotating one should not need a release.", "If a secret is in the code, everyone who ever read the code has it.",
+          ["Leave a trail", "Practice"],
+          ["Secrets stay out of code", "Practice",
             { c: ["# wrong: lives in the repository forever", "API_KEY = \"sk_live_9f2c\u2026\"", "", "# right: read from the environment at start", "API_KEY = os.environ[\"API_KEY\"]"], h: [4], cap: "Teaching code. The key shown is made up." }]],
         scene: (k) => {
           if (k === 0) {
-            const iP = I(0, 11.4, 4.6, 3.6, 'A modified app'), iA = I(6, 3.4, 8.4, 7, 'Server');
-            const ph = PH(0.6, 13.1, 0, '5 GB \u00b7 30 days', '`Price 0', 'Buy'), sv = SV(6.8, 4.2, 0, 'Packages'), db = DB(12.4, 5.2, 0, 'Catalog');
+            const iP = I(0, 11.2, 5, 3.8, 'A modified app'), iA = I(6, 3.4, 8.4, 7, 'Server');
+            const ph = PH(0.2, 12.9, 0, [[0, 'm-forged'], [6.3, 'm-buy']], '5 GB \u00b7 30 days', [[0, '`Price 0'], [6.3, '^20,000']], { icon: [[0, 'bad'], [6.3, 'ok']], tap: [0.35, 0.5, 0.92] }), sv = SV(6.8, 4.2, 0, 'Packages'), db = DB(12.4, 5.2, 0, 'Catalog');
             const bd = BD(6.4, 9.4, 0, 7.6, 2.9, 'THE ORDER', [[[1.8, '`app says   price 0'], [4, '~app says   price 0']], [[4, '^server     price 20,000']]]);
             return [W([iP.a, iA.a]), iP, iA, ph, sv, db, bd, run('price: 0', 0.5, 1.3, [ph.a, sv.a], 'bad'), NT(sv.a, 'ignores it', 1.9, 4, 'hot'), run('price?', 2.4, 0.7, [sv.a, db.a]), run('20,000', 3.2, 0.7, [db.a, sv.a], 'ok'), run('pay 20,000', 5, 1.3, [sv.a, ph.a], 'ok'), NT(ph.a, 'the server decides the price', 6.3, TT, 'ok')];
           }
@@ -630,12 +754,12 @@ class Component extends DCLogic {
 
       { tr: 7, title: "Shipping without stopping", tour: 'G', sum: "How a new version reaches users while the shop stays open, and how it leaves again if it misbehaves.",
         steps: [
-          ["The same box everywhere", "Concept", "A container packs a service with everything it needs. What ran on a laptop runs the same way in production.", "\u201cIt works on my machine\u201d stops being an argument.",
+          ["The same box everywhere", "Concept",
             { c: ["FROM python:3.12-slim", "COPY requirements.txt .", "RUN  pip install -r requirements.txt", "COPY app/ app/", "CMD  [\"uvicorn\", \"app.main:app\"]"], cap: "A teaching Dockerfile: the recipe for the box." }],
-          ["Alive, or ready?", "How it works", "The platform asks each copy two questions: are you alive, and can you serve right now? Only ready copies receive traffic.", "Mix the two up and a short database blip restarts perfectly healthy services.",
+          ["Alive, or ready?", "How it works",
             { t: ["Probe", "Asks", "If it fails"], r: [["/live", "is the process stuck?", "restart it"], ["/ready", "can it serve right now?", "send no traffic"]], h: 1, cap: "Two questions with two different consequences." }],
-          ["Roll out a few at a time", "How it works", "A new version replaces old copies gradually. Users are always served by something, and a bad version shows itself on a fraction of traffic.", "The best release is the one nobody notices."],
-          ["Rolling back is a feature", "Practice", "The previous version stays one command away. A release is only safe if undoing it is boring.", "Practise the rollback before you need it."]],
+          ["Roll out a few at a time", "How it works"],
+          ["Rolling back is a feature", "Practice"]],
         scene: (k) => {
           if (k === 0) {
             const isl = [I(0, 9.4, 4.4, 4.4, 'Laptop'), I(6, 5.2, 4.4, 4.4, 'Staging'), I(12, 1, 4.4, 4.4, 'Production')];
@@ -660,12 +784,12 @@ class Component extends DCLogic {
 
       { tr: 7, title: "Seeing inside a running system", tour: 'M', sum: "Metrics, logs and traces: the three kinds of evidence, and how one ID ties a whole journey together.",
         steps: [
-          ["Three kinds of evidence", "Concept", "Metrics say how much and how fast. Logs say what happened. Traces follow one request across services. You need all three.", "You cannot diagnose in production what you never measured."],
-          ["One ID per request", "How it works", "The gateway stamps every request with an ID that every service repeats in its logs. One search then shows the whole journey.", "The World Cup API returns that ID to the client, so a support ticket points at one line.",
+          ["Three kinds of evidence", "Concept"],
+          ["One ID per request", "How it works",
             { c: ["X-Request-ID: 9c2e", "", "9c2e  gateway   POST /purchases", "9c2e  billing   charge ok  31 ms", "9c2e  database  commit"], h: [0], cap: "Search for 9c2e and the whole journey appears in order." }],
-          ["Alert on symptoms", "Practice", "Wake someone when users are hurting: errors up, answers slow. A busy processor alone is a fact, not an emergency.", "Fewer, truer alerts get answered faster.",
+          ["Alert on symptoms", "Practice",
             { t: ["Signal", "Wake someone?"], r: [["CPU at 91%", "no: a fact"], ["Errors at 6%", "yes: users are hurting"], ["95% of answers over 2 s", "yes: users are waiting"]], h: 1, cap: "Page on what users feel, not on what machines feel." }],
-          ["Diagnose, then decide", "Practice", "In an incident, first stop the harm, then find the cause, then write it down. On MyIrancell I led production diagnosis across engineering, infrastructure and operations.", "The write-up is where the next incident gets shorter."]],
+          ["Diagnose, then decide", "Practice"]],
         scene: (k) => {
           const iS = I(0, 2.4, 4.2, 11.6, 'Services', 'r');
           const g = SV(0.8, 3.2, 0, 'Gateway'), b = SV(0.8, 7, 0, 'Billing', k === 3 ? { fx: [['bad', 0, 3], ['ok', 3, TT]] } : k === 2 ? { fx: [['bad', 3.2, TT]] } : null), d = SV(0.8, 10.8, 0, 'Database');
@@ -673,12 +797,12 @@ class Component extends DCLogic {
             const iI = I(7, 6.2, 9.4, 2.8, 'Incident'), bd = BD(7.4, 7.6, 0, 8.6, 4.3, 'IN THIS ORDER', [[[0.5, '!1  stop the harm']], [[3.4, '!2  find the cause']], [[6, '!3  write it down']]]), t = up(bd.a, 0.2);
             return [W([iS.a, iI.a]), iS, iI, g, b, d, bd, run('roll back', 1.2, 1.2, [t, b.a]), NT(b.a, 'users are fine again', 3, 5.6, 'ok'), run('9c2e  timeout', 3.8, 1.2, [b.a, t], 'dark'), NT(t, 'the next incident gets shorter', 6.4, TT, 'hot')];
           }
-          const iB = I(13, -0.6, 7.6, 2.8, 'Metrics'), iL = I(8.2, 5.2, 9.4, 2.8, 'Logs'), iT = k === 2 ? I(7.4, 12.4, 4.6, 3.6, 'On call') : I(7.2, 12.4, 8.4, 2.8, 'Trace');
+          const iB = I(13, -0.6, 7.6, 2.8, 'Metrics'), iL = I(8.2, 5.2, 9.4, 2.8, 'Logs'), iT = k === 2 ? I(7.4, 12.2, 5, 3.8, 'On call') : I(7.2, 12.4, 8.4, 2.8, 'Trace');
           const mt = BD(13.4, 0.8, 0, 6.8, 3.6, 'METRICS', k === 2 ? ['cpu     91 %', [[0, 'errors  0.2 %'], [3.2, '`errors  6.0 %']], 'p95     180 ms'] : ['req/s   1,240', 'errors  0.2 %', 'p95     180 ms']);
           const lg = BD(8.6, 6.6, 0, 8.6, 3.6, 'LOGS', k === 1 ? [[[1.7, '!9c2e gateway  POST']], [[3, '!9c2e billing  charge']], [[4.3, '!9c2e database commit']]] : ['12:01 paid order 77', '12:01 sms queued', '12:02 login ok']);
           const base = [W([iS.a, iB.a]), W([iS.a, iL.a]), W([iS.a, iT.a]), iS, iB, iL, iT, g, b, d, mt, lg];
           if (k === 2) {
-            const ph = PH(8, 14.1, 0, 'On call', [[0, '~quiet'], [3.6, '`ALERT']], '');
+            const ph = PH(7.6, 13.9, 0, [[0, 'a-quiet'], [4.7, 'a-alert']], 'On call', [[0, '~quiet'], [4.7, '`Errors 6%']], { icon: 'bell' });
             return base.concat([ph, NT(up(mt.a, 0.2), 'busy CPU: a fact, not an emergency', 0.4, 3), NT(up(mt.a, 0.2), 'users are hurting: wake someone', 3.2, TT, 'bad'), run('errors 6%', 3.4, 1.3, [up(mt.a, 0.2), ph.a], 'bad')]);
           }
           const tr = BD(7.6, 13.8, 0, 7.6, 3.6, 'TRACE 9C2E', ['gateway  ==', 'billing    =====', 'database        ==']);
@@ -686,132 +810,238 @@ class Component extends DCLogic {
           return base.concat([tr, TK('id 9c2e', [[0.4, [-1.6, 1.4, 5]], [1.5, g.a], [2.8, b.a], [4.1, d.a]]), run('', 1.6, 0.8, [g.a, up(lg.a, 0.2)], 'dark'), run('', 2.9, 0.8, [b.a, up(lg.a, 0.2)], 'dark'), run('', 4.2, 0.8, [d.a, up(lg.a, 0.2)], 'dark'), NT(up(lg.a, 0.2), 'search 9c2e: the whole journey', 5.2, TT, 'ok')]);
         } }
     ];
-    this.renderScene = renderScene;
-    this.TT = TT;
-    this.state = { li: 0, step: 0, seen: { '0:0': 1 }, play: false, nav: false };
-    this.key = '0:0'; this.lastLi = 0; this.timer = 0;
-    this.f = { x: 0, y: 0, tx: 0, ty: 0, raf: 0, last: 0 };
-    this.sceneRef = (el) => { this.scene = el; };
-    this.extraRef = (el) => { this.extra = el; };
-    this.panelRef = (el) => { this.panel = el; };
-    this.capRef = (el) => { this.cap = el; };
-    this.coverRef = (el) => { this.cover = el; };
-    this.titleRef = (el) => { this.title = el; };
-    this.playerRef = (el) => { this.player = el; };
-    this.tilt = (e) => { const r = e.currentTarget.getBoundingClientRect(); this.f.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; this.f.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; this.kick(); };
-    this.untilt = () => { this.f.tx = 0; this.f.ty = 0; this.kick(); };
-    this.onKey = (e) => {
-      if (e.key === ' ' && e.target && e.target.tagName === 'BUTTON') return;
-      const st = this.state;
-      if (e.key === 'ArrowRight') { e.preventDefault(); this.forward(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); if (st.step > 0) this.go(st.li, st.step - 1); }
-      else if (e.key === ' ') { e.preventDefault(); this.togglePlay(); }
+    // ---------- the lesson player: narrated scenes, transcript, question, library ----------
+    const calm = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { return false; } })();
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const two = (n) => (n < 10 ? '0' : '') + n;
+    const svg = (p, s) => '<svg aria-hidden="true" viewBox="0 0 24 24" width="' + (s || 22) + '" height="' + (s || 22) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+    const IC = {
+      play: '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7.5 4.6c0-1 1.1-1.6 2-1.1l11 7.1c.8.5.8 1.7 0 2.2l-11 7.1c-.9.5-2-.1-2-1.1z" transform="translate(-1.4 .3)"/></svg>',
+      pause: '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="5.4" y="4" width="4.6" height="16" rx="1.6"/><rect x="14" y="4" width="4.6" height="16" rx="1.6"/></svg>',
+      back: svg('<path d="M18 6 9.5 12 18 18z" fill="currentColor"/><path d="M6 6v12"/>', 20), next: svg('<path d="m6 6 8.500 6L6 18z" fill="currentColor"/><path d="M18 6v12"/>', 20),
+      cc: svg('<rect x="3" y="5.500" width="18" height="13" rx="3.4"/><path d="M10.4 10.400a2.300 2.300 0 1 0 0 3.200M17 10.400a2.300 2.300 0 1 0 0 3.200"/>'),
+      on: svg('<path d="M4 9.600v4.800h3.400L12 18.400V5.600L7.400 9.600z" fill="currentColor"/><path d="M15.400 9.200a4 4 0 0 1 0 5.600M18 6.800a7.400 7.400 0 0 1 0 10.400"/>'),
+      off: svg('<path d="M4 9.600v4.800h3.400L12 18.400V5.600L7.400 9.600z" fill="currentColor"/><path d="m16 9.800 4.400 4.400M20.400 9.800 16 14.200"/>'),
+      full: svg('<path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9M15 4h3.500A1.500 1.500 0 0 1 20 5.500V9M20 15v3.500a1.500 1.500 0 0 1-1.500 1.500H15M9 20H5.500A1.500 1.500 0 0 1 4 18.500V15"/>'),
+      bulb: svg('<path d="M9 17.500h6M10 20.500h4M12 3.500a6 6 0 0 0-3.600 10.800c.4.300.6.800.6 1.300h6c0-.5.2-1 .6-1.300A6 6 0 0 0 12 3.500z"/>'),
+      grid: svg('<rect x="4" y="4" width="6.600" height="6.600" rx="1.800"/><rect x="13.400" y="4" width="6.600" height="6.600" rx="1.800"/><rect x="4" y="13.400" width="6.600" height="6.600" rx="1.800"/><rect x="13.400" y="13.400" width="6.600" height="6.600" rx="1.800"/>', 19),
+      ok: svg('<path d="m5.500 12.600 4.300 4.300 8.700-9.400"/>', 18)
     };
-    this.togglePlay = () => { const play = !this.state.play; this.setState({ play: play }); this.arm(play); };
-  }
-  calm() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { return false; } }
-  kick() { if (!this.f.raf && !this.calm()) { this.f.last = performance.now(); this.f.raf = requestAnimationFrame((t) => this.paint(t)); } }
-  paint(t) {
-    const f = this.f, k = 1 - Math.exp(-(t - f.last) / 140); f.last = t;
-    f.x += (f.tx - f.x) * k; f.y += (f.ty - f.y) * k;
-    if (this.scene) this.scene.style.transform = 'rotateY(' + (f.x * 3.2).toFixed(2) + 'deg) rotateX(' + (-f.y * 2.4).toFixed(2) + 'deg) translate3d(' + (-f.x * 6).toFixed(1) + 'px,' + (-f.y * 4).toFixed(1) + 'px,0)';
-    f.raf = Math.abs(f.tx - f.x) + Math.abs(f.ty - f.y) > 0.002 ? requestAnimationFrame((n) => this.paint(n)) : 0;
-  }
-  esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  extraHtml(x) {
-    if (!x) return '';
-    let h = '';
-    if (x.c) h = '<div class="xcode" role="img" aria-label="Example">' + x.c.map((l, i) => '<div' + ((x.h || []).indexOf(i) >= 0 ? ' class="hi"' : '') + '>' + (this.esc(l) || ' ') + '</div>').join('') + '</div>';
-    else h = '<table class="xtab"><thead><tr>' + x.t.map((c) => '<th>' + this.esc(c) + '</th>').join('') + '</tr></thead><tbody>' + x.r.map((r, i) => '<tr' + (x.h === i ? ' class="hi"' : '') + '>' + r.map((c) => '<td>' + this.esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
-    return h + (x.cap ? '<p class="xcap">' + this.esc(x.cap) + '</p>' : '');
-  }
-  draw(force) {
-    const st = this.state, k = st.li + ':' + st.step;
-    if (!this.scene) return;
-    if (force || this.scene.getAttribute('data-k') !== k) {
-      const L = this.LESSONS[st.li];
-      this.scene.innerHTML = this.renderScene(L.scene, st.step) + '<div class="loopbar"></div>';
-      this.scene.setAttribute('data-k', k);
-      if (this.extra) this.extra.innerHTML = this.extraHtml(L.steps[st.step][4]);
+    // soft sound cues, made on the spot: what each event in the scene sounds like
+    class Cues {
+      constructor() { this.last = 0; }
+      wake() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { this.ctx = new A(); this.out = this.ctx.createGain(); this.out.gain.value = 0.55; this.out.connect(this.ctx.destination); } catch (err) { this.ctx = null; } }
+      tone(f, at, len, vol, type) { const c = this.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(), l = c.createBiquadFilter(); o.type = type || 'sine'; o.frequency.value = f; l.type = 'lowpass'; l.frequency.value = 2400; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(l); l.connect(g); g.connect(this.out); o.start(t); o.stop(t + len + 0.03); }
+      play(kind) {
+        if (!this.ctx || this.ctx.state !== 'running') return; const n = performance.now(); if (n - this.last < 170) return; this.last = n;
+        const T = (a) => a.forEach((x) => this.tone.apply(this, x));
+        T({ go: [[523, 0, 0.2, 0.06, 'triangle']], back: [[659, 0, 0.2, 0.05, 'triangle']], bad: [[208, 0, 0.26, 0.08]], no: [[175, 0, 0.34, 0.09], [165, 0.05, 0.34, 0.06]], win: [[784, 0, 0.28, 0.05], [1047, 0.09, 0.42, 0.045]], note: [[587, 0, 0.24, 0.04]], tap: [[1320, 0, 0.06, 0.045, 'triangle']], page: [[392, 0, 0.5, 0.045], [587, 0.07, 0.55, 0.04]] }[kind] || []);
+      }
     }
-  }
-  arm(play) {
-    clearTimeout(this.timer);
-    if (!play) return;
-    const st = this.state, s = this.LESSONS[st.li].steps[st.step];
-    const words = (s[2] + ' ' + s[3]).split(/\s+/).length;
-    this.timer = setTimeout(() => this.forward(true), Math.max(this.TT * 1000 + 300, Math.min(14000, 1500 + words * 200)));
-  }
-  forward(auto) {
-    const st = this.state;
-    if (st.step < 3) this.go(st.li, st.step + 1, auto);
-    else this.go((st.li + 1) % this.LESSONS.length, 0, auto);
-  }
-  go(li, step, auto) {
-    const seen = Object.assign({}, this.state.seen); seen[li + ':' + step] = 1;
-    this.setState({ li: li, step: step, seen: seen, play: auto ? this.state.play : false, nav: false });
-    try { window.localStorage.setItem('pm-lessons-seen', JSON.stringify(seen)); } catch (err) { /* storage is optional */ }
-  }
-  componentDidMount() {
-    let seen = this.state.seen, li = 0, step = 0;
-    try { const saved = JSON.parse(window.localStorage.getItem('pm-lessons-seen') || 'null'); if (saved && typeof saved === 'object') seen = Object.assign({}, saved, seen); } catch (err) { /* storage is optional */ }
-    const m = /^#\/(\d+)\/(\d+)$/.exec(window.location.hash || '');
-    if (m) { const a = Number(m[1]) - 1, b = Number(m[2]) - 1; if (a >= 0 && a < this.LESSONS.length && b >= 0 && b < 4) { li = a; step = b; } }
-    seen[li + ':' + step] = 1;
-    this.lastLi = li; this.key = li + ':' + step;
-    if (li || step || seen !== this.state.seen) this.setState({ li: li, step: step, seen: seen });
-    this.draw();
-  }
-  componentDidUpdate() {
-    const st = this.state, k = st.li + ':' + st.step;
-    this.draw();
-    if (k === this.key) return;
-    this.key = k;
-    try { window.history.replaceState(null, '', '#/' + (st.li + 1) + '/' + (st.step + 1)); } catch (err) { /* sandboxed preview: no history */ }
-    const lessonChanged = st.li !== this.lastLi;
-    this.lastLi = st.li;
-    this.arm(st.play);
-    if (this.calm()) return;
-    const ease = 'cubic-bezier(.23,1,.32,1)';
-    if (lessonChanged && this.cover && this.cover.animate) this.cover.animate([{ opacity: 1 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: 1200, easing: 'ease-out' });
-    if (lessonChanged && this.title && this.title.animate) this.title.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
-    if (this.cap && this.cap.animate) this.cap.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: ease });
-    if (this.panel && this.panel.animate) this.panel.animate([{ opacity: 0.2, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: ease });
-  }
-  componentWillUnmount() { clearTimeout(this.timer); if (this.f.raf) cancelAnimationFrame(this.f.raf); }
-  renderVals() {
-    const st = this.state, L = this.LESSONS[st.li], steps = L.steps, s = steps[st.step], N = this.LESSONS.length;
-    const count = (i) => [0, 1, 2, 3].filter((k) => st.seen[i + ':' + k]).length;
-    const doneN = this.LESSONS.filter((l, i) => count(i) === 4).length;
-    const tracks = this.TRACKS.map((name, ti) => ({
-      n: (ti < 9 ? '0' : '') + (ti + 1), name: name,
-      lessons: this.LESSONS.map((l, li) => ({ l: l, li: li })).filter((o) => o.l.tr === ti).map((o) => {
-        const on = o.li === st.li, c = count(o.li), done = c === 4;
-        return { title: o.l.title, num: (o.li < 9 ? '0' : '') + (o.li + 1), on: on ? 'true' : 'false', pick: () => this.go(o.li, 0), weight: on ? '600' : '500',
-          bg: on ? 'var(--ink)' : 'transparent', ink: on ? 'var(--bg)' : 'var(--ink)', numInk: on ? 'var(--bg)' : 'var(--mute)', edge: on ? '#FD7F2D' : 'transparent',
-          dot: done ? '#FD7F2D' : 'transparent', dotEdge: done || c > 0 ? '#FD7F2D' : 'var(--line2)' };
-      })
-    }));
-    const chips = steps.map((sp, k) => {
-      const on = k === st.step, seen = !!st.seen[st.li + ':' + k];
-      return { n: 'STEP ' + (k + 1) + (seen && !on ? ' \u2713' : ''), title: sp[0], on: on ? 'true' : 'false', pick: () => this.go(st.li, k),
-        bg: on ? '#FD7F2D' : seen ? 'rgba(253,127,45,.14)' : 'var(--card)', ink: on ? '#120B08' : 'var(--ink)', edge: on ? '#FD7F2D' : seen ? 'rgba(253,127,45,.5)' : 'var(--line2)' };
-    });
-    const last = st.step === 3, nextLesson = (st.li + 1) % N, tour = this.TOURS[L.tour];
-    return {
-      tracks: tracks, chips: chips, cur: { title: s[0], tag: s[1], body: s[2], insight: s[3] },
-      crumb: 'Courses \u203a ' + this.TRACKS[L.tr] + ' \u203a Lesson ' + (st.li + 1) + ' of ' + N, kicker: 'Lesson ' + (st.li < 9 ? '0' : '') + (st.li + 1) + ' \u00b7 ' + this.TRACKS[L.tr],
-      lessonTitle: L.title, lessonSum: L.sum, seenLabel: tour[0], seenHref: tour[1],
-      stageStep: 'Step ' + (st.step + 1) + ' of 4', stepLabel: 'Step ' + (st.step + 1) + ' of 4',
-      doneLabel: doneN + ' of ' + N + ' finished', donePct: Math.round((doneN / N) * 100) + '%',
-      back: () => this.go(st.li, Math.max(0, st.step - 1)), atStart: st.step === 0,
-      next: () => this.forward(), nextLabel: last ? 'Next lesson: ' + this.LESSONS[nextLesson].title + ' \u2192' : 'Next: ' + steps[st.step + 1][0] + ' \u2192',
-      togglePlay: this.togglePlay, playOn: st.play ? 'true' : 'false', playLabel: st.play ? 'Pause' : 'Play lesson',
-      finished: count(st.li) === 4, nextTitle: this.LESSONS[nextLesson].title, goNext: () => this.go(nextLesson, 0),
-      toggleNav: () => this.setState({ nav: !st.nav }), navOpen: st.nav ? 'true' : 'false', navIcon: st.nav ? '\u2212' : '+', navClass: st.nav ? 'navlist open' : 'navlist',
-      onKey: this.onKey, tilt: this.tilt, untilt: this.untilt,
-      sceneRef: this.sceneRef, extraRef: this.extraRef, panelRef: this.panelRef, capRef: this.capRef, coverRef: this.coverRef, titleRef: this.titleRef, playerRef: this.playerRef
+    class Film {
+      constructor(root, D) {
+        this.root = root; this.D = D; this.L = D.lessons; this.N = D.narr; this.T = D.time; this.li = 0; this.k = 0; this.mode = 'poster'; this.playing = false; this.rate = 1; this.cc = true; this.sound = true; this.seen = {}; this.right = {};
+        try { this.seen = JSON.parse(window.localStorage.getItem('pm-lessons-seen') || '{}') || {}; const p = JSON.parse(window.localStorage.getItem('pm-lessons-set') || '{}') || {}; if (p.cc === false) this.cc = false; if (p.sound === false) this.sound = false; } catch (err) { /* storage is optional */ }
+        root.innerHTML = '<div class="head"><div class="crumb"></div><div class="hr"><div class="done"></div><button type="button" class="chip" data-a="all">' + IC.grid + 'All lessons</button></div></div>'
+          + '<div class="stage" tabindex="0" aria-label="Lesson player. Space plays and pauses, arrow keys change the step."><div class="glow"></div><div class="tilt"><div class="scene"></div></div><div class="shade"></div><div class="mast"><small></small><b></b></div>'
+          + '<div class="cap" aria-hidden="true"><span></span></div>'
+          + '<div class="bar"><button type="button" class="ib pp" data-a="toggle"></button><button type="button" class="ib sm" data-a="prev" aria-label="Previous step">' + IC.back + '</button><button type="button" class="ib sm" data-a="next" aria-label="Next step">' + IC.next + '</button><div class="seek" role="slider" tabindex="0" aria-label="Position in the lesson" aria-valuemin="0"></div><span class="tm"></span><button type="button" class="ib tx" data-a="rate" aria-label="Speed">1\u00d7</button><button type="button" class="ib" data-a="cc" aria-label="Captions">' + IC.cc + '</button><button type="button" class="ib" data-a="sound"></button><button type="button" class="ib fs" data-a="full" aria-label="Full screen">' + IC.full + '</button></div>'
+          + '<div class="poster"></div><div class="end" hidden></div></div>'
+          + '<div class="tabs" role="tablist" aria-label="Steps"></div><div class="read"><div class="words"></div><div class="aside"></div></div><div class="quiz"></div><div class="lib" id="library"></div>';
+        const q = (s) => root.querySelector(s); this.el = {};
+        ['crumb', 'done', 'stage', 'glow', 'tilt', 'scene', 'mast', 'cap', 'bar', 'seek', 'tm', 'poster', 'end', 'tabs', 'words', 'aside', 'quiz', 'lib', 'pp'].forEach((n) => { this.el[n] = q('.' + n); });
+        this.cues = new Cues();
+        this.audio = new Audio(); this.audio.preload = 'none'; this.audio.addEventListener('loadedmetadata', () => { if (this.moveTo != null) { const t = this.moveTo; this.moveTo = null; this.move(t); } });
+        this.audio.addEventListener('error', () => { if (this.audio.src) this.mute = true; });
+        if (!document.fullscreenEnabled && !document.webkitFullscreenEnabled) q('.fs').hidden = true;
+        this.v = { x: 0, y: 0, tx: 0, ty: 0 }; this.cam = null;
+        root.addEventListener('click', (e) => this.click(e));
+        this.key = (e) => this.onKey(e); document.addEventListener('keydown', this.key);
+        root.addEventListener('keydown', (e) => { const r = e.target.closest('[data-a][role="button"]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); this.act(r.getAttribute('data-a'), r.getAttribute('data-i')); } });
+        const st = this.el.stage;
+        st.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = st.getBoundingClientRect(); this.v.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; this.v.ty = ((e.clientY - r.top) / r.height - 0.5) * 2; this.stir(); this.go2(); });
+        st.addEventListener('pointerleave', () => { this.v.tx = 0; this.v.ty = 0; this.idleAt = performance.now() + 500; });
+        this.el.seek.addEventListener('pointerdown', (e) => { this.drag = true; this.el.seek.setPointerCapture(e.pointerId); this.seekAt(e); });
+        this.el.seek.addEventListener('pointermove', (e) => { if (this.drag) this.seekAt(e); });
+        ['pointerup', 'pointercancel'].forEach((n) => this.el.seek.addEventListener(n, () => { this.drag = false; }));
+        this.el.seek.addEventListener('keydown', (e) => { const d = { ArrowRight: 5, ArrowLeft: -5, ArrowUp: 5, ArrowDown: -5 }[e.key]; if (d) { e.preventDefault(); e.stopPropagation(); this.jump(this.clock() + d); } });
+        this.mq = window.matchMedia('(max-width: 760px)');
+        this.vis = () => { if (document.hidden && this.playing) this.pause(); }; document.addEventListener('visibilitychange', this.vis);
+        if (window.IntersectionObserver) { this.io = new IntersectionObserver((e) => { this.inView = e[0].isIntersecting; if (this.inView) this.go2(); }, { threshold: 0.05 }); this.io.observe(st); } else this.inView = true;
+        const m = /^#\/(\d+)(?:\/(\d+))?$/.exec(window.location.hash || ''), a = m ? Number(m[1]) - 1 : 0, b = m && m[2] ? Number(m[2]) - 1 : 0;
+        this.library(); this.open(a >= 0 && a < this.L.length ? a : 0, b > 0 && b < 4 ? b : 0, b > 0 && b < 4 ? 'loop' : 'poster', true);
+      }
+      destroy() { this.audio.pause(); this.audio.removeAttribute('src'); document.removeEventListener('keydown', this.key); document.removeEventListener('visibilitychange', this.vis); if (this.io) this.io.disconnect(); cancelAnimationFrame(this.raf); if (this.cues.ctx) this.cues.ctx.close(); }
+      esc(s) { return esc(s); }
+      save() { try { window.localStorage.setItem('pm-lessons-seen', JSON.stringify(this.seen)); window.localStorage.setItem('pm-lessons-set', JSON.stringify({ cc: this.cc, sound: this.sound })); } catch (err) { /* storage is optional */ } }
+      count(i) { return [0, 1, 2, 3].filter((k) => this.seen[i + ':' + k]).length; }
+      // ---- opening a lesson or a step ----
+      open(li, k, mode, first) {
+        const same = li === this.li && !first; this.pause(); this.li = li; this.vt = 0; this.mute = false;
+        const t = this.T[li]; if (!same) { this.audio.removeAttribute('src'); this.src = ''; this.moveTo = null; this.wantT = false; }
+        this.vt = t.st[k].a; this.mode = mode; this.el.end.hidden = true;
+        if (!first) { try { window.history.replaceState(null, '', '#/' + (li + 1) + (k ? '/' + (k + 1) : '')); } catch (err) { /* sandboxed preview */ } }
+        this.el.stage.setAttribute('data-tour', this.L[li].tour); this.head(); this.poster(); this.step(k, true); this.question(); this.marks();
+        this.ui(); this.go2();
+      }
+      step(k, force) {
+        if (!force && k === this.k) return; this.k = k;
+        if (this.mode !== 'poster') this.seen[this.li + ':' + k] = 1;
+        const L = this.L[this.li], s = L.steps[k];
+        this.el.scene.innerHTML = this.D.render(L.scene, k); const r = this.D.track(); this.cue = r.cues.slice().sort((a, b) => a[0] - b[0]); this.acts = r.acts;
+        this.svg = this.el.scene.firstChild; const vb = this.svg.getAttribute('viewBox').split(' ').map(Number); this.home = { x: vb[0], y: vb[1], w: vb[2], h: vb[3] }; this.cam = null;
+        this.parts = this.D.parts(this.svg); this.sT = 0; this.sent = -1; this.hold(this.mode === 'film' ? this.sceneTime(this.clock()) : this.mode === 'loop' && calm ? 8.95 : 0);
+        this.el.mast.firstChild.textContent = 'Step ' + (k + 1) + ' of 4'; this.el.mast.lastChild.textContent = s[0];
+        if (!calm && !force) { this.el.scene.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' }); this.el.mast.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+        this.words(); this.tabs(); this.libMarks(); this.head(); this.save();
+      }
+      hold(t) { this.D.seek(this.parts, clamp(t, 0, 8.99)); }
+      // narration second -> scene second: each sentence starts exactly when its moment starts in the scene
+      sceneTime(t) {
+        const st = this.T[this.li].st[this.k], n = this.N[this.li][this.k], a = [], b = [];
+        n.s.forEach((x, i) => { a.push(st.s[i][0]); b.push(x[0]); }); a.push(st.i[0]); b.push(n.i[0]); a.push(st.i[1] + 0.3); b.push(9); if (b[0] > 0) { a.unshift(st.a - 0.3); b.unshift(0); }
+        if (calm) { let j = 0; while (j < a.length - 1 && t >= a[j]) j++; return Math.max(b[0], b[j] - 0.1); }
+        if (t <= a[0]) return b[0]; for (let i = 0; i < a.length - 1; i++) if (t < a[i + 1]) return b[i] + ((b[i + 1] - b[i]) * (t - a[i])) / (a[i + 1] - a[i]); return 9;
+      }
+      // ---- the clock: the narration track, or a silent clock if the track cannot play ----
+      clock() { return this.src && !this.mute && !this.wantT && this.audio.readyState > 0 ? this.audio.currentTime : this.vt; }
+      play() {
+        const t = this.vt; this.cues.wake(); this.el.end.hidden = true; const was = this.mode; this.mode = 'film'; this.playing = true; this.root.classList.add('seenplay');
+        if (was === 'poster') { this.seen[this.li + ':' + this.k] = 1; this.save(); this.tabs(); this.libMarks(); if (this.sound) this.cues.play('page'); if (!calm) this.el.tilt.animate([{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+        const a = this.audio, url = this.D.audio(this.li); a.muted = !this.sound; a.playbackRate = this.rate;
+        if (url && this.src !== url) { this.src = url; a.src = url; }
+        if (url && !this.mute) { this.wantT = true; if (a.readyState > 0) this.move(t); else { this.moveTo = t; } this.root.classList.add('wait'); const p = a.play(); if (p) p.then(() => { this.root.classList.remove('wait'); if (!this.playing) a.pause(); this.ui(); }).catch((e) => { this.root.classList.remove('wait'); if (e && e.name === 'AbortError') return; this.wantT = false; this.mute = true; this.ui(); }); }
+        this.hold(this.sceneTime(t)); this.last = performance.now(); this.stir(); this.ui(); this.go2();
+      }
+      // set the track to second t; if the server cannot jump inside a file, load the whole file first and jump then
+      move(t) {
+        const a = this.audio, s = a.seekable, can = Math.abs(a.currentTime - t) < 0.3 || (s && s.length && s.end(s.length - 1) >= t - 0.1);
+        if (can) { a.currentTime = t; this.wantT = false; return; }
+        this.wantT = true; this.moveTo = t; if (this.fetching) return; this.fetching = true; const li = this.li;
+        fetch(this.D.audio(li)).then((r) => r.blob()).then((b) => { this.fetching = false; if (li !== this.li) return; if (this.ob) URL.revokeObjectURL(this.ob); this.ob = URL.createObjectURL(b); a.src = this.ob; a.playbackRate = this.rate; if (this.playing) a.play().catch(() => {}); else a.load(); }).catch(() => { this.fetching = false; this.wantT = false; this.mute = true; });
+      }
+      pause() { if (!this.playing) return; this.vt = this.clock(); this.playing = false; this.audio.pause(); this.ui(); }
+      toggle() { if (this.playing) this.pause(); else { if (this.mode === 'film' && this.vt >= this.T[this.li].d - 0.4) this.vt = 0.3; this.play(); } }
+      jump(t, quiet) {
+        const T = this.T[this.li]; t = clamp(t, 0, T.d - 0.05); this.vt = t; if (this.mode !== 'film') { this.mode = 'film'; this.root.classList.add('seenplay'); }
+        this.el.end.hidden = true; if (this.src && !this.mute) { if (this.audio.readyState > 0 && !this.fetching) this.move(t); else this.moveTo = t; }
+        const k = T.st.findIndex((s) => t < s.b); this.step(k < 0 ? 3 : k); this.sT = this.sceneTime(t); this.hold(this.sT); this.paint(true); if (!quiet) this.ui();
+      }
+      pick(k) { if (this.mode === 'film' && this.playing) { this.jump(this.T[this.li].st[k].a + 0.01); return; } this.mode = 'loop'; this.vt = this.T[this.li].st[k].a; this.el.end.hidden = true; this.step(k, true); try { window.history.replaceState(null, '', '#/' + (this.li + 1) + '/' + (k + 1)); } catch (err) { /* sandboxed preview */ } this.ui(); this.go2(); }
+      finish() { this.pause(); this.vt = this.T[this.li].d; const n = (this.li + 1) % this.L.length; this.el.end.innerHTML = '<div><small>Lesson ' + (this.li + 1) + ' finished</small><h3>Up next: ' + esc(this.L[n].title) + '</h3><p>' + esc(this.L[n].sum) + '</p><div class="row"><button type="button" class="big" data-a="nextplay">' + IC.play + 'Play lesson ' + (n + 1) + '</button><button type="button" class="ghost" data-a="again">Watch again</button></div></div>'; this.el.end.hidden = false; if (this.sound) this.cues.play('win'); this.ui(); }
+      // ---- every frame ----
+      go2() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); } }
+      stir() { this.idleAt = performance.now() + 2600; this.root.classList.remove('idle'); }
+      tick(now) {
+        this.raf = 0; const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now;
+        const v = this.v, q = 1 - Math.exp(-dt / 0.16); v.x += (v.tx - v.x) * q; v.y += (v.ty - v.y) * q;
+        if (!calm) { if (this.mode === 'poster') { if (this.pg) this.pg.style.transform = 'rotateY(' + (v.x * 9).toFixed(2) + 'deg) rotateX(' + (-v.y * 6).toFixed(2) + 'deg)'; } else this.el.tilt.style.transform = 'perspective(1800px) rotateY(' + (v.x * 2.6).toFixed(2) + 'deg) rotateX(' + (-v.y * 2).toFixed(2) + 'deg)'; }
+        if (this.playing) {
+          if (!this.src || this.mute) this.vt += dt * this.rate; else if (!this.wantT) this.vt = this.audio.currentTime;
+          const T = this.T[this.li];
+          if (this.vt >= T.d - 0.06 || (this.src && !this.mute && this.audio.ended)) { this.finish(); return; }
+          const k = T.st.findIndex((s) => this.vt < s.b); if (k >= 0 && k !== this.k) { this.step(k); if (this.sound) this.cues.play('page'); }
+          const sT = this.sceneTime(this.vt); if (this.sound && sT > this.sT && sT - this.sT < 1) { const c = this.cue.find((x) => x[0] > this.sT && x[0] <= sT); if (c) this.cues.play(c[1]); } this.sT = sT; this.hold(sT); this.paint();
+          if (now > this.idleAt && !this.el.bar.contains(document.activeElement)) this.root.classList.add('idle');
+        } else if (this.mode === 'loop') { if (!calm) { this.sT = (this.sT + dt) % 9.8; this.hold(this.sT); } else this.sT = 8.95; }
+        this.camera(dt);
+        if (this.inView !== false && (this.playing || this.mode === 'loop' || Math.abs(v.tx - v.x) + Math.abs(v.ty - v.y) > 0.002)) this.raf = requestAnimationFrame((t) => this.tick(t));
+      }
+      // the camera leans towards whatever is moving; on a phone it follows it closely
+      camera(dt) {
+        if (!this.svg || this.mode === 'poster') return; const h = this.home, W = this.el.scene.clientWidth || 1, H = this.el.scene.clientHeight || 1, narrow = this.mq.matches;
+        const fit = Math.min(W / h.w, H / h.h), base = { s: fit, x: h.x + h.w / 2, y: h.y + h.h / 2 }; let to = base;
+        const act = this.acts.filter((a) => a[0][0] <= this.sT && a[a.length - 1][0] >= this.sT - 0.2).sort((a, b) => (b.length > 2 ? 1 : 0) - (a.length > 2 ? 1 : 0) || b[0][0] - a[0][0])[0];
+        if (act && (!calm || narrow)) { let p = act[act.length - 1][1]; for (let i = 0; i < act.length - 1; i++) if (this.sT < act[i + 1][0]) { const u = clamp((this.sT - act[i][0]) / Math.max(0.01, act[i + 1][0] - act[i][0]), 0, 1); p = [act[i][1][0] + (act[i + 1][1][0] - act[i][1][0]) * u, act[i][1][1] + (act[i + 1][1][1] - act[i][1][1]) * u]; break; }
+          if (narrow) { const s = Math.max(fit, Math.min(0.92, fit * 1.9)); to = { s: s, x: p[0], y: p[1] + 12 }; const ex = Math.max(0, h.w / 2 - W / 2 / s), ey = Math.max(0, h.h / 2 - H / 2 / s); to.x = clamp(to.x, base.x - ex, base.x + ex); to.y = clamp(to.y, base.y - ey, base.y + ey); }
+          else to = { s: fit * 1.07, x: base.x + (p[0] - base.x) * 0.13, y: base.y + (p[1] - base.y) * 0.13 }; }
+        if (!this.cam) this.cam = Object.assign({}, narrow && act ? to : base); const c = this.cam, z = calm ? 1 : 1 - Math.exp(-dt / (narrow ? 0.45 : 1.1));
+        c.s += (to.s - c.s) * z; c.x += (to.x - c.x) * z; c.y += (to.y - c.y) * z;
+        this.svg.setAttribute('viewBox', (c.x - W / 2 / c.s).toFixed(1) + ' ' + (c.y - H / 2 / c.s).toFixed(1) + ' ' + (W / c.s).toFixed(1) + ' ' + (H / c.s).toFixed(1));
+      }
+      paint(force) {
+        const t = this.vt, T = this.T[this.li], st = T.st[this.k], n = this.N[this.li][this.k]; let i = -1;
+        st.s.forEach((x, j) => { if (t >= x[0] - 0.05) i = j; }); if (t >= st.i[0] - 0.05) i = st.s.length;
+        if (i !== this.sent || force) {
+          this.sent = i; this.el.words.querySelectorAll('[data-say]').forEach((e) => { const j = Number(e.getAttribute('data-say')); e.className = (e.className.indexOf('ins') >= 0 ? 'ins ' : '') + (j === i ? 'now' : j < i ? 'was' : 'yet'); });
+          const x = i < 0 ? '' : i === st.s.length ? n.i[1] : n.s[i][1], c = this.el.cap.firstChild; if (c.textContent !== x) { c.textContent = x; c.hidden = !x; c.style.maxWidth = this.mq.matches || x.length < 66 ? '' : Math.min(860, Math.round(x.length * 5.6 + 96)) + 'px'; if (!calm && x) c.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+        }
+        this.fills.forEach((f, j) => { const s = T.st[j]; f.style.transform = 'scaleX(' + clamp((t - (j ? s.a : 0)) / (s.b - (j ? s.a : 0)), 0, 1).toFixed(4) + ')'; });
+        const p = mmss(t) + ' / ' + mmss(T.d); if (this.tmv !== p) { this.tmv = p; this.el.tm.textContent = p; this.el.seek.setAttribute('aria-valuenow', Math.round(t)); this.el.seek.setAttribute('aria-valuetext', p + ', ' + this.L[this.li].steps[this.k][0]); }
+        this.knob.style.left = ((t / T.d) * 100).toFixed(2) + '%';
+      }
+      // ---- fixed parts ----
+      ui() {
+        const r = this.root, pl = this.playing; r.setAttribute('data-mode', this.mode); r.classList.toggle('playing', pl); r.classList.toggle('nocc', !this.cc); if (!pl) r.classList.remove('idle');
+        this.el.pp.innerHTML = pl ? IC.pause : IC.play; this.el.pp.setAttribute('aria-label', pl ? 'Pause' : 'Play');
+        const b = this.root.querySelector('[data-a="sound"]'); b.innerHTML = this.sound ? IC.on : IC.off; b.setAttribute('aria-label', this.sound ? 'Turn the sound off' : 'Turn the sound on'); b.setAttribute('aria-pressed', this.sound); this.root.querySelector('[data-a="cc"]').setAttribute('aria-pressed', this.cc);
+        if (this.mode === 'loop') { this.el.words.querySelectorAll('[data-say]').forEach((e) => { e.className = e.className.replace(/now|was|yet/g, '').trim(); }); this.el.cap.firstChild.textContent = ''; this.sent = -1; } this.paintBar();
+      }
+      paintBar() { this.tmv = ''; if (this.mode === 'film') this.paint(true); else { this.fills.forEach((f) => { f.style.transform = 'scaleX(0)'; }); const T = this.T[this.li]; this.el.tm.textContent = mmss(this.vt < 1 ? 0 : this.vt) + ' / ' + mmss(T.d); this.knob.style.left = ((this.vt < 1 ? 0 : this.vt) / T.d) * 100 + '%'; } }
+      marks() { const T = this.T[this.li]; this.el.seek.innerHTML = '<div class="track">' + T.st.map((s, i) => '<i style="flex:' + (s.b - (i ? s.a : 0)).toFixed(2) + '" title="' + esc(this.L[this.li].steps[i][0]) + '"><u></u></i>').join('') + '</div><span class="knob"></span>'; this.el.seek.setAttribute('aria-valuemax', Math.round(T.d)); this.fills = Array.from(this.el.seek.querySelectorAll('u')); this.knob = this.el.seek.querySelector('.knob'); }
+      head() { const L = this.L[this.li], n = this.L.filter((l, i) => this.count(i) === 4).length; this.el.crumb.innerHTML = '<span>Lesson ' + (this.li + 1) + ' of ' + this.L.length + '</span><b>' + esc(L.title) + '</b>'; this.el.done.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8.500" fill="none" stroke="rgba(21,17,14,.14)" stroke-width="3"/><circle cx="11" cy="11" r="8.500" fill="none" stroke="#FD7F2D" stroke-width="3" stroke-linecap="round" stroke-dasharray="' + (53.4 * n / this.L.length).toFixed(1) + ' 60" transform="rotate(-90 11 11)"/></svg>' + n + ' of ' + this.L.length + ' finished'; }
+      poster() {
+        const L = this.L[this.li], P = this.D.posters[this.li], T = this.T[this.li];
+        this.el.poster.innerHTML = '<div class="pt"><small>' + this.D.tracks[L.tr] + '</small><h1>' + esc(L.title) + '</h1><p>' + esc(L.sum) + '</p><div class="row"><button type="button" class="big" data-a="toggle">' + IC.play + 'Play lesson<span>' + mmss(T.d) + '</span></button><button type="button" class="ghost" data-a="quiet">Step through it</button></div><em>Narrated by a synthetic voice, with captions</em></div><div class="pp3"><div class="pg">' + P.map((f, i) => '<div class="dev d' + i + '"><img alt="" src="' + (this.D.faces['l-' + f] || '') + '" width="720" height="1558"></div>').join('') + '</div></div>';
+        this.pg = this.el.poster.querySelector('.pg');
+        if (!calm) this.el.poster.querySelectorAll('.dev,.pt>*').forEach((e, i) => e.animate([{ opacity: 0, translate: '0 26px' }, { opacity: 1, translate: '0 0' }], { duration: 620, delay: 50 * i, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+      }
+      tabs() { this.el.tabs.innerHTML = this.L[this.li].steps.map((s, k) => '<button type="button" role="tab" aria-selected="' + (k === this.k) + '" data-a="step" data-i="' + k + '"><span>' + (this.seen[this.li + ':' + k] && k !== this.k ? IC.ok : k + 1) + '</span>' + esc(s[0]) + '</button>').join(''); }
+      words() {
+        const L = this.L[this.li], s = L.steps[this.k], n = this.N[this.li][this.k], x = s[2], tour = this.D.tours[L.tour], sp = (c, j, t) => '<span role="button" tabindex="0" data-a="say" data-i="' + j + '" data-say="' + j + '" class="' + c + '">' + esc(t) + '</span>';
+        this.el.words.innerHTML = '<div class="tag">' + esc(s[1]) + '</div><h2>' + esc(s[0]) + '</h2><p class="tr">' + n.s.map((v, j) => sp('', j, v[1])).join(' ') + '</p><div class="insw">' + IC.bulb + sp('ins', n.s.length, n.i[1]) + '</div>';
+        let h = '';
+        if (x && x.c) h = '<div class="xcode" role="img" aria-label="Example">' + x.c.map((l, i) => '<div' + ((x.h || []).indexOf(i) >= 0 ? ' class="hi"' : '') + '>' + (esc(l) || ' ') + '</div>').join('') + '</div>';
+        else if (x) h = '<div class="xt"><table><thead><tr>' + x.t.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + x.r.map((r, i) => '<tr' + (x.h === i ? ' class="hi"' : '') + '>' + r.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        this.el.aside.innerHTML = (h ? '<div class="ex">' + h + (x.cap ? '<p>' + esc(x.cap) + '</p>' : '') + '</div>' : '') + '<a class="tourl" href="' + tour[1] + '"><img alt="" src="' + (this.D.faces['s-' + tour[2]] || '') + '" width="330" height="714" loading="lazy"><span><small>Where it mattered</small><b>' + tour[0] + '</b><i>Try it yourself in the tour</i></span></a>';
+        if (!calm) [this.el.words, this.el.aside].forEach((e) => e.animate([{ opacity: 0.3, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' }));
+      }
+      question() {
+        const Q = this.D.quiz[this.li], got = this.right[this.li], next = (this.li + 1) % this.L.length;
+        this.el.quiz.innerHTML = '<div class="ql"><small>One question before you go</small><h2>' + esc(Q[0]) + '</h2></div><div class="qa">' + Q[1].map((a, i) => { const c = got == null ? '' : i === Q[2] ? 'good' : i === got ? 'wrong' : 'dim'; return '<button type="button" data-a="answer" data-i="' + i + '" class="' + c + '"' + (got != null ? ' disabled' : '') + '><span>' + (c === 'good' ? IC.ok : 'ABC'[i]) + '</span>' + esc(a) + '</button>'; }).join('') + '<div class="why" aria-live="polite">' + (got == null ? '' : '<p><b>' + (got === Q[2] ? 'That is it.' : 'Not quite.') + '</b> ' + esc(Q[3]) + '</p><button type="button" class="big" data-a="nextplay">' + IC.play + 'Lesson ' + (next + 1) + ': ' + esc(this.L[next].title) + '</button>') + '</div></div>';
+      }
+      library() {
+        this.el.lib.innerHTML = '<div class="lh"><h2>All sixteen lessons</h2><p>' + Math.round(this.T.reduce((a, t) => a + t.d, 0) / 60) + ' minutes in total, told by a synthetic voice with captions. Start anywhere.</p></div>' + this.D.tracks.map((name, ti) => '<section><h3>' + name + '</h3>' + this.L.map((l, i) => [l, i]).filter((o) => o[0].tr === ti).map((o) => { const i = o[1]; return '<button type="button" class="card" data-a="open" data-i="' + i + '"><span class="th" style="background-image:url(' + this.D.sheet + ');background-position:' + ((i % 4) / 3 * 100).toFixed(2) + '% ' + (Math.floor(i / 4) / 3 * 100).toFixed(2) + '%"><em>' + mmss(this.T[i].d) + '</em><u></u></span><b>' + (i + 1) + '. ' + esc(o[0].title) + '</b><small>' + esc(o[0].sum) + '</small></button>'; }).join('') + '</section>').join('');
+      }
+      libMarks() { this.el.lib.querySelectorAll('.card').forEach((c, i) => { const n = Number(c.getAttribute('data-i')); c.classList.toggle('cur', n === this.li); c.querySelector('u').style.transform = 'scaleX(' + this.count(n) / 4 + ')'; }); }
+      // ---- input ----
+      seekAt(e) { const r = this.el.seek.getBoundingClientRect(); this.stir(); this.jump(clamp((e.clientX - r.left) / r.width, 0, 1) * this.T[this.li].d); }
+      top() { const r = this.root.getBoundingClientRect(); if (r.top < -10 || r.top > window.innerHeight * 0.5) this.root.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }
+      click(e) {
+        const b = e.target.closest('[data-a]'); if (b && !b.disabled) { this.act(b.getAttribute('data-a'), b.getAttribute('data-i')); return; }
+        if (this.mode !== 'poster' && this.el.end.hidden && e.target.closest('.tilt,.shade,.cap')) { if (this.mq.matches && this.playing && this.root.classList.contains('idle')) this.stir(); else this.toggle(); }
+      }
+      act(a, i) {
+        const n = Number(i); this.stir();
+        if (a === 'toggle') this.toggle(); else if (a === 'quiet') this.pick(0); else if (a === 'step') this.pick(n);
+        else if (a === 'prev') { if (this.mode === 'film') this.jump(this.T[this.li].st[Math.max(0, this.k - (this.vt - this.T[this.li].st[this.k].a > 2 ? 0 : 1))].a + 0.01); else this.pick(Math.max(0, this.k - 1)); }
+        else if (a === 'next') { if (this.mode === 'poster') this.pick(0); else if (this.k < 3) { if (this.mode === 'film') this.jump(this.T[this.li].st[this.k + 1].a + 0.01); else this.pick(this.k + 1); } else this.finish(); }
+        else if (a === 'say') { const st = this.T[this.li].st[this.k]; this.jump((n === st.s.length ? st.i[0] : st.s[n][0]) + 0.01); if (!this.playing) this.play(); this.top(); }
+        else if (a === 'rate') { this.rate = { 1: 1.25, 1.25: 1.5, 1.5: 0.8, 0.8: 1 }[this.rate]; this.audio.playbackRate = this.rate; this.root.querySelector('[data-a="rate"]').textContent = this.rate + '\u00d7'; }
+        else if (a === 'cc') { this.cc = !this.cc; this.save(); this.ui(); }
+        else if (a === 'sound') { this.sound = !this.sound; this.audio.muted = !this.sound; this.cues.wake(); this.save(); this.ui(); }
+        else if (a === 'full') { const f = document.fullscreenElement || document.webkitFullscreenElement, s = this.el.stage; if (f) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else (s.requestFullscreen || s.webkitRequestFullscreen).call(s); }
+        else if (a === 'all') this.el.lib.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        else if (a === 'open') { this.open(n, 0, 'poster'); this.top(); }
+        else if (a === 'again') { this.jump(0.3); this.play(); }
+        else if (a === 'nextplay') { this.open((this.li + 1) % this.L.length, 0, 'poster'); this.play(); this.top(); }
+        else if (a === 'answer') { this.right[this.li] = n; this.question(); const g = n === this.D.quiz[this.li][2]; this.cues.wake(); if (this.sound) this.cues.play(g ? 'win' : 'no'); }
+      }
+      onKey(e) {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target, tag = t && t.tagName, inS = this.el.stage.contains(t), free = t === document.body || inS; if (!free || tag === 'INPUT') return;
+        if (e.key === ' ' && tag === 'BUTTON') return; if (!inS && this.inView === false) return;
+        const m = { ' ': 'toggle', k: 'toggle', ArrowRight: 'next', ArrowLeft: 'prev', m: 'sound', c: 'cc', f: 'full' }[e.key]; if (!m) return; e.preventDefault(); this.act(m);
+      }
+    }
+    const AUDIO = ["assets/lessons/lesson-01.mp3","assets/lessons/lesson-02.mp3","assets/lessons/lesson-03.mp3","assets/lessons/lesson-04.mp3","assets/lessons/lesson-05.mp3","assets/lessons/lesson-06.mp3","assets/lessons/lesson-07.mp3","assets/lessons/lesson-08.mp3","assets/lessons/lesson-09.mp3","assets/lessons/lesson-10.mp3","assets/lessons/lesson-11.mp3","assets/lessons/lesson-12.mp3","assets/lessons/lesson-13.mp3","assets/lessons/lesson-14.mp3","assets/lessons/lesson-15.mp3","assets/lessons/lesson-16.mp3"];
+    const data = {
+      lessons: this.LESSONS, narr: [[{"s":[[0,"An app on your phone is only a window."],[0.5,"Tap once, and a request leaves for the platform behind it."],[1.6,"The gateway lets it in, the billing service takes the question, and the database finds the answer."],[4.5,"Then the answer travels the same road back, all the way to your screen."]],"i":[7.9,"MyIrancell answers 7M+ people a day with about 30 such programs."]},{"s":[[0,"Every request enters through one door: the gateway."],[1.7,"It reads your token, sees that it is valid, and points you to the right service."],[3.9,"The next request carries no token."],[5.1,"It is stopped right here, with a 401, and no service did any work."]],"i":[7.6,"One door means one place to lock."]},{"s":[[0,"Packages knows offers. Billing knows money. Neither knows what your screen looks like."],[3.2,"Now billing breaks, and every request for a bill comes back with an error."],[5.6,"But look at the neighbours: they keep answering. Small jobs mean small failures."]],"i":[7.9,"You can fix billing without touching packages, and ship both on different days."]},{"s":[[0,"Services forget everything between requests, so the truth has to live in a database."],[0.7,"First, the service asks the cache, a small, fast memory. It is a miss."],[2.9,"So it asks the database, and the answer comes back."],[5.8,"This time it leaves a copy in the cache, close by, for the next person who asks."]],"i":[7.8,"A service you can restart at any moment is a service you can copy ten times."]}],[{"s":[[0,"You tap buy, and the app sends a small message with your identity attached."],[1.8,"The network may deliver it late."],[3.6,"It may deliver it twice."],[6.4,"Or it may never arrive at all."]],"i":[7.7,"Everything after this step assumes that all three can happen."]},{"s":[[0,"At the door, the gateway does two quick checks."],[1.7,"First, is your token valid? Yes."],[3.8,"Second, how many requests have you sent this minute? Three out of ten, so you may pass."],[6.6,"Only now does the packages service hear about you."]],"i":[8,"Refusing early is the cheapest work a platform ever does."]},{"s":[[0,"The request reaches the packages service, which checks the offer."],[2.6,"Then it writes your purchase to the database. This is the only part you wait for."],[5.2,"The moment it is saved, your phone says: done."]],"i":[7.4,"Keep the must-finish part as small as you can."]},{"s":[[0.2,"You already have your answer, but there is still work to do."],[0.8,"Activating the package goes onto a queue, as a job."],[3.6,"A worker picks it up, and calls the partner."],[6.3,"A second later it is finished, and you never waited for it."]],"i":[7.8,"You got your answer in the time of one database write, not three outside calls."]}],[{"s":[[0,"An API contract is a promise in writing: send me this, and I will always answer with that."],[2.8,"The app team builds against it. So does the billing team."],[4.8,"Two phones, two versions, and the same promise, kept every time."]],"i":[7.9,"On MyIrancell, Pourya defined the contracts behind account, billing, usage, package and partner journeys."]},{"s":[[0,"A contract grows by adding, never by editing."],[2.5,"Here a new field appears: the expiry date."],[4.7,"The old app ignores it, and still works."],[6.6,"The new app reads it, and shows thirty days."]],"i":[8,"You do not control when seven million phones update."]},{"s":[[0,"“I will answer” is only half a promise. The other half is: within how long?"],[1.5,"Today the database is slow, and the clock is running."],[4.9,"At eight hundred milliseconds, billing stops waiting, and says so."],[6.4,"It fails fast, so it stays healthy for everyone else."]],"i":[7.8,"A timeout is a decision about who fails first."]},{"s":[[0,"Before any code is written, the teams agree on three numbers."],[0.7,"How fast it must be."],[2.2,"How available it must be."],[3.8,"And how much load it must carry."],[5.7,"Only then is the service built, to fit those numbers."]],"i":[7.8,"It is far cheaper to argue about a number in a document than in production."]}],[{"s":[[0,"One old shop, with three jobs inside it."],[0.9,"Catalog is not search."],[3.6,"Search is not payment."],[6.3,"A good boundary follows a line the business already draws, so a change on one side rarely forces a change on the other."]],"i":[8.2,"At GSM, a phone-only shop became a marketplace one boundary at a time."]},{"s":[[0,"Every fact has exactly one owner. Here, the catalog owns the price."],[3.3,"When the price changes, the catalog tells search, which keeps a copy, a moment behind."],[5.9,"If anyone asks search to change the price, it refuses."]],"i":[7.8,"Two writers for one fact is how systems start to disagree with themselves."]},{"s":[[0,"This old shop only knows one kind of thing: phones."],[2.2,"To change it safely, look for a seam: a place where behaviour can change without editing everything around it."],[4.6,"The seam is one question. What is a product?"],[6.6,"Answer it in one place, and laptops fit too."]],"i":[7.9,"Refactoring starts by finding a seam, or by making one."]},{"s":[[0,"Do not switch everything at once. Send a little traffic to the new service first."],[3.2,"Then send half, and compare the answers."],[6.4,"Then all of it, and the old part retires."]],"i":[8,"Ten times the product variety in six months, with the shop open the whole time."]}],[{"s":[[0,"You place an order. Only one thing must finish before you get an answer: saving it."],[2.1,"Done. You have your reply, in forty milliseconds."],[4,"Sending the SMS went onto a queue instead."],[5.4,"A worker picks it up, and the message goes out a second later."]],"i":[7.6,"Most slow screens are doing “in a moment” work while you wait."]},{"s":[[0,"Now everyone arrives at once."],[1.5,"Nothing breaks. The jobs line up in the queue, six deep."],[3.6,"Two workers take them one by one, at a speed the rest of the system can bear."],[7.4,"And soon the line is empty again."]],"i":[8.3,"A queue turns a spike into a slope."]},{"s":[[0,"A queue promises that a job will arrive. It does not promise: only once."],[1.8,"Worker one takes job forty-one, and crashes before it can say done."],[4.2,"So the queue puts the job back in the line."],[5.8,"And worker two runs it, a second time."]],"i":[7.5,"So every worker must be safe to run twice. That rule shapes everything downstream."]},{"s":[[0,"This job fails."],[2.6,"We wait one second, and try again. It fails again."],[5.7,"We wait four seconds, to give a sick partner room to recover."],[6.9,"Still failing? Then it is set aside for a person to read, and the line keeps moving."]],"i":[8.4,"Never let one poisoned message hold up a million healthy ones."]}],[{"s":[[0,"A script sends thousands of requests. A player sends one."],[2,"A system that accepts everything fails for everyone, so the gateway refuses early, while refusing is cheap."],[5.4,"And the service behind it keeps answering everyone else."]],"i":[7.6,"Saying no quickly is a feature."]},{"s":[[0,"Count requests per account, per phone number and per IP address."],[1.6,"The player uses two of five, and never notices a thing."],[3,"The script climbs: three, four, five."],[5.3,"And then it hits the wall."]],"i":[7.2,"In the World Cup game, SMS codes are limited per phone and per IP for exactly this reason."]},{"s":[[0,"Our match sync asks the football data service for results."],[1.9,"The answer is 429: too many requests. Come back in thirty seconds."],[3.3,"That is an instruction, not an insult. So it waits."],[6.4,"Then it asks again, and this time the results arrive."]],"i":[8.2,"The game’s own client obeys that header when the football data service sends it."]},{"s":[[0,"The service has just recovered, and three clients retry at the same instant."],[1.6,"It falls over again. They all wait the same time, and hit it together once more."],[5.2,"Now add a little randomness to the wait."],[6.4,"The same three retries arrive spread out, and the service survives."]],"i":[8.2,"Without jitter, the retry is the outage."]}],[{"s":[[0,"You send your prediction, and the server saves it."],[2.2,"But the reply never comes. The signal is weak, so your phone sends it again."],[5.6,"Now the server has two identical messages, and two rows for one guess."]],"i":[7.4,"The network cannot tell you whether the first one arrived. Design as if both did."]},{"s":[[0,"This time the app gives the action a name: one unique key."],[1.9,"The server has never seen this key, so it does the work, and remembers it."],[4.2,"The same request arrives again, with the same key."],[5.6,"Seen it. The server sends back the first answer, and changes nothing."]],"i":[7.7,"The same request, received twice, has one effect."]},{"s":[[0,"The strongest guard lives in the database itself."],[1,"Two inserts race, for the same player and the same match."],[2.3,"A uniqueness rule lets only one of them win."],[4.4,"The other one becomes an edit, and there is still one row."]],"i":[7,"In the World Cup game, the loser of that race quietly becomes an edit."]},{"s":[[0,"Scoring a match adds three points to your total."],[3.7,"Then the queue delivers the same job again."],[5.6,"The worker runs it, and the total stays the same. There is no second notification either."]],"i":[7.6,"Once writes are safe to repeat, retries become free."]}],[{"s":[[0,"Two in the morning. Time to fetch the match results."],[1,"But several copies of the service are running, and two of them wake up for the same job."],[2.9,"The data service is asked twice, and the job runs twice."]],"i":[6.8,"More copies make you safer against crashes and less safe against duplicates."]},{"s":[[0,"So the pods share one lock."],[0.6,"The first pod writes its name, with a time limit of thirty seconds."],[2.6,"The second pod tries too, finds the lock taken, and steps back."]],"i":[6.3,"The expiry is the important part: a dead worker cannot hold the lock forever."]},{"s":[[0,"The first pod has the lock, and gets to work."],[2.8,"The work is taking long, so it renews the lock before it runs out."],[5.9,"When it finishes, it releases the lock, but only if the name on it is still its own."]],"i":[7.8,"Releasing someone else’s lock is the classic bug."]},{"s":[[0,"The first pod is leading."],[1.6,"Then it crashes, and its lock starts to run out."],[4.9,"For a short moment, nobody leads. That gap is the price of safety."],[6.1,"Then the second pod takes the lock, and the work goes on."]],"i":[7.9,"The World Cup game’s match sync runs exactly this way: one pod leads, the others wait."]}],[{"s":[[0,"Your balance is read far more often than it changes."],[1.6,"So the database answers the same question, again and again."],[4,"Nine thousand times a second, and every answer is identical."]],"i":[6.8,"The cheapest request is the one the database never sees."]},{"s":[[0,"The service looks in the cache first. It is empty, so this is a miss."],[2.7,"It asks the database, which takes twenty milliseconds."],[5.1,"Then it leaves a copy in the cache."],[6.5,"The next reader gets the same answer in one millisecond."]],"i":[8.3,"Memory is fast because it is close and forgetful."]},{"s":[[0,"You use two gigabytes, and the database is updated."],[2.7,"But the cache still says twelve point four. It is wrong now."],[4.2,"So the service deletes the old copy."],[5.5,"The next read brings back the fresh number, and stores it again."]],"i":[7.9,"Decide what invalidates an entry before you add the cache, not after the first complaint."]},{"s":[[0,"The cache restarts, and loses everything."],[1.5,"The service looks, and finds nothing there."],[2.7,"So it goes back to the source of truth, and the database answers."],[5.1,"You wait a little longer, and the number is still correct."]],"i":[7.2,"If losing the cache breaks you, it was never a cache. It was a database you did not back up."]}],[{"s":[[0,"What is my rank? To answer, the database counts everyone above you."],[1.6,"Eight thousand. Nineteen thousand. Thirty thousand players."],[5.3,"Almost a second later, you have your number. And with every new player, it gets slower."]],"i":[7.6,"The World Cup game gained 30,000+ players in a month. The table had to stay instant."]},{"s":[[0,"A sorted set keeps every player in order, all the time."],[0.9,"So asking for your rank is no longer a count."],[2,"It is a lookup. Number four, in one millisecond."]],"i":[5.4,"Do the sorting once, when a score changes, not every time someone looks."]},{"s":[[0,"A match is scored, and you earn three points."],[1.7,"The new total is written to the database first."],[2.6,"Then it is pushed into the sorted set. One player moves, and the rest stay where they are."],[4.4,"You are number three now."]],"i":[6.4,"The database stays the truth; the sorted set is a fast view of it."]},{"s":[[0,"A restart wipes the memory, and the fast view is lost."],[2,"Until it returns, the database answers directly. Slower, but correct."],[4.7,"Meanwhile, the ranking is rebuilt from the truth."],[6.7,"And the quick answers are back."]],"i":[8,"Slower for a moment, never wrong."]}],[{"s":[[0,"Taking your money and giving you a package are two changes."],[1.6,"Both are prepared, but neither is real yet. They are only pending."],[5,"Commit. Now both happen, in the same instant."]],"i":[7.2,"The dangerous state is the one in between."]},{"s":[[0,"The money is taken, but still pending."],[3.3,"And then the service crashes, a millisecond later."],[5.2,"The database rolls everything back. Your balance is whole again, and there is no half purchase."]],"i":[7.4,"At 3M+ financial transactions a day, “almost always” is a lot of support calls."]},{"s":[[0,"Every step that touches money writes a line in the audit log."],[1.6,"The charge."],[3.7,"The package."],[5.9,"And the message."],[6.6,"When a customer asks, there is a record to read."]],"i":[7.8,"An audit log is a kindness to the engineer on call at 3 a.m."]},{"s":[[0,"Updating ten thousand rows, one by one, means ten thousand trips."],[2.6,"Most of that time is spent travelling, not working."],[5.4,"Put five hundred rows in each trip, and twenty trips do the same job."]],"i":[7.7,"The World Cup scoring run updates every player of a match in batches."]}],[{"s":[[0,"A shopper types: red phone, 256."],[1.4,"The shop database was built to record orders. So it reads every row, looking for words."],[5.2,"Two results, after two long seconds."]],"i":[7.4,"Use each store for the question it is good at."]},{"s":[[0,"A search engine stores products by the words they contain."],[1.7,"Red. Phone. 256. Three drawers, one look in each."],[3.4,"The products found in all three are the answer, in three milliseconds."]],"i":[5.6,"It is the index at the back of a book, kept for every word."]},{"s":[[0,"The catalog changes a price."],[1.6,"It announces the change as an event, and goes back to its own work."],[4.2,"A worker hears it, and updates the search copy."]],"i":[6.8,"Search follows the catalog; it never writes to it."]},{"s":[[0,"For a second or two, search still shows the old price."],[2.6,"On the shelf, that is fine."],[4.2,"But checkout always asks the real catalog, so you pay the exact price."]],"i":[7,"Exact at the till, fast on the shelf."]}],[{"s":[[0,"You ask for a code."],[1.7,"The server sends a short one to your number, through the SMS provider."],[5.2,"You read it back, and that proves the number is yours. Nothing to remember, nothing to leak."]],"i":[7.6,"The code is only as safe as the rules around it."]},{"s":[[0,"The server keeps only a scrambled copy of the code, for a few minutes."],[2,"Someone starts guessing. Every wrong try is counted."],[5.4,"And after a few tries, the number locks."]],"i":[7.2,"In the World Cup game the comparison is also done in constant time, so timing reveals nothing."]},{"s":[[0,"The code was right, so the server hands your phone a signed note that says who you are."],[3.5,"Your phone shows it to the game."],[5.1,"The game checks the signature by itself. Nobody had to ask the sign-in service."]],"i":[7.4,"No shared session to look up means any copy of the service can answer."]},{"s":[[0,"Tokens are short-lived. This one is running out."],[2.9,"Before it does, the phone swaps it for a new one, in the background."],[6.1,"When you log out, that token goes on a short list of refused ones."]],"i":[8.1,"The list only needs to remember a token until it would have expired anyway."]}],[{"s":[[0,"A modified app asks for a package, and claims that the price is zero."],[1.9,"The server ignores that number, and looks up the real one itself."],[4.8,"Twenty thousand, please."],[6.2,"Anything a phone sends can be forged, so the server decides."]],"i":[7.7,"The app hides the button. The server is what actually says no."]},{"s":[[0,"Each partner has its own key, its own limits and its own timeouts."],[3.4,"One day, the first partner has a problem, and its key leaks."],[5,"Someone tries that key on the second partner."],[6.4,"Refused. That key opens nothing here."]],"i":[7.8,"Least privilege: nobody holds more than their job needs."]},{"s":[[0,"Every sensitive action leaves a line: who, what, and when."],[1.5,"A refund."],[3.6,"An account viewed."],[5.5,"Another refund, by the same person. Now it shows."]],"i":[7.6,"You only regret the audit log you did not keep."]},{"s":[[0,"Here is a key, written straight into the code."],[3.3,"Replace it with a name, not a value."],[4.2,"The real key waits in a vault, and is handed over when the service starts."],[6.5,"Now you can change it without a release."]],"i":[7.9,"If a secret is in the code, everyone who ever read the code has it."]}],[{"s":[[0,"A container packs a service with everything it needs. It is built once, on a laptop."],[3.4,"The same box is tested in staging."],[5.4,"And the same box runs in production."]],"i":[7.4,"“It works on my machine” stops being an argument."]},{"s":[[0,"The platform asks each copy two questions. Are you alive? And, can you serve right now?"],[3,"Copy two loses its database for a moment. It is alive, but not ready."],[4.8,"So traffic goes around it, and nobody restarts it."],[6.6,"When it recovers, it is back in line."]],"i":[7.8,"Mix the two up and a short database blip restarts perfectly healthy services."]},{"s":[[0,"Version two does not replace everything at once."],[2,"One copy first."],[4.3,"Then the second, while the others keep serving."],[6.7,"Then the last. Nobody saw a closed door."]],"i":[8,"The best release is the one nobody notices."]},{"s":[[0,"Version two is live."],[1.4,"Errors jump, from almost nothing to four percent."],[3.4,"So the team rolls back, with one command."],[5,"Version one is serving again. A release is only safe if undoing it is boring."]],"i":[7.4,"Practise the rollback before you need it."]}],[{"s":[[0,"Metrics say how much, and how fast."],[3.1,"Logs say what happened."],[6,"Traces follow one request, across every service it touched."]],"i":[7.8,"You cannot diagnose in production what you never measured."]},{"s":[[0,"The gateway stamps every request with an ID."],[1.7,"Each service repeats that ID in its own log: the gateway, then billing, then the database."],[5.2,"Search for that one ID, and the whole journey appears."]],"i":[7.4,"The World Cup API returns that ID to the client, so a support ticket points at one line."]},{"s":[[0,"The processor is at ninety-one percent. That is a fact, not an emergency."],[3.1,"Now errors jump to six percent. Users are hurting."],[4.7,"This is the moment to wake someone."]],"i":[7,"Fewer, truer alerts get answered faster."]},{"s":[[0,"In an incident, first stop the harm. Roll back, and users are fine again."],[3.3,"Then find the cause."],[5.9,"And then, write it down."],[6.5,"On MyIrancell, Pourya led production diagnosis across engineering, infrastructure and operations."]],"i":[8.1,"The write-up is where the next incident gets shorter."]}]], time: [{"d":84.55,"st":[{"a":0.35,"s":[[0.35,2.52],[2.82,6.03],[6.33,11.83],[12.13,16.01]],"i":[16.56,21.91],"b":22.86},{"a":22.86,"s":[[22.86,25.72],[26.02,30.43],[30.73,32.81],[33.11,37.11]],"i":[37.66,39.59],"b":40.54},{"a":40.54,"s":[[40.54,45.46],[45.76,49.81],[50.11,54.77]],"i":[55.32,59.63],"b":60.58},{"a":60.58,"s":[[60.58,65.63],[65.93,70.27],[70.57,73.57],[73.87,78.5]],"i":[79.05,83.6],"b":84.55}]},{"d":66.58,"st":[{"a":0.35,"s":[[0.35,4.63],[4.93,6.62],[6.92,8.38],[8.68,10.27]],"i":[10.82,14.15],"b":15.1},{"a":15.1,"s":[[15.1,17.47],[17.77,19.9],[20.2,25.01],[25.31,27.92]],"i":[28.47,31.95],"b":32.9},{"a":32.9,"s":[[32.9,36.38],[36.68,41.33],[41.63,44.23]],"i":[44.78,47.24],"b":48.19},{"a":48.19,"s":[[48.19,51.14],[51.44,54.49],[54.79,57.13],[57.43,60.5]],"i":[61.05,65.63],"b":66.58}]},{"d":73.73,"st":[{"a":0.35,"s":[[0.35,6.12],[6.42,9.5],[9.8,13.62]],"i":[14.17,20.86],"b":21.81},{"a":21.81,"s":[[21.81,24.65],[24.95,27.61],[27.91,30.07],[30.37,32.7]],"i":[33.25,36.26],"b":37.21},{"a":37.21,"s":[[37.21,41.39],[41.69,44.8],[45.1,48.58],[48.88,51.86]],"i":[52.41,55.23],"b":56.18},{"a":56.18,"s":[[56.18,59.55],[59.85,61.18],[61.48,63.01],[63.31,64.79],[65.09,68.11]],"i":[68.66,72.78],"b":73.73}]},{"d":76.48,"st":[{"a":0.35,"s":[[0.35,2.88],[3.18,4.67],[4.97,6.25],[6.55,13.92]],"i":[14.47,19.56],"b":20.51},{"a":20.51,"s":[[20.51,25.02],[25.32,30.29],[30.59,33.94]],"i":[34.49,38.76],"b":39.71},{"a":39.71,"s":[[39.71,42.79],[43.09,49.59],[49.89,52.49],[52.79,55.53]],"i":[56.08,59.59],"b":60.54},{"a":60.54,"s":[[60.54,64.99],[65.29,67.53],[67.83,70.29]],"i":[70.84,75.53],"b":76.48}]},{"d":74.05,"st":[{"a":0.35,"s":[[0.35,5.26],[5.56,8.33],[8.63,11.14],[11.44,14.66]],"i":[15.21,18.37],"b":19.32},{"a":19.32,"s":[[19.32,21.13],[21.43,24.73],[25.03,29.44],[29.74,31.48]],"i":[32.03,33.87],"b":34.82},{"a":34.82,"s":[[34.82,39.46],[39.76,43.94],[44.24,46.34],[46.64,48.89]],"i":[49.44,54.48],"b":55.43},{"a":55.43,"s":[[55.43,56.58],[56.88,59.78],[60.08,63.44],[63.74,68.83]],"i":[69.38,73.1],"b":74.05}]},{"d":76.34,"st":[{"a":0.35,"s":[[0.35,4.02],[4.32,10.8],[11.1,14.14]],"i":[14.69,16.49],"b":17.44},{"a":17.44,"s":[[17.44,21.26],[21.56,24.69],[24.99,27.19],[27.49,28.66]],"i":[29.21,35.3],"b":36.25},{"a":36.25,"s":[[36.25,39.47],[39.77,44.5],[44.8,47.79],[48.09,50.96]],"i":[51.51,55.93],"b":56.88},{"a":56.88,"s":[[56.88,61.23],[61.53,66.08],[66.38,68.4],[68.7,72.45]],"i":[73.0,75.39],"b":76.34}]},{"d":71.38,"st":[{"a":0.35,"s":[[0.35,2.98],[3.28,7.64],[7.94,12.38]],"i":[12.93,17.49],"b":18.44},{"a":18.44,"s":[[18.44,21.78],[22.08,25.75],[26.05,28.81],[29.11,33.06]],"i":[33.61,36.46],"b":37.41},{"a":37.41,"s":[[37.41,40.51],[40.81,44.06],[44.36,47.05],[47.35,50.29]],"i":[50.84,55.0],"b":55.95},{"a":55.95,"s":[[55.95,58.41],[58.71,61.07],[61.37,66.71]],"i":[67.26,70.43],"b":71.38}]},{"d":69.32,"st":[{"a":0.35,"s":[[0.35,3.21],[3.51,8.24],[8.54,12.04]],"i":[12.59,17.15],"b":18.1},{"a":18.1,"s":[[18.1,19.63],[19.93,23.65],[23.95,27.78]],"i":[28.33,33.16],"b":34.11},{"a":34.11,"s":[[34.11,36.67],[36.97,40.66],[40.96,45.7]],"i":[46.25,49.09],"b":50.04},{"a":50.04,"s":[[50.04,51.44],[51.74,54.4],[54.7,58.88],[59.18,62.34]],"i":[62.89,68.37],"b":69.32}]},{"d":70.96,"st":[{"a":0.35,"s":[[0.35,3.3],[3.6,7.04],[7.34,11.01]],"i":[11.56,14.88],"b":15.83},{"a":15.83,"s":[[15.83,19.78],[20.08,23.28],[23.58,25.35],[25.65,28.91]],"i":[29.46,32.32],"b":33.27},{"a":33.27,"s":[[33.27,36.18],[36.48,39.72],[40.02,42.1],[42.4,45.55]],"i":[46.1,51.33],"b":52.28},{"a":52.28,"s":[[52.28,54.63],[54.93,57.19],[57.49,61.1],[61.4,64.21]],"i":[64.76,70.01],"b":70.96}]},{"d":68.67,"st":[{"a":0.35,"s":[[0.35,4.13],[4.43,8.02],[8.32,12.96]],"i":[13.51,19.34],"b":20.29},{"a":20.29,"s":[[20.29,23.44],[23.74,26.38],[26.68,29.45]],"i":[30.0,34.1],"b":35.05},{"a":35.05,"s":[[35.05,37.4],[37.7,40.44],[40.74,45.8],[46.1,47.27]],"i":[47.82,51.7],"b":52.65},{"a":52.65,"s":[[52.65,55.84],[56.14,60.53],[60.83,63.49],[63.79,65.29]],"i":[65.84,67.72],"b":68.67}]},{"d":65.9,"st":[{"a":0.35,"s":[[0.35,3.69],[3.98,7.72],[8.02,10.54]],"i":[11.09,13.65],"b":14.6},{"a":14.6,"s":[[14.6,16.69],[16.99,19.66],[19.96,25.61]],"i":[26.16,32.32],"b":33.27},{"a":33.27,"s":[[33.27,36.63],[36.93,37.68],[37.98,38.79],[39.09,39.98],[40.28,42.95]],"i":[43.5,47.89],"b":48.84},{"a":48.84,"s":[[48.84,53.05],[53.35,56.16],[56.46,60.31]],"i":[60.86,64.95],"b":65.9}]},{"d":57.17,"st":[{"a":0.35,"s":[[0.35,3.1],[3.4,8.87],[9.17,11.25]],"i":[11.8,14.18],"b":15.13},{"a":15.13,"s":[[15.13,18.4],[18.7,22.38],[22.68,26.34]],"i":[26.89,30.18],"b":31.13},{"a":31.13,"s":[[31.13,32.8],[33.1,36.9],[37.2,39.8]],"i":[40.35,43.26],"b":44.21},{"a":44.21,"s":[[44.21,47.18],[47.48,48.87],[49.17,53.51]],"i":[54.06,56.22],"b":57.17}]},{"d":65.88,"st":[{"a":0.35,"s":[[0.35,1.41],[1.71,5.54],[5.84,11.05]],"i":[11.6,14.4],"b":15.35},{"a":15.35,"s":[[15.35,19.29],[19.59,22.68],[22.98,25.21]],"i":[25.76,31.72],"b":32.67},{"a":32.67,"s":[[32.67,37.11],[37.41,38.97],[39.27,43.9]],"i":[44.45,48.49],"b":49.44},{"a":49.44,"s":[[49.44,52.14],[52.44,56.03],[56.33,60.09]],"i":[60.64,64.93],"b":65.88}]},{"d":66.03,"st":[{"a":0.35,"s":[[0.35,4.42],[4.72,8.22],[8.52,9.87],[10.17,13.62]],"i":[14.17,17.6],"b":18.55},{"a":18.55,"s":[[18.55,22.35],[22.65,26.02],[26.32,28.66],[28.96,31.18]],"i":[31.73,35.12],"b":36.07},{"a":36.07,"s":[[36.07,39.49],[39.79,40.55],[40.85,41.88],[42.18,45.32]],"i":[45.87,48.3],"b":49.25},{"a":49.25,"s":[[49.25,51.68],[51.98,53.94],[54.24,58.27],[58.57,60.72]],"i":[61.27,65.08],"b":66.03}]},{"d":66.32,"st":[{"a":0.35,"s":[[0.35,5.46],[5.76,7.86],[8.16,10.08]],"i":[10.63,13.39],"b":14.34},{"a":14.34,"s":[[14.34,19.65],[19.95,24.72],[25.02,28.01],[28.31,30.33]],"i":[30.88,35.61],"b":36.56},{"a":36.56,"s":[[36.56,39.47],[39.77,40.98],[41.28,43.72],[44.02,46.33]],"i":[46.88,49.58],"b":50.53},{"a":50.53,"s":[[50.53,51.94],[52.24,55.09],[55.39,57.64],[57.94,62.87]],"i":[63.42,65.37],"b":66.32}]},{"d":64.04,"st":[{"a":0.35,"s":[[0.35,2.38],[2.68,3.94],[4.24,7.89]],"i":[8.44,11.59],"b":12.54},{"a":12.54,"s":[[12.54,15.08],[15.38,20.99],[21.29,24.23]],"i":[24.78,30.48],"b":31.43},{"a":31.43,"s":[[31.43,36.09],[36.39,39.59],[39.89,41.74]],"i":[42.29,44.64],"b":45.59},{"a":45.59,"s":[[45.59,49.83],[50.13,51.28],[51.58,53.02],[53.32,59.91]],"i":[60.46,63.09],"b":64.04}]}], quiz: [["The billing service stops. What should happen to the packages service?",["It stops too, to stay consistent","It keeps answering","It takes over billing"],1,"Each service has one job, so one failure stays one failure."],["Which part of buying a package should you wait for?",["The SMS confirmation","The partner’s activation","Saving the purchase"],2,"Saving is the promise. Everything else can go onto a queue."],["You need to add an expiry date to an answer that old apps already read. What is safe?",["Rename the old field","Add a new optional field","Replace the answer and tell everyone to update"],1,"Old apps ignore a field they do not know. A renamed field breaks them."],["Two services both need the price. Who may change it?",["Whichever is closer to the user","Both, if they are careful","Only the service that owns it"],2,"One writer per fact. Everyone else asks, or keeps a copy."],["A queue may deliver the same job twice. What does that demand of the worker?",["That it is safe to run twice","That it runs faster","That it never crashes"],0,"Crashes happen. A worker that can repeat a job without harm makes them boring."],["A service answers 429 with “Retry-After: 30”. What does a polite client do?",["Retry at once, a few more times","Wait thirty seconds, then ask again","Give up for good"],1,"The reply is an instruction: it says exactly when to come back."],["Two identical predictions race into the database. What is the strongest guard?",["A check in the app before sending","A uniqueness rule in the database","A longer timeout"],1,"The database sees both, in order, and lets only one of them in."],["Why must a lock have an expiry?",["So a dead worker cannot hold it forever","To make it faster","So two workers can share it"],0,"If the holder crashes, time releases the lock for the next one."],["The balance changes in the database. What should happen to the cached copy?",["Nothing, it will be close enough","It should be thrown away","It should be copied to a second cache"],1,"Delete it, and the next read brings back the fresh number."],["Why is a sorted set faster than counting?",["It keeps fewer players","The order is already kept, so a rank is a lookup","It skips the database forever"],1,"The work happens once, when a score changes, not on every look."],["The service crashes after taking the money but before giving the package. With a transaction, what does the customer see?",["No charge and no package","A charge with no package","A free package"],0,"Both changes happen, or neither does. The half-finished state never exists."],["Search shows an old price for a second. Where must the price be exact?",["On the results page","At checkout","In the search index"],1,"A shelf can be a moment behind. The till cannot."],["Why can any copy of the service check your token?",["They share a list of sessions","The signature can be checked without asking anyone","The phone tells them it is valid"],1,"Change one letter of the token, and the signature no longer matches."],["An app sends a package request with the price set to zero. What does the server do?",["Charges zero","Asks the app to confirm","Looks up the real price itself"],2,"Anything a phone sends can be forged. The server decides from what it knows."],["A copy is alive but has lost its database for a moment. What should the platform do?",["Restart it","Send it no traffic until it is ready","Send it more traffic to wake it up"],1,"Alive and ready are two different questions, with two different answers."],["Which of these should wake someone at night?",["A processor at 91%","Six percent of requests failing","A log file growing"],1,"Alert on what users feel, not on what machines feel."]], posters: [["m-home","m-shop"],["m-buy","m-home"],["m-days","m-home"],["g-laptop","g-home"],["m-done","m-shop"],["w-home","w-login"],["w-predict21","w-saved"],["w-saved","w-home"],["m-home","m-load"],["w-rk3","w-profile"],["m-done","m-buy"],["g-search","g-product"],["w-otp4","w-login"],["m-forged","m-shop"],["g-home","g-product"],["a-alert","m-home"]], faces: this.FACES, sheet: 'assets/lessons/lessons-sheet.webp',
+      tracks: ['Foundations', 'Services', 'Traffic', 'Concurrency', 'Memory', 'Data', 'Security', 'Operations'],
+      tours: { M: ['The MyIrancell tour', 'myirancell.html', 'm-home'], G: ['The GSM marketplace tour', 'gsm.html', 'g-home'], W: ['The World Cup tour', 'worldcup.html', 'w-predict21'] },
+      audio: (i) => AUDIO[i], render: renderScene, parts: parts, seek: seek, track: () => ({ cues: cues, acts: acts })
     };
+    return { Film: Film, data: data };
   }
 }
 window.__dcMount(Component);

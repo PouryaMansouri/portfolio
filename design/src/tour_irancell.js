@@ -3,8 +3,8 @@
     class Tour extends Sim {
       constructor(root) {
         super(root, 'irancell', [
-          { tab: 'Buy it', title: 'Buy 5 GB', open: 'This is a platform on a good day. Buy something.', goal: 'Tap <b>Buy 5 GB</b> on the phone and watch your tap travel through the platform and back.',
-            steps: [['tap', 'Tap Buy 5 GB on the phone'], ['done', 'See the answer come back']],
+          { tab: 'Buy it', title: 'Buy 5 GB', open: 'This is a platform on a good day. Buy something.', goal: 'Tap the yellow button on the phone and watch your tap travel through the platform and back.',
+            steps: [['tap', 'Tap the yellow button to buy 5 GB'], ['done', 'See the answer come back']],
             learn: ['One tap is a chain', 'The phone asked one question. A gateway, a service, a database and an outside partner answered it together, and you waited for all of them.'], lesson: [2, 'The life of one tap'] },
           { tab: 'Weak signal', title: 'Lose the signal', open: 'Your phone has one bar left. Replies may never arrive.', goal: 'The reply gets lost on the way, so the app sends your tap again. Buy once and look at your wallet.',
             steps: [['twice', 'Buy 5 GB, once'], ['key', 'Switch on the request key'], ['once', 'Buy again and pay once']],
@@ -12,7 +12,7 @@
           { tab: 'Partner down', title: 'Unplug the partner', open: 'The company that activates packages has gone dark.', goal: 'Someone else\u2019s system is down. Buy a package and see who has to wait for them.',
             steps: [['stuck', 'Buy while the partner is down'], ['queue', 'Switch on the queue'], ['fast', 'Buy again: no waiting'], ['plug', 'Click the partner to plug it back in']],
             learn: ['Slow work can wait. You can\u2019t.', 'The purchase is saved and you get your answer at once. The activation stands in a line and is retried until the partner comes back.'], lesson: [5, 'Queues and workers'] },
-          { tab: 'Evening rush', title: 'Everyone at once', open: 'It is nine in the evening and everybody opens the app.', goal: 'Thousands of people ask for the same thing: their balance. Tap <b>Refresh</b> on the phone and feel it.',
+          { tab: 'Evening rush', title: 'Everyone at once', open: 'It is nine in the evening and everybody opens the app.', goal: 'Thousands of people ask for the same thing: their balance. Refresh the balance on the phone, and feel it.',
             steps: [['slow', 'Refresh your balance in the rush'], ['cache', 'Switch on the cache'], ['quick', 'Refresh again']],
             learn: ['The best query is the one you skip', 'A balance is read far more often than it changes. A copy kept in memory answers almost everyone, and the database can breathe.'], lesson: [9, 'Caching'] },
           { tab: 'The worst night', mini: true, title: 'All of it, together', open: 'Weak signal, dead partner, full rush. Same platform.', goal: 'Everything is broken at once, and your three protections are on. Buy a package. Then switch one off and see which promise breaks.',
@@ -92,17 +92,13 @@
         return [['Your last answer took', this.ms ? (this.ms >= 1000 ? (this.ms / 1000).toFixed(1) + ' s' : this.ms + ' ms') : '\u2013', this.ms >= 1000 ? 'bad' : this.ms ? 'ok' : ''], ['Database load', Math.round(this.load) + '%', this.load > 80 ? 'bad' : ''], ['Paid / received', this.paid + ' / ' + this.got, this.paid > 1 || bad ? 'bad' : this.paid ? 'ok' : '']];
       }
       // ---- the phone ----
+      status() { return { bars: this.brk.weak ? 1 : 4 }; }
       screen() {
-        const s = this.state, w = s === 'wait', bars = this.brk.weak ? 1 : 4, pc = clamp(this.data / 20, 0, 1);
-        const msg = { idle: ['', ''], wait: ['', this.waitText || 'Buying\u2026'], ok: ['ok', 'Done. 5 GB is yours.'], soon: ['ok', 'Done. Activating your package\u2026'], twice: ['bad', 'You were charged twice.'], fail: ['bad', 'Something went wrong. Try later.'], fresh: ['ok', 'Balance is up to date.'] }[s];
-        return '<div class="ph-bar"><span>21:04</span><span class="sig" aria-label="Signal: ' + bars + ' of 4 bars">' + [1, 2, 3, 4].map((i) => '<i class="' + (i <= bars ? (bars === 1 ? 'low' : 'on') : '') + '" style="height:' + (3 + i * 2.4) + 'px"></i>').join('') + '</span></div>' +
-          (this.sms ? '<div class="ph-sms"><b>Message</b>' + this.sms + '</div>' : '') +
-          '<div class="ph-h">My line</div>' +
-          '<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#EFE7DC" stroke-width="10"/><circle class="arc" cx="60" cy="60" r="50" fill="none" stroke="#FD7F2D" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="' + (314 * (1 - pc)).toFixed(0) + '" transform="rotate(-90 60 60)"/></svg><div><b>' + this.data.toFixed(1) + '</b><span>GB left</span></div></div>' +
-          '<div class="row"><span>Wallet</span><b>' + nf(this.wallet) + ' T</b></div>' +
-          this.btn('buy', w ? '<span class="spin"></span>Please wait' : 'Buy 5 GB \u00b7 20,000 T', 'ph-go', null, w ? ' disabled' : '') +
-          this.btn('refresh', 'Refresh my balance', 'ph-2', null, w ? ' disabled' : '') +
-          '<div class="ph-msg ' + msg[0] + '" role="status">' + msg[1] + '</div>';
+        const s = this.state, w = s === 'wait', fa = MI.fa, T = { ok: ['ok', 'خرید انجام شد', 'Done. 5 GB is yours.'], soon: ['ok', 'خرید انجام شد', 'Done. Activating your package\u2026'], twice: ['bad', 'دو بار پول کم شد', 'You were charged twice.'], fail: ['bad', 'مشکلی پیش آمد', 'Something went wrong. Try later.'], fresh: ['ok', 'موجودی به\u200cروز شد', 'Your balance is up to date.'], wait: ['wait', 'کمی صبر کنید', this.waitText || 'Buying\u2026'] }[s];
+        return MI.wrap(MI.home({ gb: Math.round(this.data * 10) / 10, wallet: nf(this.wallet),
+          ref: this.btn('refresh', MI.ic('<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 3.500v4h-4"/>', 16) + 'به\u200cروزرسانی', 'rf dn', null, ' data-en="Refresh" aria-label="Refresh my balance"' + (w ? ' disabled' : '')),
+          buy: this.btn('buy', w ? '<i class="sp"></i>در حال انجام\u2026' : 'خرید ' + fa(5) + ' گیگ <small>' + fa('20,000') + ' تومان</small>', 'yb' + (w ? ' wait' : ''), null, ' data-en="Buy 5 GB for 20,000 tomans" aria-label="Buy 5 GB, 20,000 tomans"' + (w ? ' disabled' : '')) })) +
+          (T ? this.toast(T[0], T[1], T[2], 'top:140px') : '') + (this.sms ? '<div class="nsms"><i>' + MI.ic(MI.G.sms, 24) + '</i><span><b>Message</b>' + this.sms + '</span></div>' : '');
       }
       set(state, text) { this.state = state; this.waitText = text; this.paint(); }
       // ---- the journeys ----

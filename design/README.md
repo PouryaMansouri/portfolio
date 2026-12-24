@@ -19,7 +19,7 @@ The built pages load React from `site/vendor/` and are rendered by
 | `MyIrancell.dc.html` | Tour 1: buy a package on a working phone, break the platform, protect it (5 missions) |
 | `GSM.dc.html` | Tour 2: six months to rebuild a shop that never closes (5 missions) |
 | `WorldCup.dc.html` | Tour 3: play and run a match night (6 missions) |
-| `Courses.dc.html` | 8 tracks, 16 four-step lessons, each step with its own drawn scene (assembled from `design/src/`) |
+| `Courses.dc.html` | 8 tracks, 16 narrated four-step lessons in a player: moving scenes, captions, transcript, one question each |
 | `canvas.json` | Position and size of each page on the canvas |
 
 ## Images
@@ -36,6 +36,16 @@ Inside the design pages, images are referenced by canvas upload ids
 | `9ccefd3eb57de2fdc9d25fb5fc6123b7` | `../assets/myirancell-screens.jpg` (MyIrancell promotional image) |
 | `ba87e14428fc51bb1df26c135ebb30ab` | `../assets/myirancell-phones.jpg` (MyIrancell promotional image) |
 
+The phone screens, product pictures and narration used by the lessons and tours live in
+`../assets/lessons/`. Their upload ids are in `src/assets.json`, which the build reads too.
+
+- `s-*`, `l-*`: small and large phone screens. `w-*` are the World Cup app itself, run locally with
+  invented players and scores. `g-*` were captured from gsm.ir. `m-*` are MyIrancell screens redrawn
+  from its public images, without the logo. `a-*` is an invented on-call screen.
+- `g-title`, `g-chips`, `g-nav`, `g-goods`, `w-logo`, `w-faces`: parts of the working phones in the tours.
+- `lesson-01..16.mp3`: the narration. The canvas does not take mp3, so there each id points to the
+  same track as an audio-only mp4.
+
 The GSM, World Cup and MyIrancell images belong to their owners. Check that
 you may use them before the site built from this design goes public.
 
@@ -43,9 +53,14 @@ you may use them before the site built from this design goes public.
 
 `Courses.dc.html` is assembled from `design/src/`:
 
-- `engine.js` — the isometric drawing kit (islands, servers, phones, boards, databases, moving requests), output as SVG strings
-- `lessons_a.js`, `lessons_b.js`, `lessons_c.js` — the 16 lessons: text, panel examples and one scene function per lesson
-- `page.html` — the page shell and its logic
+- `engine.js` — the isometric drawing kit, output as SVG strings. A scene is a pure function of time: `seek(parts, seconds)` draws any moment
+- `lessons_a.js`, `lessons_b.js`, `lessons_c.js` — the 16 lessons: titles, examples and one scene function per lesson
+- `narration.js` — what the voice says, sentence by sentence, and which second of the scene each sentence belongs to
+- `timing.json` — when each sentence starts and ends in the recording (written by `voice.py`)
+- `quiz.js` — one question per lesson
+- `film.js` — the player: sound, captions, chapters, seeking, speed, transcript, quiz, library, saved progress
+- `lesson_page.html` — the page shell and styles
+- `voice.py` — records the narration again after `narration.js` changes (Kokoro, voice `af_heart`)
 
 After editing them: `python3 design/src/assemble.py && python3 design/build_site.py`.
 
@@ -64,7 +79,9 @@ The three tours are playable simulations. `design/src/tour_build.py` assembles e
 - `tour_page.html` — the shared page: header, stage layout, panels and styles
 - `engine.js` — the drawing kit shared with the lessons
 - `kit.js` — the live stage: requests sent on demand, parts that appear or fail, narration, missions, saved progress, the camera used on phones
-- `tour_irancell.js`, `tour_gsm.js`, `tour_worldcup.js` — the rules, text and phone screens of each tour
+- `tour_irancell.js`, `tour_gsm.js`, `tour_worldcup.js` — the rules and text of each tour
+- `face_irancell.js`, `face_gsm.js`, `face_worldcup.js` — the phone screens: the look of each real app, in HTML and CSS
+- `assets.json` — upload ids of the pictures and the narration
 - `blobs.txt` — ids of the two mobile captures in the design canvas
 
 After editing: `python3 design/src/tour_build.py && python3 design/build_site.py`.
