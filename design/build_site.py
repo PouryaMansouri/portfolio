@@ -86,6 +86,9 @@ def build(src, out, title, description):
     logic = re.search(r'<script type="text/x-dc"[^>]*>(.*?)</script>', page, re.S).group(1).strip()
     tree = json.dumps(parse(template), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     extra = ""
+    # The home page animates with GSAP; loading it before the page mounts lets the first frame start hidden.
+    motion = ('\n<script src="site/vendor/gsap.min.js"></script>\n<script src="site/vendor/ScrollTrigger.min.js"></script>'
+              if out == "index.html" else "")
     if out == "index.html":
         # The hero's block field is the original WebGL scene (scene3d.js, three.js).
         extra = ('\n<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>'
@@ -111,7 +114,7 @@ def build(src, out, title, description):
 <noscript><p style="margin:32px; color:#F6EFE4; font-family:system-ui,sans-serif">Pourya Mansouri, Technical Lead and Solution Architect. This site is interactive and needs JavaScript. Contact: pourya.mansouri@hotmail.com</p></noscript>
 <script src="site/vendor/react.production.min.js"></script>
 <script src="site/vendor/react-dom.production.min.js"></script>
-<script src="site/dc-lite.js"></script>
+<script src="site/dc-lite.js"></script>{motion}
 <script>window.__TPL={tree};</script>
 <script>
 {logic}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pourya Mansouri — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6EFE4}
+.light{--bg:#F6EFE4;--card:#FFFDF8;--card2:#EADFCF;--ink:#120B08;--ink2:#3A2C22;--mute:#65584D;--line:rgba(18,11,8,.14);--line2:rgba(18,11,8,.32);--grid:rgba(18,11,8,.07);--acc:#B4470B;--acc2:#8E3607}
+.dark{--bg:#120B08;--card:#1A110C;--card2:#2A1A12;--ink:#F6EFE4;--ink2:#D9CFC2;--mute:#B3A396;--line:rgba(246,239,228,.14);--line2:rgba(246,239,228,.28);--grid:rgba(246,239,228,.07);--acc:#FD7F2D;--acc2:#FFC08F}
+a{color:var(--acc)}a:hover{color:var(--acc2)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.lift{transition:transform .22s cubic-bezier(.23,1,.32,1),border-color .22s ease}
+.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease !important}
+.press:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.lift:hover{transform:translateY(-6px);border-color:var(--acc)}}
+@media (max-width:560px){.fit{scale:.66}}
+@keyframes drop{from{transform:translateZ(340px);opacity:0}12%{opacity:1}88%{opacity:1}to{transform:translateZ(0);opacity:0}}
+.hero__bg{position:absolute;inset:0;pointer-events:none}
+.hero__gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
+.hero__gl.is-on{opacity:1}
+.hero__scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,11,8,.86) 0%,rgba(18,11,8,.5) 48%,rgba(18,11,8,.12) 100%)}
+.hero:has(.hero__gl.is-on) .blkfield{display:none}
+@keyframes wave{from{transform:translateZ(6px)}}
+@keyframes floaty{from{translate:0 -8px}to{translate:0 8px}}
+@keyframes bob{from{translate:0 -7px}to{translate:0 7px}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@media (prefers-reduced-motion:no-preference){
+.fit{animation:bob 5s ease-in-out infinite alternate}
+.blk{animation:wave 3.4s ease-in-out infinite alternate}
+.floaty{animation:floaty 6s ease-in-out infinite alternate}
+.pkt{animation:drop 3.4s linear infinite}
+.in{animation:rise .6s cubic-bezier(.23,1,.32,1) both}
+.in2{animation:rise .6s cubic-bezier(.23,1,.32,1) 70ms both}
+@supports (animation-timeline:view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+}
+</style>
+</helmet>
+<div class="light" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
+
+<div class="hero dark" style="position:relative; overflow:hidden; background:#120B08; color:#F6EFE4; min-height:min(100vh, 940px)">
+<div class="hero__bg" aria-hidden="true"><canvas class="hero__gl"></canvas><div class="hero__scrim"></div></div>
+<header style="position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:22px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px">
+<a href="#top" style="display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font-weight:600"><span style="display:grid; place-items:center; width:36px; height:36px; background:#FD7F2D; color:#120B08; font-family:'Geist Mono',monospace; font-size:13px; font-weight:500">PM</span>Pourya Mansouri</a>
+<nav style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 26px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase">
+<a href="#tours" style="color:var(--mute); text-decoration:none; padding:12px 0">Tours</a>
+<a href="Courses.dc.html" style="color:var(--mute); text-decoration:none; padding:12px 0">Courses</a>
+<a href="#approach" style="color:var(--mute); text-decoration:none; padding:12px 0">Approach</a>
+<a href="#path" style="color:var(--mute); text-decoration:none; padding:12px 0">Path</a>
+<a class="press" href="#contact" style="color:#120B08; background:#FD7F2D; text-decoration:none; padding:13px 18px">Get in touch</a>
+</nav>
+</header>
+
+<section id="top" onPointerMove="{{ tiltHero }}" onPointerLeave="{{ untiltHero }}" style="position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:40px 32px 72px; display:flex; flex-wrap:wrap; align-items:center; gap:40px 56px">
+<div class="in" style="flex:1 1 430px; min-width:0; display:flex; flex-direction:column; gap:26px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">Technical Lead · Solution Architect · Tehran</div>
+<h1 style="margin:0; font-size:clamp(44px,6.2vw,84px); line-height:.98; letter-spacing:-.035em; font-weight:600; text-wrap:balance">Rebuild the platform. Never stop the business.</h1>
+<p style="margin:0; max-width:560px; font-size:19px; color:var(--ink2)">I'm Pourya. I've led a ~30-microservice platform that 7M+ people open every day, and turned a phone-only shop into a multi-category marketplace without ever freezing it.</p>
+<p style="margin:0; max-width:560px; color:var(--mute)">This site is not a brochure. Take both platforms apart, one layer at a time, and learn how systems this size actually stay up.</p>
+<div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:6px">
+<a class="press" href="MyIrancell.dc.html" style="display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 24px; background:#FD7F2D; color:#120B08; font-weight:600; text-decoration:none">Start the MyIrancell tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></a>
+<a class="press" href="GSM.dc.html" style="display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 24px; border:1px solid var(--line2); color:var(--ink); font-weight:500; text-decoration:none">Refactor a live marketplace</a>
+</div>
+</div>
+
+<div class="in2" style="flex:1 1 400px; min-width:0">
+<div style="position:relative; height:660px">
+<div class="blkfield" aria-hidden="true" style="position:absolute; inset:0 -60px; perspective:1400px; overflow:hidden; -webkit-mask-image:radial-gradient(ellipse 76% 62% at 50% 58%, #000 50%, transparent 100%); mask-image:radial-gradient(ellipse 76% 62% at 50% 58%, #000 50%, transparent 100%)">
+<div style="position:absolute; left:50%; top:66%; width:0; height:0; transform-style:preserve-3d">
+<div ref="{{ fieldRef }}" style="transform-style:preserve-3d; transform:rotateX(62deg) rotateZ(-40deg); will-change:transform">
+<sc-for list="{{ blocks }}" as="b" hint-placeholder-count="63">
+<div class="blk" style="position:absolute; left:{{ b.x }}; top:{{ b.y }}; width:84px; height:84px; transform-style:preserve-3d; transform:translateZ({{ b.z }}); animation-delay:{{ b.delay }}">
+<div style="position:absolute; left:0; top:100%; width:100%; height:120px; transform-origin:top; transform:rotateX(-90deg); background:{{ b.front }}"></div>
+<div style="position:absolute; left:0; top:0; width:120px; height:100%; transform-origin:left; transform:rotateY(90deg); background:{{ b.side }}"></div>
+<div style="position:absolute; inset:0; background:{{ b.top }}"></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="position:absolute; inset:0; perspective:1300px; display:grid; place-items:center">
+<div class="floaty" style="width:min(74%, 400px); transform-style:preserve-3d">
+<div ref="{{ cardRef }}" style="position:relative; aspect-ratio:3 / 4; transform-style:preserve-3d; transform:rotateY(-13deg) rotateX(4deg); will-change:transform">
+<img src="/_blob/ec70be342a82616f17d3decd8b39e0c9" alt="Portrait of Pourya Mansouri" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 50%; border-radius:6px; box-shadow:0 44px 90px rgba(0,0,0,.6)">
+<div ref="{{ sheenRef }}" aria-hidden="true" style="position:absolute; inset:0; border-radius:6px; background:linear-gradient(115deg, rgba(255,255,255,.34), rgba(255,255,255,0) 46%); opacity:.5; mix-blend-mode:soft-light; pointer-events:none"></div>
+<div aria-hidden="true" style="position:absolute; left:-9%; top:-5%; width:46px; height:46px; border-left:3px solid #FD7F2D; border-top:3px solid #FD7F2D; transform:translateZ(46px)"></div>
+<div aria-hidden="true" style="position:absolute; right:-6%; bottom:-4%; width:46px; height:46px; border-right:3px solid #FD7F2D; border-bottom:3px solid #FD7F2D; transform:translateZ(46px)"></div>
+<div style="position:absolute; left:-4%; bottom:-9%; font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); transform:translateZ(30px)">Pourya Mansouri</div>
+<div style="position:absolute; right:0; bottom:-11%; font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); transform:translateZ(30px)">Tehran, IR</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Results" style="position:relative; z-index:1; border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+<div style="max-width:1240px; margin:0 auto; padding:36px 32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:28px 40px">
+<div class="rv"><div style="font-size:54px; font-weight:600; letter-spacing:-.03em; line-height:1">7M+</div><div style="margin-top:10px; color:var(--mute); font-size:15px">people a day on MyIrancell</div></div>
+<div class="rv"><div style="font-size:54px; font-weight:600; letter-spacing:-.03em; line-height:1">3M+</div><div style="margin-top:10px; color:var(--mute); font-size:15px">financial transactions a day, same platform</div></div>
+<div class="rv"><div style="font-size:54px; font-weight:600; letter-spacing:-.03em; line-height:1; color:var(--acc)">10×</div><div style="margin-top:10px; color:var(--mute); font-size:15px">product variety at GSM, in six months</div></div>
+<div class="rv"><div style="font-size:54px; font-weight:600; letter-spacing:-.03em; line-height:1">30,000+</div><div style="margin-top:10px; color:var(--mute); font-size:15px">new users in one month, GSM World Cup</div></div>
+</div>
+</section>
+</div>
+
+<section id="anatomy" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="max-width:1240px; margin:0 auto; padding:96px 32px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:40px 56px">
+<div style="flex:1 1 420px; min-width:0">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">Start here</div>
+<h2 style="margin:16px 0 0; font-size:clamp(34px,4.4vw,58px); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-wrap:balance">Every platform is five layers deep.</h2>
+<p style="margin:18px 0 0; max-width:520px; color:var(--mute)">MyIrancell, the GSM marketplace and the World Cup game all share this shape. Move the pointer to look around it, then pick a layer. The tours below open each one up.</p>
+</div>
+<div style="flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:18px">
+<div class="dark" style="position:relative; height:540px; perspective:1800px">
+<div style="position:absolute; left:16px; top:8px; font-family:'Geist Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#65584D">Anatomy of a platform · move the pointer, pick a layer</div>
+<div class="fit" style="position:absolute; left:50%; top:74%; width:0; height:0; transform-style:preserve-3d">
+<div ref="{{ stackRef }}" style="transform-style:preserve-3d; transform:rotateX(57deg) rotateZ(-42deg); will-change:transform">
+<div ref="{{ glowRef }}" aria-hidden="true" style="position:absolute; left:-280px; top:-280px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle, rgba(253,127,45,.3), rgba(253,127,45,0) 66%); transform:translate3d(0,0,-26px)"></div>
+<div style="position:absolute; left:-165px; top:-165px; width:330px; height:330px; border:1px dashed rgba(253,127,45,.35); transform:translateZ(-18px)"></div>
+<sc-for list="{{ layers }}" as="l" hint-placeholder-count="5">
+<div ref="{{ l.ref }}" style="position:absolute; left:0; top:0; transform-style:preserve-3d">
+<div style="position:absolute; left:-150px; top:-150px; width:300px; height:300px; transform-style:preserve-3d; transform:{{ l.tf }}; transition:transform .45s cubic-bezier(.23,1,.32,1)">
+<div style="position:absolute; left:0; top:100%; width:100%; height:18px; transform-origin:top; transform:rotateX(-90deg); background:{{ l.front }}; transition:background .3s ease"></div>
+<div style="position:absolute; left:0; top:0; width:18px; height:100%; transform-origin:left; transform:rotateY(90deg); background:{{ l.side }}; transition:background .3s ease"></div>
+<button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="position:absolute; inset:0; padding:0; border:1px solid {{ l.edge }}; background:{{ l.top }}; text-align:left; transition:background .3s ease, border-color .3s ease">
+<span aria-hidden="true" style="position:absolute; left:14px; top:14px; bottom:54px; width:22px; display:flex; flex-direction:column; gap:8px">
+<sc-for list="{{ l.cells }}" as="c" hint-placeholder-count="6"><span style="flex:1 1 0; background:{{ c.bg }}"></span></sc-for>
+</span>
+<span style="position:absolute; left:14px; right:14px; bottom:14px; font-family:'Geist Mono',monospace; font-size:14px; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; color:{{ l.ink }}">{{ l.n }} · {{ l.name }}</span>
+</button>
+</div>
+</div>
+</sc-for>
+<div class="pkt" aria-hidden="true" style="position:absolute; left:-96px; top:-70px; width:12px; height:12px; border-radius:50%; background:var(--acc2); box-shadow:0 0 14px #FD7F2D; transform:translateZ(150px)"></div>
+<div class="pkt" aria-hidden="true" style="position:absolute; left:40px; top:60px; width:12px; height:12px; border-radius:50%; background:var(--acc2); box-shadow:0 0 14px #FD7F2D; transform:translateZ(90px); animation-delay:-1.3s"></div>
+<div class="pkt" aria-hidden="true" style="position:absolute; left:104px; top:-110px; width:12px; height:12px; border-radius:50%; background:var(--acc2); box-shadow:0 0 14px #FD7F2D; transform:translateZ(220px); animation-delay:-2.4s"></div>
+</div>
+</div>
+</div>
+<div style="display:flex; gap:8px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button class="press" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex:1 1 0; min-width:0; min-height:52px; padding:6px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:1px solid {{ t.edge }}; background:{{ t.bg }}; color:{{ t.ink }}; font-family:'Geist Mono',monospace; font-size:12px; transition:background .2s ease, color .2s ease, border-color .2s ease"><span>{{ t.num }}</span><span>{{ t.name }}</span></button>
+</sc-for>
+</div>
+<div style="border-left:2px solid #FD7F2D; padding:4px 0 4px 18px; min-height:132px">
+<div style="font-size:22px; font-weight:600; letter-spacing:-.01em">{{ cur.title }}</div>
+<p style="margin:8px 0 0; color:var(--ink2)">{{ cur.plain }}</p>
+<p style="margin:8px 0 0; font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ cur.learn }}</p>
+</div>
+</div>
+</section>
+
+<section id="tours" style="max-width:1240px; margin:0 auto; padding:104px 32px 40px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">01 / Guided tours</div>
+<h2 style="margin:16px 0 0; max-width:820px; font-size:clamp(34px,4.4vw,58px); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-wrap:balance">Three systems you can take apart.</h2>
+<p style="margin:18px 0 0; max-width:640px; color:var(--mute)">Each tour starts from a screen you already know how to use, then follows one tap all the way down. No background needed. Engineers will find the trade-offs; everyone else will finally see what "the backend" is.</p>
+<div style="margin-top:44px; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:24px">
+<a class="lift rv" href="MyIrancell.dc.html" style="display:flex; flex-direction:column; gap:18px; padding:32px; background:var(--card); border:1px solid var(--line); color:var(--ink); text-decoration:none">
+<div style="display:flex; justify-content:space-between; gap:16px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)"><span>MTN Irancell · 2023 – 2026</span><span style="color:var(--acc)">6 layers</span></div>
+<div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1.1">MyIrancell, layer by layer</div>
+<p style="margin:0; color:var(--ink2)">Tap "buy a package" on a phone and watch the request travel through the gateway, the services, the queues and the data, on a platform with ~30 microservices.</p>
+<ul style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; font-family:'Geist Mono',monospace; font-size:12.5px; color:var(--mute)">
+<li style="padding:6px 10px; border:1px solid var(--line2)">API contracts</li><li style="padding:6px 10px; border:1px solid var(--line2)">Idempotent payments</li><li style="padding:6px 10px; border:1px solid var(--line2)">Caching</li><li style="padding:6px 10px; border:1px solid var(--line2)">Queues</li><li style="padding:6px 10px; border:1px solid var(--line2)">Observability</li>
+</ul>
+<div style="margin-top:auto; padding-top:10px; font-weight:600; color:var(--acc)">Open the tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></div>
+</a>
+<a class="lift rv" href="GSM.dc.html" style="display:flex; flex-direction:column; gap:18px; padding:32px; background:var(--card); border:1px solid var(--line); color:var(--ink); text-decoration:none">
+<div style="display:flex; justify-content:space-between; gap:16px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)"><span>GSM Group · 2026 – now</span><span style="color:var(--acc)">5 extractions</span></div>
+<div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1.1">Refactor a shop while it sells</div>
+<p style="margin:0; color:var(--ink2)">Pull catalog, search, payments, credit and partners out of a hard-coded, phone-only platform, one at a time, while live traffic never stops.</p>
+<ul style="margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px; font-family:'Geist Mono',monospace; font-size:12.5px; color:var(--mute)">
+<li style="padding:6px 10px; border:1px solid var(--line2)">Strangler fig</li><li style="padding:6px 10px; border:1px solid var(--line2)">Seams</li><li style="padding:6px 10px; border:1px solid var(--line2)">Build vs buy</li><li style="padding:6px 10px; border:1px solid var(--line2)">Standalone services</li>
+</ul>
+<div style="margin-top:auto; padding-top:10px; font-weight:600; color:var(--acc)">Open the tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></div>
+</a>
+</div>
+<div style="margin-top:24px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px">
+<div class="rv" style="padding:26px 28px; border:1px solid var(--line)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)">YelloMart · MTN Irancell</div><p style="margin:10px 0 0; color:var(--ink2)">A product-search platform that sends shoppers to merchant sites. ~10 microservices, architected end to end: a merchant product-creation engine, an approval workflow and a staging preview.</p></div>
+<a class="lift rv" href="WorldCup.dc.html" style="display:flex; flex-direction:column; gap:10px; padding:26px 28px; background:var(--card); border:1px solid var(--line); color:var(--ink); text-decoration:none"><div style="display:flex; justify-content:space-between; gap:12px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)"><span>GSM World Cup · GSM Group</span><span style="color:var(--acc)">7 lessons</span></div><p style="margin:0; color:var(--ink2)">A prediction game that brought in 30,000+ new users in a month. Follow a tap through sign-in codes, a live leaderboard and match-night traffic.</p><div style="margin-top:auto; font-weight:600; color:var(--acc)">Open the tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></div></a>
+<div class="rv" style="padding:26px 28px; border:1px solid var(--line)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)">Partner contracting · GSM Group</div><p style="margin:10px 0 0; color:var(--ink2)">Signing a partner store took about two months of paperwork. It now takes a few clicks and a few days, shipped as a standalone service so the core never froze.</p></div>
+</div>
+</section>
+
+<section id="concepts" style="max-width:1240px; margin:0 auto; padding:96px 32px 40px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">02 / What you'll learn</div>
+<h2 style="margin:16px 0 0; max-width:820px; font-size:clamp(34px,4.4vw,58px); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-wrap:balance">Eight ideas that keep big systems alive.</h2>
+<div style="margin-top:44px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line)">
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">01</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">API gateway</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">One front door for every request: it checks identity, limits abuse and sends you to the right service.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">02</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">API contract</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">A written promise between two teams about what goes in and what comes out, so they can ship without meetings.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">03</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">Idempotency</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">Tap "pay" twice on a bad connection and get charged once. The same request, repeated, has one effect.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">04</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">Caching</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">Remember the answer to a question asked millions of times, and know exactly when to forget it.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">05</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">Events and queues</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">Work that can wait stands in line, so one slow partner never blocks everyone else.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">06</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">Domain-driven design</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">Cut the system along the lines the business already draws: billing is not usage, catalog is not search.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">07</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">Strangler fig</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">Grow the new system around the old one and move one capability at a time, instead of betting on a rewrite.</p></div>
+<div class="rv" style="padding:26px; background:var(--card)"><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">08</div><h3 style="margin:10px 0 6px; font-size:20px; font-weight:600">Observability</h3><p style="margin:0; font-size:15.5px; color:var(--mute)">Metrics, logs and traces that let you ask a running system why it is slow, before your users ask you.</p></div>
+</div>
+<div class="rv" style="margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 32px; padding:24px 28px; background:var(--card); border:1px solid var(--line)"><p style="margin:0; flex:1 1 420px; min-width:0; font-size:19px; color:var(--ink2)">Each idea is a short animated lesson: four steps, about two minutes, tied to the project where it mattered.</p><a class="press" href="Courses.dc.html" style="display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 24px; background:#FD7F2D; color:#120B08; font-weight:600; text-decoration:none">Open the 16 lessons <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></a></div>
+</section>
+
+<section id="approach" style="max-width:1240px; margin:0 auto; padding:96px 32px 40px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">03 / Approach</div>
+<h2 style="margin:16px 0 0; max-width:820px; font-size:clamp(34px,4.4vw,58px); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-wrap:balance">From a business need to a platform that runs.</h2>
+<ol style="margin:44px 0 0; padding:0; list-style:none; display:flex; flex-direction:column">
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:26px 0; border-top:1px solid var(--line)"><div style="flex:0 0 64px; font-family:'Geist Mono',monospace; color:var(--acc)">01</div><h3 style="flex:1 1 300px; margin:0; font-size:26px; font-weight:600; letter-spacing:-.015em">Start from the business need.</h3><p style="flex:2 1 420px; margin:0; color:var(--mute)">Before any design, I sit with business and product until we agree on what the company needs, so engineering follows commercial priorities and not the other way round.</p></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:26px 0; border-top:1px solid var(--line)"><div style="flex:0 0 64px; font-family:'Geist Mono',monospace; color:var(--acc)">02</div><h3 style="flex:1 1 300px; margin:0; font-size:26px; font-weight:600; letter-spacing:-.015em">Choose the solution, then draw it.</h3><p style="flex:2 1 420px; margin:0; color:var(--mute)">I weigh the options, build versus buy included, then define the architecture: service interactions, data flows, API contracts and non-functional requirements.</p></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:26px 0; border-top:1px solid var(--line)"><div style="flex:0 0 64px; font-family:'Geist Mono',monospace; color:var(--acc)">03</div><h3 style="flex:1 1 300px; margin:0; font-size:26px; font-weight:600; letter-spacing:-.015em">Build the team that builds it.</h3><p style="flex:2 1 420px; margin:0; color:var(--mute)">I lead the engineers who deliver it with the habits I formed as a mentor: hands-on work, code reviews and structured feedback.</p></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:26px 0; border-top:1px solid var(--line)"><div style="flex:0 0 64px; font-family:'Geist Mono',monospace; color:var(--acc)">04</div><h3 style="flex:1 1 300px; margin:0; font-size:26px; font-weight:600; letter-spacing:-.015em">Refactor, don't rewrite.</h3><p style="flex:2 1 420px; margin:0; color:var(--mute)">Legacy platforms get modernized in increments. New capabilities launch as standalone services, so the core product never has to be frozen.</p></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:26px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)"><div style="flex:0 0 64px; font-family:'Geist Mono',monospace; color:var(--acc)">05</div><h3 style="flex:1 1 300px; margin:0; font-size:26px; font-weight:600; letter-spacing:-.015em">Deliver on a rhythm.</h3><p style="flex:2 1 420px; margin:0; color:var(--mute)">Design reviews, technical grooming, release-readiness checks and risk-based testing took lead time from months per task to sprint-by-sprint delivery.</p></li>
+</ol>
+</section>
+
+<section id="path" style="max-width:1240px; margin:0 auto; padding:96px 32px 40px">
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">04 / Path</div>
+<h2 style="margin:16px 0 0; max-width:860px; font-size:clamp(34px,4.4vw,58px); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-wrap:balance">Scale at Irancell. Transformation at GSM.</h2>
+<p style="margin:18px 0 0; max-width:640px; color:var(--mute)">Technical Lead at GSM Group today. Before that, promoted twice in 2.5 years at MTN Irancell, to Technical Lead and Solution Architect.</p>
+<div style="margin-top:44px; display:flex; flex-wrap:wrap; gap:40px 56px; align-items:flex-start">
+<div style="flex:1 1 560px; min-width:0; display:flex; flex-direction:column; gap:24px">
+<article class="rv" style="padding:32px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:18px">
+<div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">Jan 2026 – Present · gsm.ir</div>
+<h3 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.15">Technical Lead, GSM Group</h3>
+<div style="display:flex; flex-wrap:wrap; gap:20px 28px"><div style="flex:1 1 130px; min-width:0"><div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--acc)">10×</div><div style="margin-top:8px; font-size:14.5px; color:var(--mute)">product variety in six months</div></div><div style="flex:1 1 130px; min-width:0"><div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--ink)">Days</div><div style="margin-top:8px; font-size:14.5px; color:var(--mute)">to sign a partner store, down from about two months</div></div><div style="flex:1 1 130px; min-width:0"><div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--ink)">30,000+</div><div style="margin-top:8px; font-size:14.5px; color:var(--mute)">new users in the World Cup month</div></div></div>
+<p style="margin:0; color:var(--ink2)">Turned a hard-coded, phone-only sales platform into a multi-category marketplace through incremental refactoring, designed the payment and credit integrations behind new sales and financing models, and moved delivery from months per task to sprint by sprint.</p>
+<div style="display:flex; flex-wrap:wrap; gap:4px 32px"><a href="GSM.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; color:var(--acc); text-decoration:none">Marketplace tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></a><a href="WorldCup.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; color:var(--acc); text-decoration:none">World Cup tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></a></div>
+</article>
+<article class="rv" style="padding:32px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:18px">
+<div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">May 2023 – Jan 2026</div>
+<h3 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.15">Technical Lead · Solution Architect · Backend Engineer, MTN Irancell</h3>
+<div style="display:flex; flex-wrap:wrap; gap:20px 28px"><div style="flex:1 1 130px; min-width:0"><div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--acc)">7M+</div><div style="margin-top:8px; font-size:14.5px; color:var(--mute)">daily active users on MyIrancell</div></div><div style="flex:1 1 130px; min-width:0"><div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--ink)">3M+</div><div style="margin-top:8px; font-size:14.5px; color:var(--mute)">financial transactions a day</div></div><div style="flex:1 1 130px; min-width:0"><div style="font-size:34px; font-weight:600; letter-spacing:-.02em; line-height:1; color:var(--ink)">~30</div><div style="margin-top:8px; font-size:14.5px; color:var(--mute)">microservices on one platform</div></div></div>
+<p style="margin:0; color:var(--ink2)">Designed the APIs and integrations for account, billing, usage, packages and partner-service journeys, and led high-level design, production diagnosis and release coordination. Architected YelloMart, about 10 microservices, end to end.</p>
+<div style="display:flex; flex-wrap:wrap; gap:4px 32px"><a href="MyIrancell.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; color:var(--acc); text-decoration:none">MyIrancell tour <span aria-hidden="true" style="font-family:'Geist Mono',monospace">→</span></a></div>
+</article>
+<div>
+<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); margin:8px 0 12px">Earlier</div>
+<ol style="margin:0; padding:0; list-style:none">
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:4px 32px; padding:18px 0; border-top:1px solid var(--line)"><div style="flex:0 0 170px; font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute); padding-top:3px">Sep 2022 – Mar 2023</div><div style="flex:1 1 380px; min-width:0"><h4 style="margin:0; font-size:18px; font-weight:600">Backend Engineer, RAD Holdings</h4><p style="margin:4px 0 0; font-size:15.5px; color:var(--mute)">Containerized services with FastAPI, PostgreSQL, MongoDB, Redis and RabbitMQ; helped split a monolith into modules with clear owners.</p></div></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:4px 32px; padding:18px 0; border-top:1px solid var(--line)"><div style="flex:0 0 170px; font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute); padding-top:3px">May 2022 – Nov 2023</div><div style="flex:1 1 380px; min-width:0"><h4 style="margin:0; font-size:18px; font-weight:600">Programming Educator and Mentor, Maktab Sharif</h4><p style="margin:4px 0 0; font-size:15.5px; color:var(--mute)">Coached junior Python and Django developers through projects, code reviews and structured feedback.</p></div></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:4px 32px; padding:18px 0; border-top:1px solid var(--line)"><div style="flex:0 0 170px; font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute); padding-top:3px">Jun 2017 – Sep 2021</div><div style="flex:1 1 380px; min-width:0"><h4 style="margin:0; font-size:18px; font-weight:600">Blast Furnace Electrical Engineer, MIDHCO</h4><p style="margin:4px 0 0; font-size:15.5px; color:var(--mute)">Led a 16-person technical team for 4+ years in a 24/7 industrial environment.</p></div></li>
+<li class="rv" style="display:flex; flex-wrap:wrap; gap:4px 32px; padding:18px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)"><div style="flex:0 0 170px; font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute); padding-top:3px">2010 – 2014</div><div style="flex:1 1 380px; min-width:0"><h4 style="margin:0; font-size:18px; font-weight:600">B.Eng., Electrical and Electronics Engineering</h4><p style="margin:4px 0 0; font-size:15.5px; color:var(--mute)">Shahid Bahonar University of Kerman.</p></div></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" onPointerMove="{{ tiltEnd }}" onPointerLeave="{{ untiltEnd }}" style="margin-top:96px; background:#F6EFE4; color:#120B08">
+<div style="max-width:1240px; margin:0 auto; padding:96px 32px 40px">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:48px 72px">
+<figure class="rv" style="flex:1 1 440px; min-width:0; margin:0; perspective:1300px">
+<img ref="{{ endRef }}" src="/_blob/a73adb7939ff5cf627df2eb50bf65b68" alt="Pourya Mansouri at his desk, with Tehran behind the window" style="display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:6px; box-shadow:0 36px 70px rgba(18,11,8,.28); transform:rotateY(8deg) rotateX(2deg); will-change:transform">
+<figcaption style="margin-top:22px; font-family:'Geist Mono',monospace; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:#65584D">Tehran</figcaption>
+</figure>
+<div style="flex:1 1 440px; min-width:0">
+<h2 class="rv" style="margin:0; font-size:clamp(38px,5vw,72px); line-height:1; letter-spacing:-.035em; font-weight:600; text-wrap:balance">Have a platform that can't afford to stop?</h2>
+<p style="margin:24px 0 0; max-width:520px; font-size:19px; color:#3A2C22">Let's talk about modernizing it while it keeps running.</p>
+<div style="margin-top:36px; display:flex; flex-wrap:wrap; gap:14px">
+<a class="press" href="mailto:pourya.mansouri@hotmail.com" style="display:inline-flex; align-items:center; min-height:56px; padding:0 26px; background:#120B08; color:#F6EFE4; font-weight:600; text-decoration:none; overflow-wrap:anywhere">pourya.mansouri@hotmail.com</a>
+<a class="press" href="https://www.linkedin.com/in/pouryamansouri/" style="display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:0 26px; border:1px solid rgba(18,11,8,.4); color:#120B08; font-weight:500; text-decoration:none">LinkedIn <span aria-hidden="true" style="font-family:'Geist Mono',monospace">↗</span></a>
+</div>
+</div>
+</div>
+<div style="margin-top:88px; padding-top:22px; border-top:1px solid rgba(18,11,8,.16); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; font-family:'Geist Mono',monospace; font-size:12.5px; color:#65584D"><span>© 2026 Pourya Mansouri · Tehran, Iran</span><span>Diagrams are teaching models, not maps of production systems.</span></div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7340}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { sel: 4 };
+    this.f = { hero: { c: [0, 0, 0], t: [0, 0, 0] }, stack: { c: [0, 0, 0], t: [0, 0, 0] }, end: { c: [0, 0, 0], t: [0, 0, 0] } };
+    this.els = [];
+    this.stackRef = (el) => { this.stack = el; };
+    this.glowRef = (el) => { this.glow = el; };
+    this.cardRef = (el) => { this.card = el; };
+    this.sheenRef = (el) => { this.sheen = el; };
+    this.fieldRef = (el) => { this.field = el; };
+    this.endRef = (el) => { this.endImg = el; };
+    const follow = (name) => (e) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      this.f[name].t = [(e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5, 1];
+      this.kick();
+    };
+    const rest = (name) => () => { this.f[name].t = [0, 0, 0]; this.kick(); };
+    this.tiltHero = follow('hero'); this.untiltHero = rest('hero');
+    this.tilt = follow('stack'); this.untilt = rest('stack');
+    this.tiltEnd = follow('end'); this.untiltEnd = rest('end');
+  }
+  kick() {
+    if (this.raf) return;
+    this.last = performance.now();
+    const step = (t) => {
+      const k = 1 - Math.exp(-Math.min(64, t - this.last) / 130);
+      this.last = t;
+      let left = 0;
+      Object.keys(this.f).forEach((n) => { const o = this.f[n]; for (let i = 0; i < 3; i++) { o.c[i] += (o.t[i] - o.c[i]) * k; left += Math.abs(o.t[i] - o.c[i]); } });
+      this.paint();
+      this.raf = left > 0.003 ? requestAnimationFrame(step) : null;
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+  paint() {
+    const h = this.f.hero.c, c = this.f.stack.c, e = this.f.end.c;
+    if (this.card) this.card.style.transform = 'rotateY(' + (-13 + h[0] * 30).toFixed(2) + 'deg) rotateX(' + (4 - h[1] * 18).toFixed(2) + 'deg) translateZ(' + (h[2] * 24).toFixed(1) + 'px)';
+    if (this.sheen) { this.sheen.style.opacity = (0.5 + h[0] * 0.7).toFixed(3); }
+    if (this.field) this.field.style.transform = 'rotateX(' + (62 - h[1] * 6).toFixed(2) + 'deg) rotateZ(' + (-40 + h[0] * 12).toFixed(2) + 'deg)';
+    if (this.stack) this.stack.style.transform = 'rotateX(' + (57 - c[1] * 16).toFixed(2) + 'deg) rotateZ(' + (-42 + c[0] * 30).toFixed(2) + 'deg)';
+    this.els.forEach((el, i) => {
+      if (el) el.style.transform = 'translate3d(' + (c[0] * (i - 2) * 18).toFixed(1) + 'px,' + (c[1] * (i - 2) * 18).toFixed(1) + 'px,' + (c[2] * i * 8).toFixed(1) + 'px)';
+    });
+    if (this.glow) this.glow.style.transform = 'translate3d(' + (c[0] * 180).toFixed(1) + 'px,' + (c[1] * 180).toFixed(1) + 'px,-26px)';
+    if (this.endImg) this.endImg.style.transform = 'rotateY(' + (8 - e[0] * 18).toFixed(2) + 'deg) rotateX(' + (2 + e[1] * 10).toFixed(2) + 'deg)';
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const data = [
+      { n: '05', name: 'Data', title: 'Data and caches', plain: 'Where the truth lives. Databases keep it safe; caches answer the questions asked a million times a day.', learn: 'Learn: why a cache is easy to add and hard to keep honest.' },
+      { n: '04', name: 'Events', title: 'Events and queues', plain: 'Work that can wait stands in line here, so a slow partner never blocks a payment.', learn: 'Learn: what "eventually" means when money is involved.' },
+      { n: '03', name: 'Services', title: 'Domain services', plain: 'Small services that each own one job: account, billing, usage, packages, partners.', learn: 'Learn: how ~30 services stay independent and still agree.' },
+      { n: '02', name: 'Edge', title: 'Edge and API contracts', plain: 'The front door. It checks who you are, limits abuse and routes each request by an agreed contract.', learn: 'Learn: why the contract matters more than the code behind it.' },
+      { n: '01', name: 'Experience', title: 'The experience', plain: 'The screen in your hand. One tap, like buying a data package, starts a chain of requests.', learn: 'Learn: one tap is rarely one call.' }
+    ];
+    const blocks = [];
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 9; c++) {
+      const z = 14 + ((c * 37 + r * 61 + c * r * 13) % 7) * 13, hot = (c * 5 + r * 3) % 17 === 0, t = Math.round(42 + z * 0.42);
+      blocks.push({ x: ((c - 4.5) * 92) + 'px', y: ((r - 3.5) * 92) + 'px', z: z + 'px', delay: '-' + ((c * 0.45 + r * 0.62) % 3.4).toFixed(2) + 's',
+        top: hot ? '#9A3F10' : 'rgb(' + t + ',' + Math.round(t * 0.66) + ',' + Math.round(t * 0.48) + ')', front: hot ? '#5E2508' : '#1E140E', side: hot ? '#3F1905' : '#150D09' });
+    }
+    const sel = this.state.sel;
+    const layers = data.map((d, i) => {
+      const on = i === sel;
+      const z = i * 62 + (i > sel ? 44 : on ? 22 : 0);
+      return {
+        ...d, on: on ? 'true' : 'false',
+        tf: 'translateZ(' + z + 'px)',
+        top: on ? '#FD7F2D' : 'var(--card2)',
+        front: on ? '#C9500F' : '#1E140E',
+        side: on ? '#8E3607' : '#150D09',
+        edge: on ? 'var(--acc2)' : 'var(--line2)',
+        ink: on ? '#120B08' : 'var(--ink)',
+        cells: [0, 1, 2, 3, 4, 5].map((k) => ({ bg: on ? 'rgba(18,11,8,' + (k % 3 === i % 3 ? '.55' : '.2') + ')' : 'rgba(246,239,228,' + (k % 3 === i % 3 ? '.3' : '.1') + ')' })),
+        pick: () => this.setState({ sel: i }),
+        ref: (el) => { this.els[i] = el; }
+      };
+    });
+    const tabs = layers.slice().reverse().map((l) => ({
+      num: l.n, name: l.name, on: l.on, pick: l.pick,
+      bg: l.on === 'true' ? '#FD7F2D' : 'transparent',
+      ink: l.on === 'true' ? '#120B08' : 'var(--ink2)',
+      edge: l.on === 'true' ? '#FD7F2D' : 'var(--line2)'
+    }));
+    return { layers, tabs, cur: data[sel], blocks, tilt: this.tilt, untilt: this.untilt, tiltHero: this.tiltHero, untiltHero: this.untiltHero, tiltEnd: this.tiltEnd, untiltEnd: this.untiltEnd, stackRef: this.stackRef, glowRef: this.glowRef, cardRef: this.cardRef, sheenRef: this.sheenRef, fieldRef: this.fieldRef, endRef: this.endRef };
+  }
+}
+</script>
+</body>
+</html>
