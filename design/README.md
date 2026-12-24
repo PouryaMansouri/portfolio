@@ -19,7 +19,7 @@ The built pages load React from `site/vendor/` and are rendered by
 | `MyIrancell.dc.html` | Tour 1: tap a marker on the real app screens, follow the request through six layers |
 | `GSM.dc.html` | Tour 2: the gsm.ir home page with markers, and the refactor-in-steps 3D scene |
 | `WorldCup.dc.html` | Tour 3: the World Cup landing page with seven network and work lessons |
-| `Courses.dc.html` | 8 tracks, 16 four-step lessons on one shared 3D platform map |
+| `Courses.dc.html` | 8 tracks, 16 four-step lessons, each step with its own drawn scene (assembled from `design/src/`) |
 | `canvas.json` | Position and size of each page on the canvas |
 
 ## Images
