@@ -16,9 +16,9 @@ The built pages load React from `site/vendor/` and are rendered by
 | File | What it is |
 | --- | --- |
 | `Main.dc.html` | Home: 3D portrait hero over a moving block field, five-layer platform model, tours, path, closing photo |
-| `MyIrancell.dc.html` | Tour 1: tap a marker on the real app screens, follow the request through six layers |
-| `GSM.dc.html` | Tour 2: the gsm.ir home page with markers, and the refactor-in-steps 3D scene |
-| `WorldCup.dc.html` | Tour 3: the World Cup landing page with seven network and work lessons |
+| `MyIrancell.dc.html` | Tour 1: buy a package on a working phone, break the platform, protect it (5 missions) |
+| `GSM.dc.html` | Tour 2: six months to rebuild a shop that never closes (5 missions) |
+| `WorldCup.dc.html` | Tour 3: play and run a match night (6 missions) |
 | `Courses.dc.html` | 8 tracks, 16 four-step lessons, each step with its own drawn scene (assembled from `design/src/`) |
 | `canvas.json` | Position and size of each page on the canvas |
 
@@ -57,3 +57,14 @@ After editing: `python3 design/src/home_build.py && python3 design/build_site.py
 
 GSAP 3.13 and ScrollTrigger are vendored in `site/vendor/` and loaded only by the home page.
 
+## Tour sources
+
+The three tours are playable simulations. `design/src/tour_build.py` assembles each page from:
+
+- `tour_page.html` — the shared page: header, stage layout, panels and styles
+- `engine.js` — the drawing kit shared with the lessons
+- `kit.js` — the live stage: requests sent on demand, parts that appear or fail, narration, missions, saved progress, the camera used on phones
+- `tour_irancell.js`, `tour_gsm.js`, `tour_worldcup.js` — the rules, text and phone screens of each tour
+- `blobs.txt` — ids of the two mobile captures in the design canvas
+
+After editing: `python3 design/src/tour_build.py && python3 design/build_site.py`.

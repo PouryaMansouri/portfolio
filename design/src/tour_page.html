@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>@@DOCTITLE@@</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF8}
+.light{--bg:#FBFAF8;--card:#FFFFFF;--card2:#F2EEE9;--ink:#15110E;--ink2:#3D3631;--mute:#6B625B;--line:rgba(21,17,14,.1);--line2:rgba(21,17,14,.24);--acc:#B4470B;--acc2:#8E3607}
+a{color:var(--acc)}a:hover{color:var(--acc2)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #FD7F2D;outline-offset:3px}
+.navt a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15.5px;transition:background-color .2s ease}
+.navt a.on{background:var(--ink);color:var(--bg)}
+.press{transition:transform .14s cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+.sim{scroll-margin-top:12px}
+.sim button{transition:transform .14s cubic-bezier(.23,1,.32,1),background-color .2s ease,border-color .2s ease,color .2s ease}
+.sim button:active{transform:scale(.97)}
+.sim button:disabled{cursor:default;opacity:.55}
+.sim .tabs{display:flex;flex-wrap:wrap;gap:8px;scroll-margin-top:12px}
+.sim .tab{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 8px;border:0;border-radius:999px;background:var(--card2);font-weight:600;font-size:15.5px}
+.sim .tab .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFFFFF;font-size:14px}
+.sim .tab.got .n{background:#4FC48F;color:#0E2A1D}
+.sim .tab.on{background:var(--ink);color:#FBFAF8}.sim .tab.on .n{color:var(--ink)}
+.sim .stage{position:relative;margin-top:14px;height:clamp(630px,calc(100vh - 226px),760px);border-radius:28px;overflow:hidden;background:radial-gradient(1100px 620px at 52% 42%,#2A1D15 0%,#17100C 62%,#120C09 100%);color:#F6EFE4}
+.sim .view,.sim .scene{position:absolute;inset:0}
+.sim .scene g[data-id]{transform-box:fill-box}
+.sim .tap{cursor:pointer;outline:none}
+.sim .tap:focus-visible{filter:drop-shadow(0 0 5px #FD7F2D)}
+@media (hover:hover) and (pointer:fine){.sim .tap:hover{filter:brightness(1.07) drop-shadow(0 0 7px rgba(253,127,45,.55))}}
+.sim .meters{position:absolute;left:350px;right:356px;top:22px;display:flex;justify-content:center;gap:12px 38px;pointer-events:none}
+.sim .meters small{display:block;font-size:13px;color:#B3A396;white-space:nowrap}
+.sim .meters b{display:block;margin-top:2px;font-size:25px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.sim .meters .bad b{color:#FF8A8D}.sim .meters .ok b{color:#6FDCA9}
+.sim .say{position:absolute;left:340px;right:346px;bottom:24px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.sim .say span{display:block;max-width:560px;font-size:21px;font-weight:500;line-height:1.35;letter-spacing:-.01em;text-align:center;text-wrap:balance;text-shadow:0 1px 10px #17100C,0 0 22px #17100C}
+.sim .phone{position:absolute;left:38px;top:calc(50% - 22px);width:264px;height:536px;box-sizing:border-box;padding:10px;border-radius:46px;background:#0B0705;border:1px solid #4A382B;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #2A1D15;transform:translateY(-50%) perspective(1100px) rotateY(12deg);transition:transform .25s ease-out}
+.sim .screen{position:relative;box-sizing:border-box;height:100%;border-radius:36px;overflow:hidden;background:#FFFDF9;color:#15110E;padding:14px 18px 16px;display:flex;flex-direction:column;font-size:15px}
+.sim .side{position:absolute;right:20px;top:20px;bottom:20px;width:318px;box-sizing:border-box;border-radius:20px;background:#FBFAF8;color:#15110E;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sim .side-in{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
+.sim .side-in>div{display:flex;flex-direction:column;gap:12px}.sim .side-in>div:empty{display:none}
+.sim .side .k{font-size:14px;font-weight:600;color:var(--acc)}
+.sim .side h2{margin:-6px 0 0;font-size:25px;line-height:1.12;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+.sim .side p{margin:0;font-size:16px;line-height:1.5;color:var(--ink2)}
+.sim .side p.won{padding:14px 16px;border-radius:14px;background:#E4F6EC;color:#123524}
+.sim .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.35}
+.sim .steps li{display:flex;gap:10px;color:var(--mute)}
+.sim .steps li span{flex:0 0 20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.sim .steps li.cur{color:var(--ink);font-weight:600}.sim .steps li.cur span{border-color:#FD7F2D}
+.sim .steps li.ok{color:var(--ink2)}.sim .steps li.ok span{background:#4FC48F;border-color:#4FC48F;color:#0E2A1D}
+.sim .go{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;box-sizing:border-box;border:0;border-radius:14px;background:#FD7F2D;color:#15110E;font-weight:600;font-size:16px;text-decoration:none;text-align:center;line-height:1.2}
+.sim .alt{min-height:46px;padding:8px 14px;border:1px solid var(--line2);border-radius:14px;background:transparent;font-weight:600;font-size:15.5px}
+.sim .grp{margin-top:2px;font-size:14px;font-weight:600;color:var(--mute)}
+.sim .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 12px 8px 14px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;text-align:left}
+.sim .sw b{display:block;font-size:15.5px;font-weight:600;line-height:1.2}.sim .sw small{display:block;margin-top:2px;font-size:13.5px;color:var(--mute);line-height:1.25}
+.sim .sw.mini{min-height:44px;padding:6px 10px 6px 14px}.sim .sw.mini small{display:none}
+.sim .sw i{flex:0 0 42px;height:26px;border-radius:13px;background:#D8D0C7;position:relative;transition:background-color .2s ease}
+.sim .sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.sim .sw.on i::after{transform:translateX(16px)}.sim .sw.fix.on i{background:#2FA873}.sim .sw.brk.on i{background:#E5565B}
+.sim .tools{position:absolute;left:38px;width:264px;bottom:18px;display:flex;justify-content:center;gap:8px}
+.sim .tools button{min-height:36px;padding:0 12px;border:1px solid rgba(246,239,228,.24);border-radius:999px;background:rgba(18,11,8,.6);color:#F6EFE4;font-size:13.5px;font-weight:500}
+.sim .pop{position:absolute;width:264px;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#FFFFFF;color:#15110E;box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:4}
+.sim .pop[hidden]{display:none}
+.sim .pop b{display:block;padding-right:28px;font-size:17px}.sim .pop p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.sim .pop button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:transparent;font-size:20px;line-height:1}
+.sim .under{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.sim .trace,.sim .earned{background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:0 1px 2px rgba(21,17,14,.05),0 8px 28px rgba(21,17,14,.05)}
+.sim .uh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.sim .uh h3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.015em}
+.sim .cnt{color:var(--mute);font-size:15px}
+.sim .seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--card2)}
+.sim .seg button{min-height:38px;padding:0 15px;border:0;border-radius:999px;background:transparent;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.sim .seg button[aria-pressed="true"]{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 3px rgba(21,17,14,.16)}
+.sim .trace ol{list-style:none;margin:12px 0 0;padding:0}
+.sim .trace li{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.sim .trace .tn{flex:0 0 22px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sim .trace .code{font-family:'Geist Mono',monospace;font-size:13.5px;overflow-wrap:anywhere;line-height:1.7}
+.sim .trace li.bad{color:#B0282D}
+.sim .empty{margin:12px 0 0;color:var(--mute);font-size:16px}
+.sim .cards{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sim .card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:96px;box-sizing:border-box;padding:14px 16px;border:1px dashed var(--line2);border-radius:16px;background:transparent;color:var(--mute);text-align:left;text-decoration:none;font-size:15.5px;line-height:1.25}
+.sim .card b{font-weight:600}.sim .card small{font-size:13.5px}
+.sim .card.got{border:1px solid transparent;background:#E4F6EC;color:#123524}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(253,127,45,.65)}70%,100%{box-shadow:0 0 0 13px rgba(253,127,45,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes come{from{transform:translateY(-120%)}}
+@media (prefers-reduced-motion:no-preference){.sim .hint{animation:ring 1.5s ease-out infinite}.sim .spin{animation:spin .8s linear infinite}.sim .ph-sms{animation:come .35s cubic-bezier(.23,1,.32,1)}.sim .ring .arc{transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1)}}
+.sim .ph-bar{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;padding:0 6px}
+.sim .sig{display:inline-flex;align-items:flex-end;gap:2px;height:14px}.sim .sig i{width:4px;border-radius:1px;background:#D8D0C7}.sim .sig .on{background:#15110E}.sim .sig .low{background:#E5565B}
+.sim .ph-h{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.sim .ph-sms{position:absolute;left:10px;right:10px;top:10px;padding:11px 14px;border-radius:18px;background:#15110E;color:#FBFAF8;font-size:14px;line-height:1.35;z-index:2;box-shadow:0 10px 24px rgba(0,0,0,.25)}.sim .ph-sms b{display:block;font-size:12.5px;color:#FFC08F}
+.sim .ring{position:relative;width:164px;height:164px;margin:12px auto 10px}.sim .ring svg{width:100%;height:100%}
+.sim .ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.sim .ring b{font-size:34px;line-height:1;letter-spacing:-.03em}.sim .ring span{margin-top:4px;font-size:13.5px;color:var(--mute)}
+.sim .row{display:flex;justify-content:space-between;padding:12px 2px;border-top:1px solid #EFE7DC;font-variant-numeric:tabular-nums}
+.sim .ph-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:16px;background:#FD7F2D;color:#15110E;font-weight:600;font-size:16px}
+.sim .ph-2{margin-top:8px;min-height:44px;border:0;border-radius:14px;background:#F2EEE9;font-weight:600;font-size:14.5px}
+.sim .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(21,17,14,.3);border-top-color:#15110E}
+.sim .ph-msg{margin-top:auto;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.3;font-weight:500;color:var(--mute);border-radius:12px;padding:0 8px}
+.sim .ph-msg.ok{background:#E4F6EC;color:#123524}.sim .ph-msg.bad{background:#FBE3E4;color:#8A1D22}
+@@CSS@@
+@media (max-width:1120px){
+.sim .stage{height:auto;overflow:clip;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px 20px;padding:0 20px 20px}
+.sim .view{position:sticky;inset:auto;top:0;z-index:3;grid-column:1/-1;height:410px;margin:0 -20px;background:#17100C;box-shadow:0 14px 26px -12px rgba(0,0,0,.7)}
+.sim .meters{left:0;right:0;top:0;padding:14px 12px 22px;gap:8px 22px;background:linear-gradient(#17100C 66%,rgba(23,16,12,0))}.sim .meters b{font-size:20px}.sim .meters small{font-size:12.5px}
+.sim .say{left:0;right:0;bottom:0;padding:26px 16px 14px;background:linear-gradient(rgba(23,16,12,0),#17100C 46%)}.sim .say span{font-size:17.5px}
+.sim .phone{position:relative;left:auto;top:auto;transform:none !important;margin:0 auto}
+.sim .side{position:relative;right:auto;top:auto;bottom:auto;width:auto;overflow:visible}
+.sim .tools{position:static;width:auto;grid-column:1/-1;justify-content:center}
+.sim .under{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+.sim .stage{grid-template-columns:minmax(0,1fr);border-radius:22px;padding:0 12px 16px}.sim .view{height:330px;margin:0 -12px}.sim .say span{font-size:16px;line-height:1.3}
+.sim .view{order:0}.sim .side{order:1}.sim .phone{order:2}.sim .tools{order:3}
+.sim .meters{gap:6px 14px;padding-top:10px}.sim .meters b{font-size:18px;white-space:nowrap}.sim .meters small{font-size:12px}
+.sim .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*clamp(16px,2.3vw,32px));padding:4px clamp(16px,2.3vw,32px)}.sim .tab{flex:0 0 auto}
+.sim .meters small{white-space:normal;line-height:1.2}
+.navt .opt{display:none}
+}
+</style>
+</helmet>
+<div class="light" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:18px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:clip">
+<header style="max-width:1440px; margin:0 auto; box-sizing:border-box; padding:14px clamp(16px,2.3vw,32px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px">
+<a href="Main.dc.html" style="display:flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none; font-weight:600; font-size:17px"><span aria-hidden="true" style="width:10px; height:10px; border-radius:50%; background:#FD7F2D"></span>Pourya Mansouri</a>
+<nav class="navt" aria-label="Tours" style="display:flex; flex-wrap:wrap; align-items:center; gap:4px">
+<a href="MyIrancell.dc.html"@@ON1@@>MyIrancell</a><a href="GSM.dc.html"@@ON2@@>GSM</a><a href="WorldCup.dc.html"@@ON3@@>World Cup</a><a class="opt" href="Courses.dc.html">Lessons</a>
+</nav>
+</header>
+<div style="max-width:1440px; margin:0 auto; box-sizing:border-box; padding:8px clamp(16px,2.3vw,32px) 0">
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 48px">
+<h1 style="margin:0; flex:1.6 1 560px; font-size:clamp(32px,3.1vw,46px); line-height:1.05; letter-spacing:-.04em; font-weight:600; text-wrap:balance">@@H1@@</h1>
+<p style="margin:0; flex:1 1 380px; max-width:560px; font-size:16.5px; line-height:1.45; color:var(--mute); text-wrap:pretty">@@LEAD@@</p>
+</div>
+<div class="sim" ref="{{ simRef }}" style="margin-top:18px; min-height:760px"></div>
+<p style="margin:16px 0 0; font-size:15px; color:var(--mute)">@@FOOT@@</p>
+</div>
+<section aria-label="The real project" style="max-width:1200px; margin:0 auto; box-sizing:border-box; padding:clamp(80px,9vw,130px) 32px 0">
+@@REAL@@
+</section>
+<section style="max-width:1200px; margin:0 auto; box-sizing:border-box; padding:clamp(72px,8vw,110px) 32px clamp(56px,6vw,80px)">
+<a class="press" href="@@NEXTHREF@@" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 32px; padding:clamp(28px,4vw,48px); border-radius:28px; background:var(--ink); color:#FBFAF8; text-decoration:none"><span style="font-size:clamp(26px,3vw,40px); font-weight:600; letter-spacing:-.03em; line-height:1.1; text-wrap:balance">@@NEXTTEXT@@</span><span style="display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:999px; background:#FD7F2D; color:#15110E; font-weight:600">@@NEXTCTA@@</span></a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":@@HEIGHT@@}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+    this.simRef = (el) => { this.simEl = el; };
+  }
+  componentDidMount() { if (this.simEl && !this.sim) { const Tour = this.makeTour(); this.sim = new Tour(this.simEl); } }
+  componentWillUnmount() { if (this.sim) { this.sim.destroy(); this.sim = null; } }
+  renderVals() { return { simRef: this.simRef }; }
+  makeTour() {
+/*ENGINE*/
+/*KIT*/
+/*TOUR*/
+    return Tour;
+  }
+}
+</script>
+</body>
+</html>

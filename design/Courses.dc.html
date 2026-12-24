@@ -260,7 +260,7 @@ class Component extends DCLogic {
       let s = prism(x, y, z, w, d, h, o.pal || 'cream') + fx(o, (p) => prism(x, y, z, w, d, h, p));
       s += '<path d="M' + t[0] + ',' + t[1] + 'L' + u[0] + ',' + u[1] + '" stroke="#F6EFE4" stroke-width="2"/><circle cx="' + u[0] + '" cy="' + u[1] + '" r="3.5" fill="#FD7F2D"/>';
       s += '<path d="M' + (u[0] - 9) + ',' + (u[1] - 6) + 'a11,11 0 0 1 18,0M' + (u[0] - 15) + ',' + (u[1] - 10) + 'a19,19 0 0 1 30,0" fill="none" stroke="#FD7F2D" stroke-width="1.6" stroke-linecap="round"/>';
-      if (name) s += txt(name, 'translate(' + u[0] + ',' + (u[1] - 26) + ')', 12, '#F6EFE4', { w: 600 });
+      if (name) s += txt(name, 'translate(' + u[0] + ',' + (u[1] - 26) + ')', 12, '#F6EFE4', { w: 600, halo: 1 });
       P(x + w / 2, y + d / 2, z + h + 2.6);
       return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
     };

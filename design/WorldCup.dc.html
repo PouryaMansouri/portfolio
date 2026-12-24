@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>GSM World Cup tour — the network behind a prediction game</title>
+<title>GSM World Cup: play a match night</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,316 +11,858 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FBFAF8}
-.light{--bg:#FBFAF8;--card:#FFFFFF;--card2:#F2EEE9;--ink:#15110E;--ink2:#3D3631;--mute:#6B625B;--line:rgba(21,17,14,.1);--line2:rgba(21,17,14,.24);--grid:rgba(21,17,14,.06);--acc:#B4470B;--acc2:#8E3607}
-.dark{--bg:#120B08;--card:#1A110C;--card2:#2A1A12;--ink:#F6EFE4;--ink2:#D9CFC2;--mute:#B3A396;--line:rgba(246,239,228,.14);--line2:rgba(246,239,228,.28);--grid:rgba(246,239,228,.07);--acc:#FD7F2D;--acc2:#FFC08F}
+.light{--bg:#FBFAF8;--card:#FFFFFF;--card2:#F2EEE9;--ink:#15110E;--ink2:#3D3631;--mute:#6B625B;--line:rgba(21,17,14,.1);--line2:rgba(21,17,14,.24);--acc:#B4470B;--acc2:#8E3607}
 a{color:var(--acc)}a:hover{color:var(--acc2)}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
-.press{transition:transform .14s cubic-bezier(.23,1,.32,1), background-color .2s ease, color .2s ease, border-color .2s ease !important}
-.press:active{transform:scale(.97)}
-.stage{height:600px}.fit{scale:1.16}
-@media (max-width:1000px){.fit{scale:.74}.stage{height:440px}}
-@media (max-width:620px){.fit{scale:.4}.stage{height:260px}}
-@keyframes flow{from{transform:translateX(-36px)}to{transform:translateX(0)}}
-@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.8);opacity:0}}
-@keyframes bob{from{translate:0 -5px}to{translate:0 5px}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:no-preference){
-.fit{animation:bob 5s ease-in-out infinite alternate}
-.flow{animation:flow .8s linear infinite}
-.ping{animation:ping 1.8s cubic-bezier(.23,1,.32,1) infinite}
-.in{animation:rise .7s cubic-bezier(.23,1,.32,1) both}
+:focus-visible{outline:2px solid #FD7F2D;outline-offset:3px}
+.navt a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15.5px;transition:background-color .2s ease}
+.navt a.on{background:var(--ink);color:var(--bg)}
+.press{transition:transform .14s cubic-bezier(.23,1,.32,1)}.press:active{transform:scale(.97)}
+.sim{scroll-margin-top:12px}
+.sim button{transition:transform .14s cubic-bezier(.23,1,.32,1),background-color .2s ease,border-color .2s ease,color .2s ease}
+.sim button:active{transform:scale(.97)}
+.sim button:disabled{cursor:default;opacity:.55}
+.sim .tabs{display:flex;flex-wrap:wrap;gap:8px;scroll-margin-top:12px}
+.sim .tab{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 8px;border:0;border-radius:999px;background:var(--card2);font-weight:600;font-size:15.5px}
+.sim .tab .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFFFFF;font-size:14px}
+.sim .tab.got .n{background:#4FC48F;color:#0E2A1D}
+.sim .tab.on{background:var(--ink);color:#FBFAF8}.sim .tab.on .n{color:var(--ink)}
+.sim .stage{position:relative;margin-top:14px;height:clamp(630px,calc(100vh - 226px),760px);border-radius:28px;overflow:hidden;background:radial-gradient(1100px 620px at 52% 42%,#2A1D15 0%,#17100C 62%,#120C09 100%);color:#F6EFE4}
+.sim .view,.sim .scene{position:absolute;inset:0}
+.sim .scene g[data-id]{transform-box:fill-box}
+.sim .tap{cursor:pointer;outline:none}
+.sim .tap:focus-visible{filter:drop-shadow(0 0 5px #FD7F2D)}
+@media (hover:hover) and (pointer:fine){.sim .tap:hover{filter:brightness(1.07) drop-shadow(0 0 7px rgba(253,127,45,.55))}}
+.sim .meters{position:absolute;left:350px;right:356px;top:22px;display:flex;justify-content:center;gap:12px 38px;pointer-events:none}
+.sim .meters small{display:block;font-size:13px;color:#B3A396;white-space:nowrap}
+.sim .meters b{display:block;margin-top:2px;font-size:25px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.sim .meters .bad b{color:#FF8A8D}.sim .meters .ok b{color:#6FDCA9}
+.sim .say{position:absolute;left:340px;right:346px;bottom:24px;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.sim .say span{display:block;max-width:560px;font-size:21px;font-weight:500;line-height:1.35;letter-spacing:-.01em;text-align:center;text-wrap:balance;text-shadow:0 1px 10px #17100C,0 0 22px #17100C}
+.sim .phone{position:absolute;left:38px;top:calc(50% - 22px);width:264px;height:536px;box-sizing:border-box;padding:10px;border-radius:46px;background:#0B0705;border:1px solid #4A382B;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #2A1D15;transform:translateY(-50%) perspective(1100px) rotateY(12deg);transition:transform .25s ease-out}
+.sim .screen{position:relative;box-sizing:border-box;height:100%;border-radius:36px;overflow:hidden;background:#FFFDF9;color:#15110E;padding:14px 18px 16px;display:flex;flex-direction:column;font-size:15px}
+.sim .side{position:absolute;right:20px;top:20px;bottom:20px;width:318px;box-sizing:border-box;border-radius:20px;background:#FBFAF8;color:#15110E;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sim .side-in{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
+.sim .side-in>div{display:flex;flex-direction:column;gap:12px}.sim .side-in>div:empty{display:none}
+.sim .side .k{font-size:14px;font-weight:600;color:var(--acc)}
+.sim .side h2{margin:-6px 0 0;font-size:25px;line-height:1.12;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
+.sim .side p{margin:0;font-size:16px;line-height:1.5;color:var(--ink2)}
+.sim .side p.won{padding:14px 16px;border-radius:14px;background:#E4F6EC;color:#123524}
+.sim .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15.5px;line-height:1.35}
+.sim .steps li{display:flex;gap:10px;color:var(--mute)}
+.sim .steps li span{flex:0 0 20px;height:20px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.sim .steps li.cur{color:var(--ink);font-weight:600}.sim .steps li.cur span{border-color:#FD7F2D}
+.sim .steps li.ok{color:var(--ink2)}.sim .steps li.ok span{background:#4FC48F;border-color:#4FC48F;color:#0E2A1D}
+.sim .go{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 16px;box-sizing:border-box;border:0;border-radius:14px;background:#FD7F2D;color:#15110E;font-weight:600;font-size:16px;text-decoration:none;text-align:center;line-height:1.2}
+.sim .alt{min-height:46px;padding:8px 14px;border:1px solid var(--line2);border-radius:14px;background:transparent;font-weight:600;font-size:15.5px}
+.sim .grp{margin-top:2px;font-size:14px;font-weight:600;color:var(--mute)}
+.sim .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 12px 8px 14px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;text-align:left}
+.sim .sw b{display:block;font-size:15.5px;font-weight:600;line-height:1.2}.sim .sw small{display:block;margin-top:2px;font-size:13.5px;color:var(--mute);line-height:1.25}
+.sim .sw.mini{min-height:44px;padding:6px 10px 6px 14px}.sim .sw.mini small{display:none}
+.sim .sw i{flex:0 0 42px;height:26px;border-radius:13px;background:#D8D0C7;position:relative;transition:background-color .2s ease}
+.sim .sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.sim .sw.on i::after{transform:translateX(16px)}.sim .sw.fix.on i{background:#2FA873}.sim .sw.brk.on i{background:#E5565B}
+.sim .tools{position:absolute;left:38px;width:264px;bottom:18px;display:flex;justify-content:center;gap:8px}
+.sim .tools button{min-height:36px;padding:0 12px;border:1px solid rgba(246,239,228,.24);border-radius:999px;background:rgba(18,11,8,.6);color:#F6EFE4;font-size:13.5px;font-weight:500}
+.sim .pop{position:absolute;width:264px;box-sizing:border-box;padding:16px 18px;border-radius:16px;background:#FFFFFF;color:#15110E;box-shadow:0 20px 50px rgba(0,0,0,.45);z-index:4}
+.sim .pop[hidden]{display:none}
+.sim .pop b{display:block;padding-right:28px;font-size:17px}.sim .pop p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+.sim .pop button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:transparent;font-size:20px;line-height:1}
+.sim .under{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.sim .trace,.sim .earned{background:var(--card);border-radius:22px;padding:22px 24px;box-shadow:0 1px 2px rgba(21,17,14,.05),0 8px 28px rgba(21,17,14,.05)}
+.sim .uh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.sim .uh h3{margin:0;font-size:21px;font-weight:600;letter-spacing:-.015em}
+.sim .cnt{color:var(--mute);font-size:15px}
+.sim .seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--card2)}
+.sim .seg button{min-height:38px;padding:0 15px;border:0;border-radius:999px;background:transparent;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.sim .seg button[aria-pressed="true"]{background:#FFFFFF;color:var(--ink);box-shadow:0 1px 3px rgba(21,17,14,.16)}
+.sim .trace ol{list-style:none;margin:12px 0 0;padding:0}
+.sim .trace li{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.sim .trace .tn{flex:0 0 22px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sim .trace .code{font-family:'Geist Mono',monospace;font-size:13.5px;overflow-wrap:anywhere;line-height:1.7}
+.sim .trace li.bad{color:#B0282D}
+.sim .empty{margin:12px 0 0;color:var(--mute);font-size:16px}
+.sim .cards{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sim .card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:96px;box-sizing:border-box;padding:14px 16px;border:1px dashed var(--line2);border-radius:16px;background:transparent;color:var(--mute);text-align:left;text-decoration:none;font-size:15.5px;line-height:1.25}
+.sim .card b{font-weight:600}.sim .card small{font-size:13.5px}
+.sim .card.got{border:1px solid transparent;background:#E4F6EC;color:#123524}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(253,127,45,.65)}70%,100%{box-shadow:0 0 0 13px rgba(253,127,45,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes come{from{transform:translateY(-120%)}}
+@media (prefers-reduced-motion:no-preference){.sim .hint{animation:ring 1.5s ease-out infinite}.sim .spin{animation:spin .8s linear infinite}.sim .ph-sms{animation:come .35s cubic-bezier(.23,1,.32,1)}.sim .ring .arc{transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1)}}
+.sim .ph-bar{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:600;padding:0 6px}
+.sim .sig{display:inline-flex;align-items:flex-end;gap:2px;height:14px}.sim .sig i{width:4px;border-radius:1px;background:#D8D0C7}.sim .sig .on{background:#15110E}.sim .sig .low{background:#E5565B}
+.sim .ph-h{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.sim .ph-sms{position:absolute;left:10px;right:10px;top:10px;padding:11px 14px;border-radius:18px;background:#15110E;color:#FBFAF8;font-size:14px;line-height:1.35;z-index:2;box-shadow:0 10px 24px rgba(0,0,0,.25)}.sim .ph-sms b{display:block;font-size:12.5px;color:#FFC08F}
+.sim .ring{position:relative;width:164px;height:164px;margin:12px auto 10px}.sim .ring svg{width:100%;height:100%}
+.sim .ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.sim .ring b{font-size:34px;line-height:1;letter-spacing:-.03em}.sim .ring span{margin-top:4px;font-size:13.5px;color:var(--mute)}
+.sim .row{display:flex;justify-content:space-between;padding:12px 2px;border-top:1px solid #EFE7DC;font-variant-numeric:tabular-nums}
+.sim .ph-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:16px;background:#FD7F2D;color:#15110E;font-weight:600;font-size:16px}
+.sim .ph-2{margin-top:8px;min-height:44px;border:0;border-radius:14px;background:#F2EEE9;font-weight:600;font-size:14.5px}
+.sim .spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(21,17,14,.3);border-top-color:#15110E}
+.sim .ph-msg{margin-top:auto;min-height:40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.3;font-weight:500;color:var(--mute);border-radius:12px;padding:0 8px}
+.sim .ph-msg.ok{background:#E4F6EC;color:#123524}.sim .ph-msg.bad{background:#FBE3E4;color:#8A1D22}
+.sim .screen.navy{background:linear-gradient(180deg,#14264D,#0B1430 70%);color:#F4F6FF}
+.sim .navy .ph-msg{color:#A9B6DA}.sim .navy .ph-msg.ok{color:#123524}.sim .navy .ph-msg.bad{color:#8A1D22}
+.sim .navy .ph-sms{background:#FBFAF8;color:#15110E;border:0;text-align:left;font:inherit;font-size:14px;cursor:pointer}.sim .navy .ph-sms b{color:#B4470B}
+.sim .boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 12px}
+.sim .boxes i{height:46px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:600}
+.sim .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.sim .pad button{min-height:48px;border:0;border-radius:13px;background:rgba(255,255,255,.1);font-size:19px;font-weight:600;color:inherit}
+.sim .big{font-size:15px;line-height:1.45;color:#C3CDEA;margin:8px 0 0}
+.sim .teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 16px;text-align:center}
+.sim .shirt{width:46px;height:46px;margin:0 auto 6px;display:block}
+.sim .stepr{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
+.sim .stepr button{width:100%;min-height:44px;border:0;border-radius:13px;background:rgba(255,255,255,.12);font-size:22px;font-weight:600;color:inherit}
+.sim .stepr b{font-size:52px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.sim .huge{font-size:88px;font-weight:600;letter-spacing:-.05em;line-height:1;text-align:center;margin:22px 0 2px;font-variant-numeric:tabular-nums}
+.sim .mid{text-align:center;color:#C3CDEA;font-size:15px}
+.sim .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin:16px 0 8px}.sim .bar i{display:block;height:100%;width:100%;background:#4FC48F;transform-origin:left}
+.sim .sc{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 8px;font-size:44px;white-space:nowrap;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.sim .sc svg{width:34px;height:34px;margin:0;flex:0 0 34px}
+.sim .pitch{display:block;width:100%;border-radius:14px}
+.sim .ev{list-style:none;margin:10px 0 0;padding:0;font-size:14.5px;color:#C3CDEA;min-height:92px}.sim .ev li{padding:3px 0}
+.sim .lb{list-style:none;margin:12px 0 0;padding:0;font-size:15px}
+.sim .lb li{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.07);margin-bottom:5px;font-variant-numeric:tabular-nums}.sim .lb li.me{background:#FD7F2D;color:#15110E;font-weight:600}
+.sim .dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 18px}.sim .dots i{height:26px;border-radius:8px;background:rgba(255,255,255,.12)}.sim .dots i.on{background:#4FC48F}
+.sim .navy .ph-2{background:rgba(255,255,255,.12);color:inherit}
+.sim .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sim .sl{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF}
+.sim .sl label{font-size:15px;font-weight:600}.sim .sl output{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sim .sl input{width:100%;height:34px;margin:0;accent-color:#FD7F2D;cursor:pointer}
+.sim .sl div{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+@media (max-width:1120px){
+.sim .stage{height:auto;overflow:clip;display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px 20px;padding:0 20px 20px}
+.sim .view{position:sticky;inset:auto;top:0;z-index:3;grid-column:1/-1;height:410px;margin:0 -20px;background:#17100C;box-shadow:0 14px 26px -12px rgba(0,0,0,.7)}
+.sim .meters{left:0;right:0;top:0;padding:14px 12px 22px;gap:8px 22px;background:linear-gradient(#17100C 66%,rgba(23,16,12,0))}.sim .meters b{font-size:20px}.sim .meters small{font-size:12.5px}
+.sim .say{left:0;right:0;bottom:0;padding:26px 16px 14px;background:linear-gradient(rgba(23,16,12,0),#17100C 46%)}.sim .say span{font-size:17.5px}
+.sim .phone{position:relative;left:auto;top:auto;transform:none !important;margin:0 auto}
+.sim .side{position:relative;right:auto;top:auto;bottom:auto;width:auto;overflow:visible}
+.sim .tools{position:static;width:auto;grid-column:1/-1;justify-content:center}
+.sim .under{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+.sim .stage{grid-template-columns:minmax(0,1fr);border-radius:22px;padding:0 12px 16px}.sim .view{height:330px;margin:0 -12px}.sim .say span{font-size:16px;line-height:1.3}
+.sim .view{order:0}.sim .side{order:1}.sim .phone{order:2}.sim .tools{order:3}
+.sim .meters{gap:6px 14px;padding-top:10px}.sim .meters b{font-size:18px;white-space:nowrap}.sim .meters small{font-size:12px}
+.sim .tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*clamp(16px,2.3vw,32px));padding:4px clamp(16px,2.3vw,32px)}.sim .tab{flex:0 0 auto}
+.sim .meters small{white-space:normal;line-height:1.2}
+.navt .opt{display:none}
 }
 </style>
 </helmet>
-<div class="light" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
-
-<header style="max-width:1320px; margin:0 auto; padding:22px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.09em; text-transform:uppercase">
-<a href="Main.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none"><span aria-hidden="true">←</span> Pourya Mansouri</a>
-<span style="color:var(--mute)">Tour 3 of 3 · GSM World Cup · 2026</span>
-<a href="MyIrancell.dc.html" style="display:inline-flex; align-items:center; gap:10px; min-height:44px; color:var(--acc); text-decoration:none">Back to tour 1 <span aria-hidden="true">→</span></a>
+<div class="light" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:18px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:clip">
+<header style="max-width:1440px; margin:0 auto; box-sizing:border-box; padding:14px clamp(16px,2.3vw,32px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 24px">
+<a href="Main.dc.html" style="display:flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none; font-weight:600; font-size:17px"><span aria-hidden="true" style="width:10px; height:10px; border-radius:50%; background:#FD7F2D"></span>Pourya Mansouri</a>
+<nav class="navt" aria-label="Tours" style="display:flex; flex-wrap:wrap; align-items:center; gap:4px">
+<a href="MyIrancell.dc.html">MyIrancell</a><a href="GSM.dc.html">GSM</a><a href="WorldCup.dc.html" class="on" aria-current="page">World Cup</a><a class="opt" href="Courses.dc.html">Lessons</a>
+</nav>
 </header>
-
-<section class="in" style="max-width:1320px; margin:0 auto; padding:36px 32px 12px">
-<h1 style="margin:0; max-width:900px; font-size:clamp(40px,5.4vw,72px); line-height:1; letter-spacing:-.035em; font-weight:600; text-wrap:balance">A prediction game that had to survive kickoff.</h1>
-<p style="margin:20px 0 0; max-width:700px; font-size:19px; color:var(--ink2)">GSM World Cup: guess the score, climb the table, win a phone. 30,000+ people joined in a month, and they all arrive in the same few minutes before a match. Tap any part of the real page to see the network behind it, and what the work taught me.</p>
-</section>
-
-<section style="max-width:1320px; margin:0 auto; padding:28px 32px 8px; display:flex; flex-wrap:wrap; align-items:flex-start; gap:28px 32px">
-<div style="flex:1.6 1 560px; min-width:0">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">1 · The real product · tap a marker</div>
-<div style="margin-top:12px; border:1px solid var(--line2); background:var(--card)">
-<div aria-hidden="true" style="display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line)"><span style="width:10px; height:10px; border-radius:50%; background:var(--line2)"></span><span style="width:10px; height:10px; border-radius:50%; background:var(--line2)"></span><span style="width:10px; height:10px; border-radius:50%; background:var(--line2)"></span><span style="margin-left:10px; padding:3px 14px; background:var(--bg); font-family:'Geist Mono',monospace; font-size:12.5px; color:var(--mute)">gsm.ir/worldcup</span></div>
-<div style="position:relative">
-<img src="/_blob/16d841556e75f0572ee47933e9e751be" alt="The GSM World Cup landing page: an enter-the-game button, and a phone showing a match card with a submit-prediction button, a points badge and a live leaderboard" style="display:block; width:100%; aspect-ratio:1202 / 915">
-<sc-for list="{{ hotspots }}" as="h" hint-placeholder-count="7">
-<button class="press" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" aria-label="{{ h.label }}" style="position:absolute; left:{{ h.x }}; top:{{ h.y }}; width:44px; height:44px; margin:-22px 0 0 -22px; padding:0; border:0; background:transparent; display:grid; place-items:center"><span style="position:relative; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; border:2px solid #FD7F2D; background:{{ h.bg }}; color:{{ h.ink }}; font-family:'Geist Mono',monospace; font-size:14px; font-weight:500; box-shadow:0 2px 10px rgba(18,11,8,.6); transition:background .25s ease, color .25s ease">{{ h.n }}<span class="ping" aria-hidden="true" style="display:{{ h.pulse }}; position:absolute; inset:-6px; border-radius:50%; border:2px solid #FD7F2D; pointer-events:none"></span></span></button>
-</sc-for>
+<div style="max-width:1440px; margin:0 auto; box-sizing:border-box; padding:8px clamp(16px,2.3vw,32px) 0">
+<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 48px">
+<h1 style="margin:0; flex:1.6 1 560px; font-size:clamp(32px,3.1vw,46px); line-height:1.05; letter-spacing:-.04em; font-weight:600; text-wrap:balance">Play the match night. Run it, too.</h1>
+<p style="margin:0; flex:1 1 380px; max-width:560px; font-size:16.5px; line-height:1.45; color:var(--mute); text-wrap:pretty">Be the player and the person on call. Let 30,000 people in before kickoff, and keep the score moving when a server dies.</p>
 </div>
+<div class="sim" ref="{{ simRef }}" style="margin-top:18px; min-height:760px"></div>
+<p style="margin:16px 0 0; font-size:15px; color:var(--mute)">A teaching model drawn from the project’s code. The match, players, limits and timings are invented; the rules behind them are the ones the game uses.</p>
 </div>
-<p style="margin:12px 0 0; font-size:14.5px; color:var(--mute)">The live gsm.ir/worldcup page, captured on 24 Dec 2026. The phone on it shows the game itself.</p>
-<div style="background:var(--card); border:1px solid var(--line); padding:22px 24px; margin-top:20px">
-<div style="display:flex; align-items:center; justify-content:space-between; gap:12px"><div style="font-size:18px; font-weight:600">You'll learn</div><div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ learnCount }}</div></div>
-<ul style="margin:14px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px 28px">
-<sc-for list="{{ learn }}" as="g" hint-placeholder-count="7">
-<li style="display:flex; align-items:flex-start; gap:12px; font-size:15.5px; color:{{ g.ink }}; transition:color .3s ease"><span aria-hidden="true" style="flex:0 0 16px; height:16px; margin-top:4px; border-radius:50%; box-sizing:border-box; border:2px solid {{ g.edge }}; background:{{ g.fill }}; transition:background .3s ease, border-color .3s ease"></span>{{ g.text }}</li>
-</sc-for>
-</ul>
-</div>
-</div>
-
-<div aria-live="polite" style="flex:1 1 380px; min-width:0">
-<div ref="{{ panelRef }}" style="background:var(--card); border:1px solid var(--line); padding:26px; display:flex; flex-direction:column; gap:16px">
-<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px"><span style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)">{{ stepLabel }}</span><span style="padding:5px 12px; border-radius:999px; background:rgba(253,127,45,.14); border:1px solid rgba(253,127,45,.4); font-family:'Geist Mono',monospace; font-size:12px; color:var(--acc2)">{{ cur.tag }}</span></div>
-<h2 style="margin:0; font-size:28px; font-weight:600; letter-spacing:-.02em; line-height:1.12; text-wrap:balance">{{ cur.title }}</h2>
-<p style="margin:0; color:var(--ink)">{{ cur.story }}</p>
-<pre class="dark" style="margin:0; padding:14px 16px; background:#120B08; border:1px solid var(--line); font-family:'Geist Mono',monospace; font-size:13px; line-height:1.6; color:var(--acc2); white-space:pre-wrap; overflow-wrap:anywhere">{{ cur.code }}</pre>
-<ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px">
-<sc-for list="{{ cur.points }}" as="pt" hint-placeholder-count="3"><li style="display:flex; align-items:flex-start; gap:10px; font-size:15.5px; color:var(--ink2)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FD7F2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 18px; margin-top:4px"><path d="M4 9.5l3.2 3.2L14 6"/></svg>{{ pt.t }}</li></sc-for>
-</ul>
-<div style="padding:16px 18px; background:rgba(253,127,45,.09); border:1px solid rgba(253,127,45,.35)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">Network lesson · {{ cur.netName }}</div><p style="margin:8px 0 0; font-size:15.5px; color:var(--ink)">{{ cur.net }}</p></div>
-<div style="padding:16px 18px; border:1px solid var(--line2)"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink)">Work lesson</div><p style="margin:8px 0 0; font-size:15.5px; color:var(--ink2)">{{ cur.work }}</p></div>
-<div style="border-top:1px solid var(--line); padding-top:14px"><div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)">In the code</div><p style="margin:6px 0 0; font-size:15.5px; color:var(--ink2)">{{ cur.real }}</p></div>
-</div>
+<section aria-label="The real project" style="max-width:1200px; margin:0 auto; box-sizing:border-box; padding:clamp(80px,9vw,130px) 32px 0">
+<div style="display:flex; flex-wrap:wrap; align-items:center; gap:48px 72px">
+<div style="flex:1 1 460px; min-width:0"><h2 style="margin:0; font-size:clamp(32px,3.8vw,52px); line-height:1.05; letter-spacing:-.035em; font-weight:600; text-wrap:balance">It really was match night, every night.</h2><p style="margin:18px 0 0; font-size:20px; color:var(--mute); text-wrap:pretty">GSM World Cup was a score-prediction game for the 2026 tournament. I launched the campaign and owned predictions, scoring, missions, check-ins, knockout rules and admin operations.</p>
+<div style="margin-top:34px; border-bottom:1px solid var(--line)"><div style="display:flex; flex-wrap:wrap; gap:4px 28px; padding:20px 0; border-top:1px solid var(--line)"><div style="flex:0 0 150px; font-size:26px; font-weight:600; letter-spacing:-.025em; line-height:1.2">30,000+</div><p style="flex:1 1 260px; margin:0; font-size:17.5px; color:var(--ink2)">New users in one month.</p></div>
+<div style="display:flex; flex-wrap:wrap; gap:4px 28px; padding:20px 0; border-top:1px solid var(--line)"><div style="flex:0 0 150px; font-size:26px; font-weight:600; letter-spacing:-.025em; line-height:1.2">498</div><p style="flex:1 1 260px; margin:0; font-size:17.5px; color:var(--ink2)">Commits from 2 June to 25 July 2026, most of them mine, with a small team shipping while the tournament was being played.</p></div>
+<div style="display:flex; flex-wrap:wrap; gap:4px 28px; padding:20px 0; border-top:1px solid var(--line)"><div style="flex:0 0 150px; font-size:26px; font-weight:600; letter-spacing:-.025em; line-height:1.2">38</div><p style="flex:1 1 260px; margin:0; font-size:17.5px; color:var(--ink2)">Route modules in one API: 15 for players and 23 for the people running the campaign.</p></div>
+<div style="display:flex; flex-wrap:wrap; gap:4px 28px; padding:20px 0; border-top:1px solid var(--line)"><div style="flex:0 0 150px; font-size:26px; font-weight:600; letter-spacing:-.025em; line-height:1.2">4</div><p style="flex:1 1 260px; margin:0; font-size:17.5px; color:var(--ink2)">Parts that deploy on their own: the API, the player app, the admin panel and the landing page.</p></div>
+</div></div>
+<div style="flex:1 1 400px; min-width:0; display:flex; justify-content:center"><div style="width:min(270px,100%); box-sizing:border-box; padding:9px; border-radius:44px; background:#0B0705; box-shadow:0 30px 60px rgba(21,17,14,.25)"><img src="/_blob/62d6fa28fde5590cfafc0ab44f961dfd" alt="The GSM World Cup landing page on a phone" loading="lazy" width="692" height="1498" style="display:block; width:100%; height:auto; border-radius:35px"></div></div>
 </div>
 </section>
-
-<section style="max-width:1320px; margin:0 auto; padding:36px 32px 0">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc)">2 · Where the request travels</div>
-<div class="stage dark" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="position:relative; margin-top:12px; perspective:2200px; overflow:hidden; background:#150D09">
-<div class="fit" style="position:absolute; left:50%; top:52%; width:0; height:0; transform-style:preserve-3d">
-<div ref="{{ stackRef }}" style="transform-style:preserve-3d; transform:rotateX(55deg) rotateZ(-24deg); transition:transform .35s cubic-bezier(.23,1,.32,1)">
-<div style="position:absolute; left:0; top:0; transform-style:preserve-3d; transform:translate3d(65px,-5px,0)">
-<div aria-hidden="true" style="position:absolute; left:-490px; top:-260px; width:860px; height:540px; border:1px solid var(--line); background:linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 50px 50px; transform:translateZ(-2px)"></div>
-<sc-for list="{{ edges }}" as="e" hint-placeholder-count="7">
-<div aria-hidden="true" style="position:absolute; left:{{ e.x }}; top:{{ e.y }}; width:{{ e.len }}; height:10px; transform-origin:0 50%; transform:{{ e.tf }}; overflow:hidden; background:{{ e.bg }}; transition:background .4s ease"><div class="flow" style="width:120%; height:10px; opacity:{{ e.dots }}; background:radial-gradient(circle, var(--acc2) 3px, transparent 4px) 0 0 / 36px 10px repeat-x; transition:opacity .4s ease"></div></div>
-</sc-for>
-<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="8">
-<div style="position:absolute; left:0; top:0; width:{{ n.w }}; height:{{ n.h }}; transform-style:preserve-3d; transform:{{ n.tf }}; transition:transform .45s cubic-bezier(.23,1,.32,1)">
-<div style="position:absolute; left:0; top:100%; width:100%; height:20px; transform-origin:top; transform:rotateX(-90deg); background:{{ n.front }}; transition:background .4s ease"></div>
-<div style="position:absolute; left:0; top:0; width:20px; height:100%; transform-origin:left; transform:rotateY(90deg); background:{{ n.side }}; transition:background .4s ease"></div>
-<div style="position:absolute; inset:0; box-sizing:border-box; padding:10px; border:1px solid {{ n.edge }}; background:{{ n.top }}; color:{{ n.ink }}; font-family:'Geist Mono',monospace; font-size:13px; line-height:1.25; display:flex; flex-direction:column; justify-content:space-between; transition:background .4s ease, color .4s ease"><span>{{ n.name }}</span><span style="font-size:10.5px; letter-spacing:.06em">{{ n.sub }}</span></div>
-</div>
-</sc-for>
-</div>
-</div>
-</div>
-</div>
-<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
-<sc-for list="{{ chips }}" as="c" hint-placeholder-count="7">
-<button class="press" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:1 1 104px; min-height:48px; border:1px solid {{ c.edge }}; background:{{ c.bg }}; color:{{ c.ink }}; font-family:'Geist Mono',monospace; font-size:13px; transition:background .2s ease, color .2s ease, border-color .2s ease">{{ c.label }}</button>
-</sc-for>
-<button class="press" onClick="{{ togglePlay }}" aria-pressed="{{ playOn }}" style="flex:1 1 100px; min-height:48px; border:1px solid var(--line2); background:transparent; font-weight:500">{{ playLabel }}</button>
-<button class="press" onClick="{{ next }}" style="flex:1 1 120px; min-height:48px; border:0; background:#FD7F2D; color:#120B08; font-weight:600">{{ nextLabel }}</button>
-</div>
-<p style="margin:12px 0 0; font-size:14.5px; color:var(--mute)">A simplified map drawn from the project's code: which parts a request touches at each step. Not a full production diagram.</p>
+<section style="max-width:1200px; margin:0 auto; box-sizing:border-box; padding:clamp(72px,8vw,110px) 32px clamp(56px,6vw,80px)">
+<a class="press" href="Courses.dc.html" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 32px; padding:clamp(28px,4vw,48px); border-radius:28px; background:var(--ink); color:#FBFAF8; text-decoration:none"><span style="font-size:clamp(26px,3vw,40px); font-weight:600; letter-spacing:-.03em; line-height:1.1; text-wrap:balance">Curious how any of this works? Sixteen short lessons take it slower.</span><span style="display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:999px; background:#FD7F2D; color:#15110E; font-weight:600">Open the lessons</span></a>
 </section>
-
-<section style="max-width:1320px; margin:0 auto; padding:72px 32px 24px">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">Check yourself</div>
-<h2 style="margin:16px 0 0; max-width:760px; font-size:clamp(30px,3.8vw,48px); line-height:1.05; letter-spacing:-.03em; font-weight:600; text-wrap:balance">Three network questions from match night.</h2>
-<div style="margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px">
-<sc-for list="{{ quiz }}" as="q" hint-placeholder-count="3">
-<div style="padding:28px; background:var(--card); border:1px solid var(--line); display:flex; flex-direction:column; gap:12px">
-<div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--acc)">{{ q.n }}</div>
-<h3 style="margin:0 0 6px; font-size:20px; font-weight:600; line-height:1.3">{{ q.ask }}</h3>
-<sc-for list="{{ q.opts }}" as="o" hint-placeholder-count="3">
-<button class="press" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="min-height:50px; padding:10px 14px; border:1px solid {{ o.edge }}; background:{{ o.bg }}; color:{{ o.ink }}; text-align:left; font-size:15.5px; transition:background .2s ease, border-color .2s ease">{{ o.text }}</button>
-</sc-for>
-<p aria-live="polite" style="margin:6px 0 0; min-height:76px; font-size:15.5px; color:var(--ink2)">{{ q.fb }}</p>
-</div>
-</sc-for>
-</div>
-</section>
-
-<section style="max-width:1320px; margin:0 auto; padding:64px 32px 24px">
-<div style="font-family:'Geist Mono',monospace; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc)">The work, in numbers</div>
-<div style="margin-top:28px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px">
-<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1; color:var(--acc)">30,000+</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">New users in one month</h3><p style="margin:0; color:var(--mute)">I launched the campaign and owned predictions, scoring, leaderboard, missions, check-ins, knockout rules and admin operations.</p></div>
-<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">498</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Commits in under eight weeks</h3><p style="margin:0; color:var(--mute)">From 2 June to 25 July 2026, most of them mine, with a small team shipping alongside while the tournament was being played.</p></div>
-<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">38</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Route modules in one API</h3><p style="margin:0; color:var(--mute)">15 for players and 23 for admins. The admin side is the bigger half: a campaign is run by the people behind it, every day.</p></div>
-<div style="padding:28px; border:1px solid var(--line)"><div style="font-size:60px; font-weight:600; letter-spacing:-.03em; line-height:1">4</div><h3 style="margin:14px 0 6px; font-size:21px; font-weight:600">Parts that deploy on their own</h3><p style="margin:0; color:var(--mute)">The API, the player PWA, the admin panel and the landing page: each built by the pipeline and rolled out separately.</p></div>
-</div>
-</section>
-
-<section style="max-width:1320px; margin:0 auto; padding:56px 32px 72px">
-<div style="border-top:1px solid var(--line); padding-top:40px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px 48px">
-<p style="flex:1 1 480px; min-width:0; margin:0; max-width:640px; font-size:24px; line-height:1.3; letter-spacing:-.01em">A campaign has a date it cannot miss. If yours does too, I know what the last week feels like.</p>
-<a class="press" href="mailto:pourya.mansouri@hotmail.com" style="display:inline-flex; align-items:center; min-height:56px; padding:0 26px; background:#FD7F2D; color:#120B08; font-weight:600; text-decoration:none">Talk to me about yours</a>
-</div>
-</section>
-
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3580}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2720}}'>
 class Component extends DCLogic {
-  constructor(p) {
-    super(p);
-    this.state = { step: 0, max: 0, playing: false, quiz: {} };
-    this.stackRef = (el) => { this.stack = el; };
-    this.tilt = (e) => {
-      if (!this.stack || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const r = e.currentTarget.getBoundingClientRect();
-      const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-      this.stack.style.transform = 'rotateX(' + (55 - dy * 8) + 'deg) rotateZ(' + (-24 + dx * 12) + 'deg)';
-    };
-    this.untilt = () => { if (this.stack) this.stack.style.transform = 'rotateX(55deg) rotateZ(-24deg)'; };
+  constructor(props) {
+    super(props);
+    this.state = {};
+    this.simRef = (el) => { this.simEl = el; };
   }
-  stop() { clearTimeout(this.timer); this.timer = null; }
-  componentDidUpdate() {
-    if (this.panel && this.panel.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const pk = String(this.state.step);
-      if (pk !== this.pk) { this.pk = pk; this.panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+  componentDidMount() { if (this.simEl && !this.sim) { const Tour = this.makeTour(); this.sim = new Tour(this.simEl); } }
+  componentWillUnmount() { if (this.sim) { this.sim.destroy(); this.sim = null; } }
+  renderVals() { return { simRef: this.simRef }; }
+  makeTour() {
+    // ---------- scene engine: a small isometric drawing kit (SVG strings) ----------
+    const U = 26, KX = 0.866, KY = 0.5, TT = 9;
+    let bb = [0, 0, 0, 0], kf = '', uid = 0, kp = 'k', rc = 0;
+    const warn = [];
+    const fits = (spec, cap, what) => { (typeof spec === 'string' ? [[0, spec]] : spec).forEach((v) => { if (v[1].length > cap) warn.push(what + ' too long (' + v[1].length + '>' + Math.floor(cap) + '): ' + v[1]); }); };
+    const P = (x, y, z) => {
+      const sx = (x - y) * KX * U, sy = (x + y) * KY * U - (z || 0) * U;
+      if (sx < bb[0]) bb[0] = sx; if (sx > bb[2]) bb[2] = sx; if (sy < bb[1]) bb[1] = sy; if (sy > bb[3]) bb[3] = sy;
+      return [Math.round(sx * 10) / 10, Math.round(sy * 10) / 10];
+    };
+    const pts = (a) => a.map((p) => p[0] + ',' + p[1]).join(' ');
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // palettes: top, left face, right face, outline, ink
+    const PAL = {
+      slab: ['#EFE3D0', '#D6C4AA', '#C0AB8F', '#2B1B12', '#2B1B12'],
+      cream: ['#FBF4E8', '#E6D8C3', '#D0BFA6', '#2B1B12', '#2B1B12'],
+      hot: ['#FFA466', '#FD7F2D', '#D9601A', '#2B1B12', '#2B1B12'],
+      dark: ['#54402F', '#33251B', '#241912', '#0E0806', '#F6EFE4'],
+      bad: ['#F58A8D', '#E5565B', '#BE3D42', '#2B1B12', '#2B1B12'],
+      ok: ['#8BE3B8', '#4FC48F', '#379C6E', '#2B1B12', '#2B1B12'],
+      off: ['#8A7868', '#6B5B4E', '#574A3F', '#2B1B12', '#F6EFE4']
+    };
+    const INK = { '!': '#FD7F2D', '^': '#4FC48F', '`': '#F0666A', '~': '#9A8878' };
+    const pct = (t) => Math.max(0, Math.min(100, Math.round((t / TT) * 1000) / 10));
+    // visible only between t0 and t1 seconds of the loop; without motion, the end state shows
+    const fade = (t0, t1) => {
+      if (t0 <= 0 && t1 >= TT) return '';
+      const n = kp + uid++; let s = '';
+      s += t0 <= 0 ? '0%{opacity:1}' : '0%,' + pct(t0) + '%{opacity:0}' + pct(t0 + 0.3) + '%{opacity:1}';
+      s += t1 >= TT ? '100%{opacity:1}' : pct(t1 - 0.3) + '%{opacity:1}' + pct(t1) + '%,100%{opacity:0}';
+      kf += '@keyframes ' + n + '{' + s + '}';
+      return ' style="animation:' + n + ' ' + TT + 's linear infinite;opacity:' + (t1 >= TT ? 1 : 0) + '"';
+    };
+    const gOn = (o, s) => (o && o.on ? '<g' + fade(o.on[0], o.on[1]) + '>' + s + '</g>' : s);
+    const mL = (p) => 'matrix(.866,.5,0,1,' + p[0] + ',' + p[1] + ')';
+    const mR = (p) => 'matrix(.866,-.5,0,1,' + p[0] + ',' + p[1] + ')';
+    const mT = (p) => 'matrix(.866,.5,-.866,.5,' + p[0] + ',' + p[1] + ')';
+    // text that can change during the loop: 'text' or [[t, 'text'], ...]; first char may pick a colour
+    const txt = (spec, m, size, fill, o) => {
+      o = o || {};
+      const a = typeof spec === 'string' ? [[0, spec]] : spec;
+      return a.map((v, i) => {
+        let str = v[1], f = fill;
+        if (INK[str[0]]) { f = INK[str[0]]; str = str.slice(1); }
+        if (!str) return '';
+        return '<text transform="' + m + '" font-size="' + size + '" fill="' + f + '" font-weight="' + (o.w || 600) + '" text-anchor="' + (o.anchor || 'middle') + '" dominant-baseline="central" font-family="' + (o.mono ? "'Geist Mono',monospace" : "'Geist',sans-serif") + '"' + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#2B1B12" stroke-width="3" paint-order="stroke" stroke-linejoin="round"' : '') + (a.length > 1 || v[0] > 0 ? fade(v[0], i + 1 < a.length ? a[i + 1][0] : TT) : '') + '>' + esc(o.mono ? str.replace(/ /g, '\u00a0') : str) + '</text>';
+      }).join('');
+    };
+    const prism = (x, y, z, w, d, h, pal) => {
+      const c = PAL[pal];
+      const A = P(x, y, z + h), B = P(x + w, y, z + h), C = P(x + w, y + d, z + h), D = P(x, y + d, z + h), E = P(x, y + d, z), F = P(x + w, y + d, z), G = P(x + w, y, z);
+      return '<g stroke="' + c[3] + '" stroke-width="1.5" stroke-linejoin="round"><polygon points="' + pts([D, C, F, E]) + '" fill="' + c[1] + '"/><polygon points="' + pts([B, C, F, G]) + '" fill="' + c[2] + '"/><polygon points="' + pts([A, B, C, D]) + '" fill="' + c[0] + '"/></g>';
+    };
+    const fx = (o, draw) => ((o && o.fx) || []).map((f) => '<g' + fade(f[1], f[2]) + '>' + draw(f[0]) + '</g>').join('');
+    // a quad on a left-facing wall (the plane y = const)
+    const fq = (x0, x1, y, z0, z1, fill, stroke) => '<polygon points="' + pts([P(x0, y, z1), P(x1, y, z1), P(x1, y, z0), P(x0, y, z0)]) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="1.2"' : '') + '/>';
+    const item = (L, d, s, a, o) => ({ L: o && o.L != null ? o.L : L, d: o && o.d != null ? o.d : d, s: gOn(o, s), a: a });
+
+    // island: a labelled floor plate
+    const I = (x, y, w, d, label, side) => {
+      let s = prism(x, y, -0.8, w, d, 0.8, 'slab');
+      if (label) s += side === 'r' ? txt(label, mR(P(x + w, y + d / 2, -0.4)), 13.5, '#2B1B12', { w: 700 }) : txt(label, mL(P(x + w / 2, y + d, -0.4)), 13.5, '#2B1B12', { w: 700 });
+      return { L: 0, d: x + y + (w + d) / 2, s: s, x: x, y: y, cx: x + w / 2, cy: y + d / 2, a: [x + w / 2, y + d / 2, 0] };
+    };
+    // plain block; o.top / o.face / o.faceR are labels, o.fx recolours it for a while
+    const B = (x, y, z, w, d, h, pal, o) => {
+      o = o || {};
+      const ink = PAL[pal][4];
+      let s = prism(x, y, z, w, d, h, pal) + fx(o, (p) => prism(x, y, z, w, d, h, p));
+      if (o.top) s += txt(o.top, mT(P(x + w / 2, y + d / 2, z + h)), o.size || 12, ink, { w: 700 });
+      if (o.face) s += txt(o.face, mL(P(x + w / 2, y + d, z + h / 2)), o.size || 12, ink, { w: 700 });
+      if (o.faceR) s += txt(o.faceR, mR(P(x + w, y + d / 2, z + h / 2)), o.size || 12, ink, { w: 700 });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // server: name plate, two drive slots, status lights
+    const SV = (x, y, z, name, o) => {
+      o = o || {};
+      const w = 2.5, d = 2.2, h = 3.1, pal = o.pal || 'cream';
+      let s = prism(x, y, z, w, d, h, pal) + fx(o, (p) => prism(x, y, z, w, d, h, p));
+      s += txt(name, mL(P(x + w / 2, y + d, z + h - 0.55)), 12, PAL[pal][4], { w: 700 });
+      [1.55, 0.75].forEach((zz) => { s += fq(x + 0.25, x + w - 0.25, y + d, z + zz - 0.22, z + zz + 0.22, '#2B1B12'); const p = P(x + w - 0.5, y + d, z + zz); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.4" fill="' + (o.led || '#4FC48F') + '"/>'; });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // phone standing up, screen towards us: caption, big value, button
+    const PH = (x, y, z, cap, val, btn, o) => {
+      const w = 3.4, d = 0.4, h = 5.6;
+      let s = prism(x, y, z, w, d, h, 'dark') + fq(x + 0.16, x + w - 0.16, y + d, z + 0.45, z + h - 0.3, '#FFF7EC');
+      fits(cap, 15, 'phone cap'); fits(val, 10, 'phone val');
+      s += txt(cap, mL(P(x + w / 2, y + d, z + h - 1)), 10.5, '#65584D', { w: 600 });
+      s += txt(val, mL(P(x + w / 2, y + d, z + h - 1.85)), 15, '#120B08', { w: 700 });
+      if (btn) s += fq(x + 0.4, x + w - 0.4, y + d, z + 0.95, z + 1.75, '#FD7F2D', '#2B1B12') + txt(btn, mL(P(x + w / 2, y + d, z + 1.35)), 10.5, '#120B08', { w: 700 });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // board: an upright dark screen with a title and lines of text
+    const BD = (x, y, z, w, h, title, lines, o) => {
+      const d = 0.35;
+      let s = prism(x, y, z, w, d, h, 'dark') + fq(x + 0.14, x + w - 0.14, y + d, z + 0.14, z + h - 0.14, '#160E0A', '#6B5644');
+      if (title) fits(title, ((w - 0.84) * U) / 6.9, 'title');
+      (lines || []).forEach((ln) => fits(ln, ((w - 0.84) * U) / 7.5 + 1, 'line'));
+      if (title) s += txt(title, mL(P(x + 0.42, y + d, z + h - 0.58)), 10, '#FFB37A', { w: 500, anchor: 'start', mono: 1, ls: '.08em' });
+      (lines || []).forEach((ln, i) => { s += txt(ln, mL(P(x + 0.42, y + d, z + h - (title ? 1.3 : 0.62) - i * 0.7)), 12.5, '#F6EFE4', { w: 500, anchor: 'start', mono: 1 }); });
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // database: a stack of discs
+    const DB = (cx, cy, z, label, o) => {
+      o = o || {};
+      const r = 1.25, h = 2.5, rx = Math.round(r * U * 1.2247 * 10) / 10, ry = Math.round(r * U * 0.7071 * 10) / 10;
+      P(cx - r, cy + r, z); P(cx + r, cy - r, z + h); P(cx + r, cy + r, z); P(cx - r, cy - r, z + h);
+      const b = P(cx, cy, z), t = P(cx, cy, z + h);
+      const draw = (pal) => {
+        const c = PAL[pal];
+        let g = '<g stroke="' + c[3] + '" stroke-width="1.5"><path d="M' + (t[0] - rx) + ',' + t[1] + 'V' + b[1] + 'A' + rx + ',' + ry + ' 0 0 0 ' + (b[0] + rx) + ',' + b[1] + 'V' + t[1] + 'Z" fill="' + c[1] + '"/>';
+        [1, 2].forEach((i) => { const yy = t[1] + ((b[1] - t[1]) * i) / 3; g += '<path d="M' + (t[0] - rx) + ',' + yy + 'A' + rx + ',' + ry + ' 0 0 0 ' + (t[0] + rx) + ',' + yy + '" fill="none"/>'; });
+        return g + '<ellipse cx="' + t[0] + '" cy="' + t[1] + '" rx="' + rx + '" ry="' + ry + '" fill="' + c[0] + '"/></g>';
+      };
+      let s = draw(o.pal || 'cream') + fx(o, draw);
+      if (label) s += txt(label, 'translate(' + t[0] + ',' + t[1] + ')', 11.5, '#2B1B12', { w: 700 });
+      return item(1, cx + cy + z * 0.01, s, [cx, cy, z + h], o);
+    };
+    // chip: a flat dark tile with its name on top
+    const CH = (x, y, z, label, o) => {
+      o = o || {};
+      const w = o.w || 2.3, d = o.dd || 2.3, h = 0.5;
+      const s = prism(x, y, z, w, d, h, o.pal || 'dark') + fx(o, (p) => prism(x, y, z, w, d, h, p)) + txt(label, mT(P(x + w / 2, y + d / 2, z + h)), 11.5, '#F6EFE4', { w: 700, halo: 1 });
+      return item(0.5, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // mast: an outside party (SMS provider, partner, data feed)
+    const TW = (x, y, z, name, o) => {
+      o = o || {};
+      const w = 1.5, d = 1.5, h = 3.6;
+      const t = P(x + w / 2, y + d / 2, z + h), u = P(x + w / 2, y + d / 2, z + h + 1.3);
+      let s = prism(x, y, z, w, d, h, o.pal || 'cream') + fx(o, (p) => prism(x, y, z, w, d, h, p));
+      s += '<path d="M' + t[0] + ',' + t[1] + 'L' + u[0] + ',' + u[1] + '" stroke="#F6EFE4" stroke-width="2"/><circle cx="' + u[0] + '" cy="' + u[1] + '" r="3.5" fill="#FD7F2D"/>';
+      s += '<path d="M' + (u[0] - 9) + ',' + (u[1] - 6) + 'a11,11 0 0 1 18,0M' + (u[0] - 15) + ',' + (u[1] - 10) + 'a19,19 0 0 1 30,0" fill="none" stroke="#FD7F2D" stroke-width="1.6" stroke-linecap="round"/>';
+      if (name) s += txt(name, 'translate(' + u[0] + ',' + (u[1] - 26) + ')', 12, '#F6EFE4', { w: 600, halo: 1 });
+      P(x + w / 2, y + d / 2, z + h + 2.6);
+      return item(1, x + y + (w + d) / 2 + z * 0.01, s, [x + w / 2, y + d / 2, z + h], o);
+    };
+    // dashed road between islands, drawn under them; o.flow lights it up
+    const W = (list, o) => {
+      const d = 'M' + list.map((p) => P(p[0], p[1], -0.8).join(',')).join('L');
+      let s = '<path d="' + d + '" fill="none" stroke="rgba(246,239,228,.42)" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>';
+      if (o && o.flow) s += '<path class="flow" d="' + d + '" fill="none" stroke="#FD7F2D" stroke-width="2.4" stroke-dasharray="2 8" stroke-linecap="round"/>';
+      return { L: -1, d: 0, s: gOn(o, s) };
+    };
+    // ---------- live stage: the drawing kit, driven by what the visitor does ----------
+    const NS = 'http://www.w3.org/2000/svg';
+    const calm = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (err) { return false; } })();
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const nf = (v) => Math.round(v).toLocaleString('en-US');
+    const join = (list) => { const a = list.reduce((o, v) => o.concat(v), []); return { L: a[0].L, d: a[a.length - 1].d, s: a.map((i) => i.s).join(''), a: a[a.length - 1].a }; };
+    const GATE = (x, y, name, pal) => { const p = pal || 'cream'; return join([B(x, y, 0, 0.7, 1.3, 2.9, p), B(x + 2.3, y, 0, 0.7, 1.3, 2.9, p), B(x, y, 2.9, 3, 1.3, 0.8, p, { face: name, size: 10.5 })]); };
+    const tray = (x, y, w) => B(x, y, 0, w, 1.8, 0.3, 'dark', { L: 0.5 });
+    const cubeSvg = (c, q) => '<g stroke="#2B1B12" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,' + -2 * q + ' ' + q + ',' + -1.5 * q + ' 0,' + -q + ' ' + -q + ',' + -1.5 * q + '" fill="' + c[0] + '"/><polygon points="' + -q + ',' + -1.5 * q + ' 0,' + -q + ' 0,0 ' + -q + ',' + -0.5 * q + '" fill="' + c[1] + '"/><polygon points="' + q + ',' + -1.5 * q + ' 0,' + -q + ' 0,0 ' + q + ',' + -0.5 * q + '" fill="' + c[2] + '"/></g>';
+    const pegSvg = (c, bag) => '<g stroke="#2B1B12" stroke-width="1.2" stroke-linejoin="round"><ellipse cx="0" cy="0" rx="6.5" ry="3.4" fill="' + c[2] + '"/><path d="M-6.5,0V-11a6.5,4.4 0 0 1 13,0V0a6.5,3.4 0 0 1 -13,0z" fill="' + c[1] + '"/><circle cx="0" cy="-19" r="5.6" fill="' + c[0] + '"/>' + (bag ? '<path d="M6,-10h9v10h-9z" fill="#FBF4E8"/><path d="M8,-10a2.5,3 0 0 1 5,0" fill="none"/>' : '') + '</g>';
+
+    class Live {
+      constructor(host) {
+        this.host = host; this.nodes = new Map(); this.movers = []; this.timers = []; this.loops = [];
+        this.speed = 1; this.now = 0; this.raf = 0; this.on = false;
+        this.pad = { l: 40, r: 40, t: 40, b: 40 }; this.cam = null; this.focus = null; this.focusAt = -9e9;
+        host.innerHTML = '<svg role="group" aria-label="Live diagram. Parts can be selected." style="display:block;width:100%;height:100%"><path class="grid" stroke="rgba(246,239,228,.06)" stroke-width="1" fill="none"/><g></g><g></g><g></g><g></g></svg>';
+        this.svg = host.firstChild; const g = this.svg.querySelectorAll('g');
+        this.gRoad = g[0]; this.gProp = g[1]; this.gTok = g[2]; this.gNote = g[3];
+        if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.fit()); this.ro.observe(host); }
+        if (window.IntersectionObserver) { this.io = new IntersectionObserver((e) => { if (e[0].isIntersecting) this.start(); else this.stop(); }); this.io.observe(host.closest('.stage') || host); } else this.start();
+      }
+      start() { if (this.on) return; this.on = true; this.last = performance.now(); this.raf = requestAnimationFrame((t) => this.tick(t)); }
+      stop() { this.on = false; cancelAnimationFrame(this.raf); }
+      destroy() { this.stop(); if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); this.clear(); }
+      // ---- parts ----
+      scene(defs) {
+        this.clear(); this.nodes.forEach((n) => n.g.remove()); this.nodes.clear();
+        bb = [1e9, 1e9, -1e9, -1e9];
+        defs.forEach((d) => { const n = { id: d.id, draw: d.draw, st: Object.assign({}, d.st), info: d.info, g: document.createElementNS(NS, 'g'), off: !!d.off }; n.g.setAttribute('data-id', d.id); this.nodes.set(d.id, n); const keep = bb.slice(); this.redraw(n); if (n.it.L < 0) bb = keep; });
+        this.box = bb.slice();
+        this.nodes.forEach((n) => { if (n.info) { n.g.setAttribute('tabindex', '0'); n.g.setAttribute('role', 'button'); n.g.setAttribute('aria-label', n.info[0]); n.g.setAttribute('class', 'tap'); } });
+        this.sort(); this.cam = null; this.fit();
+        if (!calm) { let i = 0; Array.from(this.gProp.children).forEach((g) => { g.animate([{ transform: 'translateY(-46px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 45 * i++, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); }); }
+      }
+      sort() {
+        const a = Array.from(this.nodes.values()).filter((n) => !n.off).sort((p, q) => p.it.L - q.it.L || p.it.d - q.it.d);
+        a.forEach((n) => (n.it.L < 0 ? this.gRoad : this.gProp).appendChild(n.g));
+      }
+      redraw(n) { n.it = n.draw(n.flash ? Object.assign({}, n.st, { pal: n.flash }) : n.st); n.g.innerHTML = n.it.s; }
+      get(id) { return this.nodes.get(id); }
+      set(id, patch) { const n = this.nodes.get(id); if (!n) return; let same = true; for (const k in patch) if (JSON.stringify(n.st[k]) !== JSON.stringify(patch[k])) same = false; if (same) return; Object.assign(n.st, patch); this.redraw(n); }
+      show(id, yes) {
+        const n = this.nodes.get(id); if (!n || n.off === !yes) return; n.off = !yes;
+        if (yes) { this.sort(); if (!calm) n.g.animate([{ transform: 'translateY(-90px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: 0.7 }, { transform: 'translateY(-7px)', offset: 0.84 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' }); }
+        else n.g.remove();
+      }
+      flash(id, pal, ms) { const n = this.nodes.get(id); if (!n || n.off) return; n.flash = pal || 'hot'; this.redraw(n); n.fl = (n.fl || 0) + 1; const k = n.fl; this.after(ms || 520, () => { if (n.fl === k) { n.flash = null; this.redraw(n); } }); }
+      shake(id) { const n = this.nodes.get(id); if (n && !calm) n.g.animate([0, -5, 5, -4, 3, 0].map((x) => ({ transform: 'translateX(' + x + 'px)' })), { duration: 380 }); }
+      hop(id) { const n = this.nodes.get(id); if (n && !calm) n.g.animate([{ transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.4,.64,1)' }); }
+      // ---- places ----
+      pt(p) {
+        if (typeof p === 'string') { if (p === 'phone') return this.phonePt ? this.phonePt() : [0, 0]; const n = this.nodes.get(p); const a = n.it.a; return P(a[0], a[1], a[2]); }
+        return Array.isArray(p) ? P(p[0], p[1], p[2] || 0) : [p.sx, p.sy];
+      }
+      fromPx(px, py) { const v = this.cam || { x: 0, y: 0, s: 1 }; return [v.x + px / v.s, v.y + py / v.s]; }
+      toPx(p) { const v = this.cam || { x: 0, y: 0, s: 1 }; return [(p[0] - v.x) * v.s, (p[1] - v.y) * v.s]; }
+      view() {
+        const W = this.host.clientWidth || 800, H = this.host.clientHeight || 600, b = this.box, p = this.narrow ? { l: 12, r: 12, t: 76, b: 62 } : this.pad;
+        const bw = b[2] - b[0], bh = b[3] - b[1], s = Math.min((W - p.l - p.r) / bw, (H - p.t - p.b) / bh, 1.3);
+        return { s: s, x: (b[0] + b[2]) / 2 - (p.l + (W - p.l - p.r) / 2) / s, y: (b[1] + b[3]) / 2 - (p.t + (H - p.t - p.b) / 2) / s, W: W, H: H };
+      }
+      fit() { if (!this.box) return; this.home = this.view(); if (!this.cam || !this.narrow) this.cam = Object.assign({}, this.home); this.frame(); }
+      frame() {
+        const v = this.cam, W = this.home.W / v.s, H = this.home.H / v.s;
+        this.svg.setAttribute('viewBox', v.x.toFixed(1) + ' ' + v.y.toFixed(1) + ' ' + W.toFixed(1) + ' ' + H.toFixed(1));
+        const gk = Math.round(v.x / 60) + ':' + Math.round(v.y / 60) + ':' + Math.round(W / 60); if (gk === this.gk) return; this.gk = gk;
+        let d = ''; const x0 = v.x - 80, x1 = v.x + W + 80, y0 = v.y - 80, y1 = v.y + H + 80;
+        for (let c = Math.floor((y0 - x1 * 0.5774) / 52) * 52; c < y1 - x0 * 0.5774; c += 52) d += 'M' + x0.toFixed(0) + ',' + (x0 * 0.5774 + c).toFixed(0) + 'L' + x1.toFixed(0) + ',' + (x1 * 0.5774 + c).toFixed(0);
+        for (let c = Math.floor((y0 + x0 * 0.5774) / 52) * 52; c < y1 + x1 * 0.5774; c += 52) d += 'M' + x0.toFixed(0) + ',' + (-x0 * 0.5774 + c).toFixed(0) + 'L' + x1.toFixed(0) + ',' + (-x1 * 0.5774 + c).toFixed(0);
+        this.svg.querySelector('.grid').setAttribute('d', d);
+      }
+      // ---- time ----
+      after(ms, fn) { this.timers.push({ at: this.now + ms, fn: fn }); }
+      wait(ms) { return new Promise((ok) => this.after(ms, ok)); }
+      every(ms, fn) { const l = { ms: ms, next: this.now + ms, fn: fn }; this.loops.push(l); return l; }
+      halt(l) { this.loops = this.loops.filter((x) => x !== l); }
+      clear() { this.movers.forEach((m) => m.g.remove()); this.movers = []; this.timers = []; this.loops = []; this.gNote.innerHTML = ''; this.gTok.innerHTML = ''; this.nodes.forEach((n) => { if (n.flash) { n.flash = null; this.redraw(n); } }); }
+      // ---- things that travel ----
+      send(label, path, pal, o) {
+        o = o || {};
+        const c = PAL[pal || 'hot'], g = document.createElementNS(NS, 'g');
+        let s = o.peg ? pegSvg(c, o.bag) : cubeSvg(c, o.small ? 5 : 9);
+        if (label) { const wd = label.length * 7.5 + 20; s += '<g><rect x="' + -wd / 2 + '" y="-50" width="' + wd + '" height="24" rx="12" fill="#120B08" stroke="' + c[1] + '" stroke-width="1.6"/><text y="-37.5" font-size="12.5" fill="#F6EFE4" font-weight="500" text-anchor="middle" dominant-baseline="central" font-family="\'Geist Mono\',monospace">' + esc(label) + '</text></g>'; }
+        g.innerHTML = s; if (o.dim) g.setAttribute('opacity', '.5'); this.gTok.appendChild(g);
+        const pts2 = path.map((p) => this.pt(p));
+        const m = { g: g, p: pts2, ids: path, i: 0, t: 0, o: o, big: !!label };
+        m.durs = pts2.slice(1).map((q, i) => o.dur || clamp(Math.hypot(q[0] - pts2[i][0], q[1] - pts2[i][1]) * 3.1, 420, 1050));
+        this.place(m, pts2[0], 0);
+        return new Promise((ok) => { m.ok = ok; this.movers.push(m); });
+      }
+      place(m, p, lift) { m.at = p; m.g.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ',' + (p[1] - lift).toFixed(1) + ')'); if (m.big) { this.focus = p; this.focusAt = this.now; } }
+      burst(id, pal, n) {
+        if (calm) return; const p = typeof id === 'object' && id.sx != null ? [id.sx, id.sy] : this.pt(id), c = PAL[pal || 'ok'];
+        for (let i = 0; i < (n || 14); i++) {
+          const e = document.createElementNS(NS, 'rect'); e.setAttribute('width', 6); e.setAttribute('height', 6); e.setAttribute('x', p[0] - 3); e.setAttribute('y', p[1] - 3); e.setAttribute('fill', c[i % 2]); this.gTok.appendChild(e);
+          const a = Math.random() * 6.28, r = 34 + Math.random() * 52;
+          e.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + (Math.cos(a) * r).toFixed(0) + 'px,' + (Math.sin(a) * r * 0.7 - 34).toFixed(0) + 'px)', opacity: 1, offset: 0.55 }, { transform: 'translate(' + (Math.cos(a) * r * 1.25).toFixed(0) + 'px,' + (Math.sin(a) * r * 0.7 + 22).toFixed(0) + 'px)', opacity: 0 }], { duration: 850, easing: 'cubic-bezier(.23,1,.32,1)' }).onfinish = () => e.remove();
+        }
+      }
+      note(id, text, kind, ms) {
+        const p = this.pt(id), wd = text.length * 7.4 + 26, y = p[1] - 34;
+        const col = { bad: '#F0666A', ok: '#4FC48F', hot: '#FD7F2D' }[kind] || '#FFFDF8', g = document.createElementNS(NS, 'g');
+        const key = typeof id === 'string' ? id : p.join(); Array.from(this.gNote.children).forEach((c) => { if (c.getAttribute('data-k') === key) c.remove(); });
+        g.setAttribute('data-k', key);
+        g.innerHTML = '<path d="M' + (p[0] - 6) + ',' + (y - 1) + 'l6,9l6,-9z" fill="' + col + '"/><rect x="' + (p[0] - wd / 2) + '" y="' + (y - 28) + '" width="' + wd + '" height="28" rx="14" fill="' + col + '"/><text x="' + p[0] + '" y="' + (y - 13.5) + '" font-size="13.5" fill="#120B08" font-weight="600" text-anchor="middle" dominant-baseline="central" font-family="\'Geist\',sans-serif">' + esc(text) + '</text>';
+        this.gNote.appendChild(g); this.focus = p; this.focusAt = this.now;
+        if (!calm) g.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
+        if (ms !== 0) this.after(ms || 1900, () => g.remove());
+        return g;
+      }
+      tick(t) {
+        if (!this.on) return;
+        const real = Math.min(60, t - this.last); this.last = t;
+        const dt = real * this.speed; this.now += dt;
+        if (this.timers.length) { const due = this.timers.filter((x) => x.at <= this.now); if (due.length) { this.timers = this.timers.filter((x) => x.at > this.now); due.forEach((x) => x.fn()); } }
+        this.loops.slice().forEach((l) => { if (this.now >= l.next) { l.next = this.now + l.ms; l.fn(); } });
+        const list = this.movers; let gone = false;
+        for (let k = 0; k < list.length; k++) {
+          const m = list[k]; if (m.dead) { gone = true; continue; }
+          m.t += dt; let d = m.durs[m.i];
+          while (d != null && m.t >= d) { m.t -= d; m.i++; const id = m.ids[m.i]; if (typeof id === 'string' && id !== 'phone' && !m.o.quiet) this.flash(id, m.o.mark, 420); d = m.durs[m.i]; }
+          if (d == null) { m.dead = gone = true; m.g.remove(); m.ok('there'); continue; }
+          const a = m.p[m.i], b = m.p[m.i + 1], u = m.t / d, e = m.o.peg ? u : u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+          if (m.o.lose && m.i === m.durs.length - 1 && u > m.o.lose) { m.dead = gone = true; const at = m.at; m.g.remove(); this.burst({ sx: at[0], sy: at[1] }, 'bad', 10); m.ok('lost'); continue; }
+          const dist = Math.hypot(b[0] - a[0], b[1] - a[1]), lift = calm ? 0 : m.o.peg ? Math.abs(Math.sin(u * d / 90)) * 2.4 : Math.sin(Math.PI * u) * Math.min(34, dist * 0.18);
+          this.place(m, calm ? (u < 0.5 ? a : b) : [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e], lift);
+        }
+        if (gone) this.movers = this.movers.filter((m) => !m.dead);
+        if (this.narrow && this.home && this.cam) {
+          const near = this.focus && this.now - this.focusAt < 2600, z = Math.max(this.home.s, 0.92);
+          const to = near ? { s: z, x: this.focus[0] - this.home.W / 2 / z, y: this.focus[1] - this.home.H * 0.52 / z } : this.home, q = 1 - Math.exp(-real / 300), c = this.cam;
+          if (Math.abs(to.x - c.x) + Math.abs(to.y - c.y) > 0.6 || Math.abs(to.s - c.s) > 0.002) { c.s += (to.s - c.s) * q; c.x += (to.x - c.x) * q; c.y += (to.y - c.y) * q; this.frame(); }
+        }
+        if (this.onTick) this.onTick(dt);
+        this.raf = requestAnimationFrame((n) => this.tick(n));
+      }
     }
-  }
-  componentWillUnmount() { this.stop(); }
-  go(step) { this.stop(); this.setState({ step: step, max: Math.max(this.state.max, step), playing: false }); }
-  arm() {
-    this.stop();
-    this.timer = setTimeout(() => {
-      this.timer = setTimeout(() => {
-        const s = this.state.step;
-        if (s >= 6) { this.timer = null; this.setState({ playing: false }); return; }
-        this.setState({ step: s + 1, max: Math.max(this.state.max, s + 1) });
-        this.arm();
-      }, this.dwellMs || 8000);
-    }, 0);
-  }
-  togglePlay() {
-    if (this.state.playing) { this.stop(); this.setState({ playing: false }); return; }
-    this.setState({ playing: true, step: this.state.step >= 6 ? 0 : this.state.step });
-    this.arm();
-  }
-  renderVals() {
-    const S = [
-      { chip: 'Path', tag: 'Network', mark: 'Brand and address', title: 'Where does this page come from?',
-        story: 'Before any button works, your phone has to find the server, agree on encryption and get through the front door. The game is a web app you can install, so after the first visit most of it is already on your phone.',
-        code: 'GET /matches/featured\n\u2190 200 OK \u00b7 X-Request-ID: 7f3a\u2026',
-        points: ['DNS turns the name into an address', 'TLS encrypts everything after the handshake', 'An ingress routes the request to a healthy pod'],
-        netName: 'liveness vs readiness', net: 'One probe asks \u201cis the process alive?\u201d, the other \u201ccan it serve right now?\u201d. Mix them up and a short database blip restarts perfectly healthy pods.',
-        work: 'Decide how you will debug it before you ship it. Every request gets an ID that is logged and sent back, so a support ticket can be traced to one line.',
-        real: 'Request IDs, trusted-host and CORS checks, access logs and Prometheus metrics wrap every route. The liveness check never touches the database; the readiness check answers 503 when it cannot reach it.',
-        on: ['phone', 'ingress', 'api'], flow: ['phone-ingress', 'ingress-api'] },
-      { chip: 'Sign-in', tag: 'Security', mark: 'Enter the game', title: 'Proving a phone number is yours.',
-        story: 'Tap \u201center the game\u201d, type your number, and a five-digit code arrives by SMS. Type it back and the server hands your phone a signed token that says who you are.',
-        code: 'POST /auth/otp/send    {phone}\nPOST /auth/otp/verify  {phone, code}\n\u2190 access_token + refresh_token',
-        points: ['The code is stored hashed, never in plain text', 'Wrong guesses are counted and the number locks', 'Sends are limited per phone and per IP address'],
-        netName: 'stateless tokens', net: 'A token is a signed note, not a session kept on one server. Any pod can check the signature, so any pod can answer you without asking the others.',
-        work: 'Every SMS costs money and attracts abuse. A rate limit is a budget decision as much as a security one.',
-        real: 'Codes expire after minutes and are compared in constant time. Each token carries its own ID, so logging out revokes exactly that token. The app refreshes an expired token once, even when ten requests fail together.',
-        on: ['phone', 'ingress', 'api', 'redis', 'sms'], flow: ['phone-ingress', 'ingress-api', 'api-redis', 'api-sms'] },
-      { chip: 'Sync', tag: 'Integration', mark: 'Kickoff time', title: 'Who tells the app the match has started?',
-        story: 'Fixtures, kickoff times and results come from an outside football data service. The backend asks it on a schedule, cleans up what comes back and updates the matches you see.',
-        code: 'GET /matches  \u2192  429 Too Many Requests\nRetry-After: 30    # wait, then try again',
-        points: ['Every outgoing call has a timeout', 'Failures retry with growing, randomised delays', 'A 429 is obeyed, not fought'],
-        netName: 'backoff with jitter', net: 'If every client retries at the same instant, the retries become the outage. Waiting longer each time, with a little randomness, spreads them out.',
-        work: 'Never let a launch depend on someone else\u2019s uptime. When the feed is late, an admin can still enter the result by hand and the game moves on.',
-        real: 'Only one pod syncs at a time. It holds a lock that expires on its own, renews it while it works, and releases it only if it still owns it.',
-        on: ['api', 'football', 'redis', 'postgres'], flow: ['api-football', 'api-redis', 'api-postgres'] },
-      { chip: 'Predict', tag: 'How it works', mark: 'Submit prediction', title: 'One prediction per match, however you tap.',
-        story: 'You set 2 \u2013 1 and tap submit. On a match-night network that tap may be sent twice, or arrive a second after kickoff. The server has to give the same honest answer every time.',
-        code: 'POST /predictions\n{match_id, home_score: 2, away_score: 1}',
-        points: ['The database allows one row per player per match', 'A second submit becomes an edit, not a duplicate', 'The server\u2019s clock decides when predictions close'],
-        netName: 'idempotency', net: 'Networks repeat messages, so a request must be safe to receive twice. Here the database enforces it, which holds even when two requests race each other.',
-        work: 'Put the rule where cheating cannot reach it. The app hides the button after kickoff; the server is what actually says no.',
-        real: 'Two first submissions arriving together are settled inside the transaction: the one that loses the race becomes an update, not an error. Knockout matches also need a winner when the predicted score is a draw.',
-        on: ['phone', 'ingress', 'api', 'postgres'], flow: ['phone-ingress', 'ingress-api', 'api-postgres'] },
-      { chip: 'Score', tag: 'Scale', mark: 'The score', title: 'The final whistle: scoring everyone at once.',
-        story: 'When a match ends, an admin confirms the result and every prediction for it is scored. The exact score earns the most, the right winner earns some, and later stages multiply both.',
-        code: 'points = (exact + result) \u00d7 stage_multiplier\n-- one batch per match, not one query per player',
-        points: ['Predictions are scored in bulk', 'Totals and group tables update in batches', 'Each player gets a single notification'],
-        netName: 'round trips', net: 'The slow part of a query is usually the journey. Ten thousand small queries spend their time travelling; one batch does the same work in a single trip.',
-        work: 'Make the big button safe to press twice. Scoring the same match again gives the same totals and sends no duplicate notifications.',
-        real: 'Scoring rules live in the database, not in code, so points per stage can be tuned without a release. Knockout scoring has written audits kept next to the code.',
-        on: ['admin', 'ingress', 'api', 'postgres', 'redis'], flow: ['admin-ingress', 'ingress-api', 'api-postgres', 'api-redis'] },
-      { chip: 'Rank', tag: 'Performance', mark: 'Live table', title: 'Your rank among everyone, in a blink.',
-        story: 'The live table shows the top players and exactly where you stand. Counting everyone above you in a database gets slower with every new player, and this campaign brought in 30,000+ of them in a month.',
-        code: 'ZADD     leaderboard  98  you\nZREVRANK leaderboard  you   \u2192 11',
-        points: ['Scores live in a Redis sorted set', 'A rank is a lookup, not a count', 'If Redis is down, PostgreSQL answers'],
-        netName: 'cache with a fallback', net: 'The fast store answers almost always; the source of truth answers when it cannot. For a moment the page is slower. It is never wrong.',
-        work: 'Keep the boring path working. Because PostgreSQL can still answer, losing Redis is an inconvenience and not an incident.',
-        real: 'The global table and each friends\u2019 group are separate sorted sets, updated when a score changes and rebuildable from the database at any time.',
-        on: ['phone', 'ingress', 'api', 'redis', 'postgres'], flow: ['phone-ingress', 'ingress-api', 'api-redis'] },
-      { chip: 'Streak', tag: 'Product', mark: 'Points badge', title: 'Why come back tomorrow?',
-        story: 'Points also come from daily check-ins, streaks and missions. Check in seven days running and a one-time bonus lands; miss a day and the streak starts again.',
-        code: 'POST /me/check-in\n\u2190 {streak: 7, \u2026}    # day 7: one-time bonus',
-        points: ['One check-in a day, enforced atomically', '\u201cToday\u201d means today in Tehran, not on the server', 'Bonuses at 7, 14 and 21 days are earned once'],
-        netName: 'time zones', net: 'Servers run on UTC; players live in Tehran. A day boundary worked out in the wrong zone hands someone two check-ins, or none.',
-        work: 'Write the rule down before you code it. The streak rules exist as a written document, so product, support and engineering argue about one page and not three memories.',
-        real: 'Check-ins, streak logs and milestones are separate records, so a player\u2019s points can be recomputed and reconciled from history.',
-        on: ['phone', 'ingress', 'api', 'postgres', 'redis'], flow: ['phone-ingress', 'ingress-api', 'api-postgres', 'api-redis'] }
-    ];
-    const st = this.state, step = st.step, d = S[step];
-    const N = [
-      ['phone', 'Phone', 'PWA', -430, -20, 110, 120], ['admin', 'Admin panel', 'STAFF', -430, -190, 110, 90],
-      ['ingress', 'Ingress', 'FRONT DOOR', -250, -70, 100, 100], ['api', 'API', 'FASTAPI', -80, -90, 150, 140],
-      ['redis', 'Redis', 'FAST MEMORY', 150, -210, 120, 90], ['postgres', 'PostgreSQL', 'SOURCE OF TRUTH', 170, -70, 130, 100],
-      ['sms', 'SMS provider', 'OUTSIDE', 150, 90, 130, 90], ['football', 'Football data', 'OUTSIDE', -60, 130, 150, 90]
-    ];
-    const centre = {};
-    N.forEach((n) => { centre[n[0]] = [n[3] + n[5] / 2, n[4] + n[6] / 2]; });
-    const nodes = N.map((n) => {
-      const on = d.on.indexOf(n[0]) >= 0;
-      return { name: n[1], sub: n[2], w: n[5] + 'px', h: n[6] + 'px',
-        tf: 'translate3d(' + n[3] + 'px,' + n[4] + 'px,' + (on ? 36 : 20) + 'px)',
-        top: on ? '#FD7F2D' : '#2E1E15', front: on ? '#C9500F' : '#1E140E', side: on ? '#8E3607' : '#150D09',
-        edge: on ? 'var(--acc2)' : 'var(--line2)', ink: on ? '#120B08' : 'var(--ink)' };
-    });
-    const E = ['phone-ingress', 'admin-ingress', 'ingress-api', 'api-redis', 'api-postgres', 'api-sms', 'api-football'];
-    const edges = E.map((id) => {
-      const p = id.split('-'), a = centre[p[0]], b = centre[p[1]];
-      const dx = b[0] - a[0], dy = b[1] - a[1], on = d.flow.indexOf(id) >= 0;
-      return { x: a[0] + 'px', y: (a[1] - 5) + 'px', len: Math.round(Math.sqrt(dx * dx + dy * dy)) + 'px',
-        tf: 'translateZ(1px) rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg)',
-        bg: on ? 'rgba(253,127,45,.28)' : 'var(--grid)', dots: on ? '1' : '0' };
-    });
-    const HS = [['86.5%', '9.4%'], ['84.4%', '66.6%'], ['32.6%', '36.4%'], ['10.8%', '54%'], ['19.6%', '43.2%'], ['18.3%', '74.3%'], ['11.2%', '29.9%']];
-    const hotspots = HS.map((h, k) => {
-      const on = k === step, done = k < step;
-      return { x: h[0], y: h[1], n: String(k + 1), label: 'Marker ' + (k + 1) + ': ' + S[k].mark, on: on ? 'true' : 'false', pick: () => this.go(k),
-        bg: on ? '#FD7F2D' : done ? '#F6EFE4' : '#120B08', ink: on || done ? '#120B08' : '#F6EFE4', pulse: k === step + 1 ? 'block' : 'none' };
-    });
-    const chips = S.map((s, k) => {
-      const on = k === step;
-      return { label: (k + 1) + ' \u00b7 ' + s.chip, on: on ? 'true' : 'false', pick: () => this.go(k),
-        bg: on ? '#FD7F2D' : k < step ? 'rgba(253,127,45,.16)' : 'transparent', ink: on ? '#120B08' : 'var(--ink2)',
-        edge: on ? '#FD7F2D' : k < step ? 'rgba(253,127,45,.5)' : 'var(--line2)' };
-    });
-    const LEARN = ['How a request finds the server', 'How a phone number becomes a login', 'How to depend on an outside API politely', 'Why a tap must be safe to repeat', 'How to score everyone at once', 'How a live rank stays fast', 'Why time zones break daily rewards'];
-    const learn = LEARN.map((text, k) => { const seen = k <= st.max; return { text: text, ink: seen ? 'var(--ink)' : 'var(--mute)', edge: seen ? '#FD7F2D' : 'var(--line2)', fill: seen ? '#FD7F2D' : 'transparent' }; });
-    const Q = [
-      { ask: 'Someone taps \u201csend code\u201d fifty times in a minute. What should the server do?', right: 1,
-        opts: ['Send every one of them', 'Limit sends per phone number and per IP address', 'Turn sign-in off for everybody'],
-        yes: 'Right. The honest player barely notices a limit; the script that is burning your SMS budget hits a wall.',
-        no: 'Not quite. Sending all fifty pays for abuse, and switching sign-in off punishes everyone. A limit per phone and per IP stops only the flood.' },
-      { ask: 'Two pods wake up to fetch the same match results. How do you make sure only one does the work?', right: 0,
-        opts: ['A lock with an expiry, held by one leader', 'Hope they finish at different times', 'Give each pod its own database'],
-        yes: 'Right. One pod takes the lock and renews it while it works. If that pod dies, the lock expires and another takes over.',
-        no: 'Not quite. Hope is not a design, and separate databases would disagree. A lock that expires lets exactly one pod lead, and lets another take over if it dies.' },
-      { ask: 'The football data service answers 429 Too Many Requests. What is the right next move?', right: 2,
-        opts: ['Retry immediately, in a loop', 'Mark the match as cancelled', 'Wait as long as Retry-After says, then try again'],
-        yes: 'Right. The service told you when it will be ready. Waiting that long is both polite and the fastest way to an answer.',
-        no: 'Not quite. Retrying at once makes the limit last longer, and nothing is wrong with the match. The reply says how long to wait: wait, then ask again.' }
-    ];
-    const quiz = Q.map((q, qi) => {
-      const a = st.quiz[qi];
-      return { n: 'Question ' + (qi + 1), ask: q.ask, fb: a === undefined ? '' : a === q.right ? q.yes : q.no,
-        opts: q.opts.map((t, oi) => {
-          const sel = a === oi, good = sel && oi === q.right;
-          return { text: t, on: sel ? 'true' : 'false', bg: good ? '#FD7F2D' : sel ? 'var(--card2)' : 'transparent', ink: good ? '#120B08' : 'var(--ink)',
-            edge: good ? '#FD7F2D' : sel ? 'var(--mute)' : 'var(--line2)',
-            pick: () => this.setState({ quiz: Object.assign({}, st.quiz, { [qi]: oi }) }) };
-        }) };
-    });
-    this.dwellMs = Math.max(6000, Math.min(16000, 2500 + (d.story + ' ' + d.net + ' ' + d.work).split(/\s+/).length * 260));
-    return {
-      nodes, edges, hotspots, chips, learn, quiz,
-      cur: { tag: d.tag, title: d.title, story: d.story, code: d.code, points: d.points.map((t) => ({ t: t })), netName: d.netName, net: d.net, work: d.work, real: d.real },
-      stepLabel: 'Step ' + (step + 1) + ' of 7 \u00b7 ' + d.mark, learnCount: (st.max + 1) + '/7',
-      next: () => this.go(step >= 6 ? 0 : step + 1), nextLabel: step >= 6 ? 'Start over' : 'Next',
-      playLabel: st.playing ? 'Pause' : 'Play all', playOn: st.playing ? 'true' : 'false', togglePlay: () => this.togglePlay(),
-      tilt: this.tilt, untilt: this.untilt, stackRef: this.stackRef, panelRef: (el) => { this.panel = el; }
-    };
+
+    // ---------- the simulator around it: phone, missions, meters, narration, trace ----------
+    const TICK = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3l2.4 2.4 4.6-5.2"/></svg>';
+    class Sim {
+      constructor(root, id, missions) {
+        this.id = id; this.missions = missions; this.eng = false; this.trace = []; this.pace = 1; this.gen = 0;
+        this.saved = {}; try { this.saved = JSON.parse(window.localStorage.getItem('pm-tour-' + id) || '{}') || {}; } catch (err) { /* storage is optional */ }
+        root.innerHTML = '<div class="tabs" role="tablist" aria-label="Missions"></div><div class="stage"><div class="view"><div class="scene"></div><div class="meters"></div><div class="say" aria-live="polite"><span></span></div><div class="pop" hidden></div></div><div class="phone"><div class="screen"></div></div><div class="side"><div class="side-in"><div class="s1"></div><div class="s2"></div><div class="s3"></div></div></div><div class="tools"><button type="button" data-act="speed">Speed 1\u00d7</button><button type="button" data-act="again">Start over</button></div></div><div class="under"><div class="trace"></div><div class="earned"></div></div>';
+        const q = (s) => root.querySelector(s);
+        this.root = root; this.el = { tabs: q('.tabs'), stage: q('.stage'), scene: q('.scene'), meters: q('.meters'), say: q('.say span'), phone: q('.phone'), screen: q('.screen'), side: q('.side'), s1: q('.s1'), s2: q('.s2'), s3: q('.s3'), pop: q('.pop'), trace: q('.trace'), earned: q('.earned') };
+        this.live = new Live(this.el.scene);
+        this.live.phonePt = () => this.phoneAt();
+        this.live.onTick = (dt) => { if (this.step) this.step(dt); };
+        this.mq = window.matchMedia('(max-width: 1120px)');
+        const size = () => { this.live.narrow = this.mq.matches; const w = this.el.stage.clientWidth; this.live.pad = w > 1250 ? { l: 350, r: 356, t: 104, b: 104 } : { l: 316, r: 322, t: 104, b: 104 }; this.live.fit(); };
+        this.size = size; size(); if (this.mq.addEventListener) this.mq.addEventListener('change', size); window.addEventListener('resize', size);
+        root.addEventListener('click', (e) => this.click(e));
+        root.addEventListener('keydown', (e) => { const g = e.target.closest && e.target.closest('g.tap'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.tapNode(g.getAttribute('data-id')); } if (e.key === 'Escape') this.closePop(); });
+        root.addEventListener('input', (e) => { const n = e.target.getAttribute('data-in'); if (n && this['in_' + n]) this['in_' + n](Number(e.target.value)); });
+        this.el.stage.addEventListener('pointermove', (e) => { if (calm || this.live.narrow || e.pointerType === 'touch') return; const r = this.el.stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; this.el.phone.style.transform = 'translateY(-50%) perspective(1100px) rotateY(' + (10 + x * 14).toFixed(1) + 'deg) rotateX(' + (-y * 8).toFixed(1) + 'deg)'; });
+        this.el.stage.addEventListener('pointerleave', () => { this.el.phone.style.transform = ''; });
+      }
+      destroy() { this.live.destroy(); window.removeEventListener('resize', this.size); }
+      phoneAt() {
+        const s = this.el.scene.getBoundingClientRect(), p = this.el.phone.getBoundingClientRect();
+        if (this.live.narrow) { const v = this.live.home, w = this.live.fromPx(this.live.home.W * 0.12, v.H - 40); return w; }
+        return this.live.fromPx(p.right - s.left - 18, p.top - s.top + p.height * 0.5);
+      }
+      // ---- painting ----
+      put(el, html) {
+        if (el.__h === html) return; el.__h = html;
+        const f = document.activeElement, act = f && el.contains(f) ? f.getAttribute('data-act') + '|' + f.getAttribute('data-arg') : null, top = el.scrollTop;
+        el.innerHTML = html; el.scrollTop = top;
+        if (act) { const b = Array.from(el.querySelectorAll('[data-act]')).find((x) => x.getAttribute('data-act') + '|' + x.getAttribute('data-arg') === act); if (b) b.focus({ preventScroll: true }); }
+      }
+      btn(act, label, cls, arg, more) { return '<button type="button" data-act="' + act + '"' + (arg != null ? ' data-arg="' + arg + '"' : '') + ' class="' + (cls || '') + (this.hint === act + (arg != null ? ':' + arg : '') ? ' hint' : '') + '"' + (more || '') + '>' + label + '</button>'; }
+      sw(arg, name, sub, on, kind) { if (this.mini) kind += ' mini'; return '<button type="button" role="switch" aria-checked="' + on + '" data-act="sw" data-arg="' + arg + '" class="sw ' + kind + (on ? ' on' : '') + (this.hint === 'sw:' + arg ? ' hint' : '') + '"><span class="sw-t"><b>' + name + '</b><small>' + sub + '</small></span><i aria-hidden="true"></i></button>'; }
+      paint() {
+        const M = this.missions, m = M[this.mi], st = this.saved;
+        this.put(this.el.tabs, M.map((x, i) => '<button type="button" role="tab" aria-selected="' + (i === this.mi) + '" data-act="mission" data-arg="' + i + '" class="tab' + (i === this.mi ? ' on' : '') + (st[i] ? ' got' : '') + '"><span class="n">' + (st[i] ? TICK : i + 1) + '</span>' + x.tab + '</button>').join(''));
+        const cur = m.steps.find((s) => !this.ticks[s[0]]);
+        let h = '<div class="k">Mission ' + (this.mi + 1) + ' of ' + M.length + '</div><h2>' + (this.won ? m.learn[0] : m.title) + '</h2>';
+        if (this.won) h += '<p class="won">' + m.learn[1] + '</p>';
+        else h += '<p>' + m.goal + '</p>';
+        this.mini = !!m.mini; if (!(this.won && this.mini)) h += '<ol class="steps">' + m.steps.map((s) => '<li class="' + (this.ticks[s[0]] ? 'ok' : s === cur ? 'cur' : '') + '"><span>' + (this.ticks[s[0]] ? TICK : '') + '</span>' + s[1] + '</li>').join('') + '</ol>';
+        const c = this.controls ? this.controls(m) : ''; this.put(this.el.s1, h); this.put(this.el.s2, c); h = this.extra ? this.extra(m) : '';
+        if (this.won) h += this.mi + 1 < M.length ? this.btn('mission', 'Next: ' + M[this.mi + 1].title + ' \u2192', 'go', this.mi + 1) : '<a class="go" href="' + this.nextHref + '">' + this.nextName + ' \u2192</a>';
+        this.put(this.el.s3, h);
+        this.put(this.el.screen, this.screen());
+        this.put(this.el.meters, this.meters().map((x) => '<div class="' + (x[2] || '') + '"><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join(''));
+        this.paintUnder(); if (!this.busy) this.guide();
+      }
+      // on small screens, bring the next thing to press into view
+      guide() {
+        if (!this.live.narrow || this.hint === this.hintWas) return; this.hintWas = this.hint; const e = this.root.querySelector('.hint'); if (!e) return;
+        const r = e.getBoundingClientRect(), top = this.el.scene.getBoundingClientRect().bottom; if (r.top < top + 8 || r.bottom > window.innerHeight - 8) window.scrollBy({ top: r.top - top - Math.max(20, (window.innerHeight - top) * 0.42), behavior: calm ? 'auto' : 'smooth' });
+      }
+      paintUnder() {
+        const t = this.trace.slice(-9);
+        this.put(this.el.trace, '<div class="uh"><h3>What just happened</h3><div class="seg" role="group" aria-label="Wording"><button type="button" data-act="words" data-arg="0" aria-pressed="' + !this.eng + '">Plain words</button><button type="button" data-act="words" data-arg="1" aria-pressed="' + this.eng + '">Engineer</button></div></div>' + (t.length ? '<ol>' + t.map((r) => '<li class="' + (r.kind || '') + '"><span class="tn">' + r.n + '</span><span class="' + (this.eng && r.code ? 'code' : '') + '">' + esc(this.eng && r.code ? r.code : r.plain) + '</span></li>').join('') + '</ol>' : '<p class="empty">Do something on the stage. Every hop your request makes is written down here.</p>'));
+        const got = this.missions.filter((m, i) => this.saved[i]).length;
+        this.put(this.el.earned, '<div class="uh"><h3>What you have learned</h3><span class="cnt">' + got + ' of ' + this.missions.length + '</span></div><div class="cards">' + this.missions.map((m, i) => this.saved[i] ? '<a class="card got" href="Courses.dc.html#/' + m.lesson[0] + '/1"><b>' + m.learn[0] + '</b><small>Lesson: ' + m.lesson[1] + ' \u2192</small></a>' : '<button type="button" class="card" data-act="mission" data-arg="' + i + '"><b>' + m.tab + '</b><small>Not played yet</small></button>').join('') + '</div>');
+      }
+      say(text) { if (this.said === text) return; this.said = text; const e = this.el.say; e.textContent = text; if (!calm && e.animate) e.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.23,1,.32,1)' }); }
+      log(plain, code, kind) { if (!plain) return; this.trace.push({ n: this.trace.length + 1, plain: plain, code: code, kind: kind }); this.paintUnder(); }
+      // one hop: say it, write it down, move it, and leave time to read it
+      async hop(label, path, pal, plain, code, o) {
+        const t0 = this.live.now;
+        if (plain) { this.say(plain); this.log(plain, code, pal === 'bad' ? 'bad' : ''); }
+        const r = await this.live.send(label, path, pal, o);
+        if (plain) { const read = (700 + plain.split(' ').length * 210) * this.pace, left = read - (this.live.now - t0); if (left > 0) await this.live.wait(left); }
+        return r;
+      }
+      // ---- missions ----
+      mission(i) {
+        this.mi = i; this.won = false; this.ticks = {}; this.trace = []; this.hint = null; this.busy = false; this.gen++; this.closePop();
+        this.live.speed = this.live.speed || 1; this.enter(i); this.say(this.missions[i].open); this.hintWas = this.hint; this.paint(); const on = this.el.tabs.querySelector('.on'); if (on) this.el.tabs.scrollLeft = on.offsetLeft - 24;
+        try { window.history.replaceState(null, '', '#/' + (i + 1)); } catch (err) { /* sandboxed preview: no history */ }
+      }
+      tick(id) {
+        const m = this.missions[this.mi]; if (this.ticks[id] || !m.steps.some((s) => s[0] === id)) return; this.ticks[id] = 1;
+        if (!this.won && m.steps.every((s) => this.ticks[s[0]])) { this.won = true; this.hint = this.mi + 1 < this.missions.length ? 'mission:' + (this.mi + 1) : null; this.saved[this.mi] = 1; try { window.localStorage.setItem('pm-tour-' + this.id, JSON.stringify(this.saved)); } catch (err) { /* storage is optional */ } if (!calm) this.el.side.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.025)' }, { transform: 'scale(1)' }], { duration: 420 }); }
+        this.paint();
+      }
+      // ---- input ----
+      click(e) {
+        const b = e.target.closest('[data-act]');
+        if (b && this.root.contains(b)) {
+          const a = b.getAttribute('data-act'), v = b.getAttribute('data-arg');
+          if (a === 'mission') { this.mission(Number(v)); if (this.live.narrow || this.el.stage.getBoundingClientRect().top < -60) this.el.tabs.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); return; }
+          if (a === 'again') { this.mission(this.mi); return; }
+          if (a === 'speed') { const s = { 1: 2, 2: 0.5, 0.5: 1 }[this.live.speed]; this.live.speed = s; b.textContent = 'Speed ' + (s === 0.5 ? '\u00bd' : s) + '\u00d7'; return; }
+          if (a === 'words') { this.eng = v === '1'; this.paintUnder(); return; }
+          if (a === 'close') { this.closePop(); return; }
+          if (this['do_' + a]) this['do_' + a](v); return;
+        }
+        const g = e.target.closest('g.tap'); if (g) this.tapNode(g.getAttribute('data-id')); else if (!e.target.closest('.pop')) this.closePop();
+      }
+      tapNode(id) {
+        if (this.nodeTap && this.nodeTap(id)) return;
+        const n = this.live.get(id); if (!n || !n.info) return;
+        const p = this.live.toPx(this.live.pt(id)), e = this.el.pop, W = this.el.stage.clientWidth;
+        e.innerHTML = '<button type="button" data-act="close" aria-label="Close">\u00d7</button><b>' + n.info[0] + '</b><p>' + n.info[1] + '</p>';
+        e.hidden = false; const w = 264; e.style.left = clamp(p[0] - w / 2, 12, W - w - 12) + 'px'; e.style.top = clamp(p[1] + 14, 12, this.el.scene.clientHeight - 190) + 'px';
+        this.live.hop(id);
+      }
+      closePop() { this.el.pop.hidden = true; }
+    }
+
+    // ---------- World Cup: play a match night, and run it ----------
+    const SHIRT = (c) => '<svg class="shirt" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6l-11 7 5 9 5-2v22h18V20l5 2 5-9-11-7c-2 4-14 4-16 0z" fill="' + c + '" stroke="#0B1430" stroke-width="2" stroke-linejoin="round"/></svg>';
+    const ORANGE = '#FD7F2D', BLUE = '#6FA8FF', ALL = 30000, T0 = 20;
+    const hhmm = (m) => { const v = ((m % 1440) + 1440) % 1440; return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0'); };
+    class Tour extends Sim {
+      constructor(root) {
+        super(root, 'worldcup', [
+          { tab: 'Sign in', title: 'Get into the game', open: 'No password. Just your phone number and a code.', goal: 'Ask for a code, then type it in. When you are inside, send a bot to guess somebody else\u2019s.',
+            steps: [['sent', 'Ask for a code'], ['right', 'Type it and get in'], ['bot', 'Let a bot try to guess one']],
+            learn: ['A code nobody can wait out', 'Only a scrambled copy is stored, it expires in minutes, and wrong guesses are counted. In return you got a signed token, so any server can recognise you next time.'], lesson: [13, 'Signing in without a password'] },
+          { tab: 'Your call', title: 'Call the score', open: 'Orange against Blue. What will it be?', goal: 'Set a score and submit it. Then do what everybody does on a slow network: hit the button again and again.',
+            steps: [['send', 'Submit your score'], ['mash', 'Submit it five times'], ['edit', 'Change your mind and submit again']],
+            learn: ['The database has the last word', 'One row per player per match. That single rule holds however often you tap, and even when two taps arrive at the same instant.'], lesson: [7, 'Idempotency'] },
+          { tab: 'Kickoff', title: '30,000 people, 20 seconds', open: 'Everybody predicts in the last seconds. Get ready for them.', goal: 'You are on call. Open the doors and add copies of the API before the crowd peaks. A new copy needs a moment before it can serve.',
+            steps: [['rush', 'Open the doors'], ['in', 'Get 95% of them in before kickoff']],
+            learn: ['Scale before the whistle', 'A new copy is alive at once but ready only later, so it has to be there before you need it. After kickoff the server\u2019s clock says no, whatever the phone thinks.'], lesson: [15, 'Shipping without stopping'] },
+          { tab: 'Live', title: 'Keep the score moving', open: 'The match is on. One pod asks for the score and tells everyone.', goal: 'The mast shows the true score. Watch it travel to your phone, then unplug the pod that is doing the asking.',
+            steps: [['goal', 'See a goal reach your phone'], ['kill', 'Unplug the pod that leads'], ['take', 'Watch the other one take over']],
+            learn: ['Always one, never two', 'Only one pod asks, and its lock runs out by itself. When it died nobody led for a few seconds, then the other took over. Your phone was late, never wrong.'], lesson: [8, 'Locks and leaders'] },
+          { tab: 'Final whistle', title: 'Score 30,000 people', open: 'It is over. Everyone wants to know their points, now.', goal: 'Give every player their points. Try it the obvious way first, then the fast way. Then ask the phone for your rank.',
+            steps: [['one', 'Score players one by one'], ['batch', 'Score them in batches'], ['rank', 'Ask for your rank']],
+            learn: ['Travel less, sort once', 'Batches save thousands of trips. A ranking that is always kept in order turns \u201cwhere am I?\u201d into a look-up instead of a count.'], lesson: [10, 'A live leaderboard'] },
+          { tab: 'Midnight', mini: true, title: 'Whose midnight is it?', open: 'Come back every day and your streak grows. But when does a day end?', goal: 'Check in before midnight. Then slide the clock past midnight in Tehran and check in again.',
+            steps: [['eve', 'Check in before midnight'], ['night', 'Slide past midnight, check in again'], ['tz', 'Fix the day, then check in']],
+            learn: ['A day belongs to the player', 'The server lived in UTC, where it was still yesterday. The game counts days in Tehran time, so a streak only breaks when the player really missed one.'], lesson: [14, 'Trust at the edge'] }
+        ]);
+        this.nextHref = 'Courses.dc.html'; this.nextName = 'Open the lessons'; this.el.screen.classList.add('navy');
+        this.pred = [1, 1]; this.final = null; this.inside = false;
+        const m = /^#\/(\d)$/.exec(window.location.hash || ''); this.mission(m && this.missions[m[1] - 1] ? Number(m[1]) - 1 : 0);
+      }
+      enter(i) {
+        this.pace = 0.75; this.msg = ['', '']; this.sms = '';
+        this['go' + i]();
+      }
+      repaint() { this.put(this.el.meters, this.meters().map((x) => '<div class="' + (x[2] || '') + '"><small>' + x[0] + '</small><b>' + x[1] + '</b></div>').join('')); }
+      meters() { return [this.m0, this.m1, this.m2, this.m3, this.m4, this.m5][this.mi].call(this); }
+      bar(t) { return '<div class="ph-bar"><span>' + (t || '21:29') + '</span><span>Match night</span></div>'; }
+      foot() { return '<div class="ph-msg ' + this.msg[0] + '" role="status">' + this.msg[1] + '</div>'; }
+      screen() { return [this.p0, this.p1, this.p2, this.p3, this.p4, this.p5][this.mi].call(this); }
+      controls() { const f = [this.c0, null, this.c2, this.c3, this.c4, this.c5][this.mi]; return f ? f.call(this) : ''; }
+
+      // ======== 1. sign in ========
+      go0() {
+        this.auth = 'num'; this.typed = ''; this.tries = 0; this.code = ''; this.ttl = 0; this.locked = false; this.hint = 'code';
+        this.live.scene([
+          { id: 'r', draw: () => W([[2, 10.8], [8.2, 7.2], [11.8, -1.4]]) }, { id: 'r2', draw: () => W([[8.2, 7.2], [15.6, 6]]) },
+          { id: 'iG', draw: () => I(0, 9, 4.4, 3.8, 'Front door') }, { id: 'iA', draw: () => I(6.2, 5.2, 4, 4, 'Sign-in') }, { id: 'iM', draw: () => I(7.4, -3.4, 8.6, 3.4, 'Memory') }, { id: 'iT', draw: () => I(13.8, 4.2, 3.7, 3.7, 'SMS provider') },
+          { id: 'gw', draw: (s) => GATE(0.7, 10.2, 'GATEWAY', s.pal), info: ['The gateway', 'It also counts how many codes are asked for per phone number and per address. Every SMS costs money, so this limit is a budget as much as a defence.'] },
+          { id: 'api', draw: (s) => SV(6.9, 6, 0, 'Sign-in', s), info: ['The sign-in service', 'Makes the code, scrambles it, and compares guesses in constant time, so a near miss looks exactly like a wild one.'] },
+          { id: 'st', st: { a: '~empty', b: '', c: '' }, draw: (s) => BD(7.9, -1.6, 0, 7.6, 3.6, 'CODE STORE', [s.a, s.b, s.c]), info: ['The code store', 'It never sees your code, only a scrambled version of it. After a few minutes it forgets even that.'] },
+          { id: 'tw', draw: (s) => TW(14.9, 5.3, 0, '', s), info: ['An SMS provider', 'Another company. Your code leaves the platform here and comes back through your own hands.'] }
+        ]);
+        this.live.every(1000, () => { if (this.ttl > 0 && !this.locked) { this.ttl--; if (this.ttl === 0) { this.live.set('st', { a: '~expired', b: '', c: '' }); } this.store(); } });
+      }
+      store() { if (!this.ttl && !this.locked) return; this.live.set('st', { a: 'scrambled 9f2c\u2026e1', b: this.locked ? '`number is locked' : 'expires in ' + Math.floor(this.ttl / 60) + ':' + String(this.ttl % 60).padStart(2, '0'), c: (this.tries ? '`' : '') + 'wrong tries ' + this.tries + ' of 5' }); }
+      m0() { return [['Signed in', this.auth === 'in' ? 'yes' : 'not yet', this.auth === 'in' ? 'ok' : ''], ['Wrong guesses', this.tries + ' of 5', this.tries > 2 ? 'bad' : ''], ['Codes a bot must try', '100,000', '']]; }
+      p0() {
+        let h = this.bar() + (this.sms ? this.btn('fill', '<b>Message</b>Your code is ' + this.sms, 'ph-sms') : '') + '<div class="ph-h">' + (this.auth === 'in' ? 'You are in.' : this.auth === 'bot' ? 'Somebody else\u2019s number' : 'Sign in') + '</div>';
+        if (this.auth === 'num' || this.auth === 'wait') h += '<p class="big">Your number</p><div class="boxes" style="grid-template-columns:1fr"><i>0912 \u2022\u2022\u2022 \u2022\u2022 48</i></div>' + this.btn('code', this.auth === 'wait' ? '<span class="spin"></span>Sending\u2026' : 'Send me a code', 'ph-go', null, this.auth === 'wait' ? ' disabled' : '');
+        else if (this.auth === 'in') h += '<p class="big">Your phone now carries a signed note that says who you are.</p><div class="huge" style="color:#4FC48F">\u2713</div>' + this.btn('bot', 'Now let a bot guess', 'ph-go');
+        else h += '<div class="boxes">' + [0, 1, 2, 3, 4].map((i) => '<i>' + (this.typed[i] || '') + '</i>').join('') + '</div><div class="pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0].map((d) => this.btn('key', d === 'x' ? '\u232b' : d, '', d, (this.auth === 'bot' || this.locked ? ' disabled' : '') + (d === 'x' ? ' aria-label="Delete"' : ''))).join('') + '</div>';
+        return h + this.foot();
+      }
+      c0() { return ''; }
+      async do_code() {
+        if (this.busy) return; this.busy = true; this.hint = null; this.auth = 'wait'; this.paint(); const L = this.live;
+        await this.hop('send a code', ['phone', 'gw', 'api'], 'hot', 'Your number goes in. The gateway checks you are not asking too often.', 'POST /auth/otp/send   { phone }');
+        this.code = String(10000 + Math.floor(Math.random() * 89999)); this.ttl = 120; this.tries = 0;
+        await this.hop('scrambled', ['api', 'st'], 'hot', 'A code is made. Only a scrambled copy is kept.', 'SET otp:\u2026 sha256(code)  EX 120'); this.store();
+        await this.hop('SMS', ['api', 'tw'], 'hot', 'The real code goes to the SMS company\u2026', 'POST provider/send');
+        await this.hop('\u2022\u2022\u2022\u2022\u2022', ['tw', 'phone'], 'ok', '\u2026and comes back to your hand. Type it, or tap the message.', 'SMS delivered');
+        this.sms = this.code; this.auth = 'code'; this.typed = ''; this.busy = false; this.msg = ['', 'Type the code']; this.hint = 'fill'; this.tick('sent'); this.paint();
+      }
+      do_fill() { if (this.busy || this.auth !== 'code') return; this.typed = this.code; this.sms = ''; this.verify(); }
+      do_key(d) { if (this.busy || this.auth !== 'code') return; this.hint = null; if (d === 'x') this.typed = this.typed.slice(0, -1); else this.typed += d; this.paint(); if (this.typed.length === 5) this.verify(); }
+      async verify() {
+        this.busy = true; this.paint(); const L = this.live, good = this.typed === this.code, was = this.typed;
+        await this.hop(was, ['phone', 'gw', 'api'], 'hot', 'Your answer goes to the server.', 'POST /auth/otp/verify   { phone, code }');
+        await this.hop('same?', ['api', 'st'], 'hot', 'It is scrambled the same way and the two are compared.', 'hmac.compare_digest(stored, sha256(guess))');
+        if (good) { this.sms = ''; L.set('st', { a: '~used, forgotten', b: '', c: '' }); this.ttl = 0; await this.hop('signed token', ['api', 'gw', 'phone'], 'ok', 'It matches. You get a signed token instead of a session.', '\u2190 { access_token, refresh_token }'); L.burst('gw', 'ok', 12); this.auth = 'in'; this.msg = ['ok', 'Signed in']; this.hint = 'bot'; this.tick('right'); }
+        else { this.tries++; this.store(); L.note('api', 'wrong. Counted.', 'bad'); await L.send('401', ['api', 'phone'], 'bad'); this.typed = ''; this.msg = ['bad', 'Wrong code. ' + (5 - this.tries) + ' tries left.']; if (this.tries >= 5) { this.locked = true; this.store(); this.msg = ['bad', 'Locked. Start over to try again.']; } }
+        this.busy = false; this.paint();
+      }
+      async do_bot() {
+        if (this.busy) return; this.busy = true; this.auth = 'bot'; this.hint = null; this.tries = 0; this.locked = false; this.ttl = 120; this.store(); this.say('A bot has 100,000 codes to try and all the patience in the world.'); this.paint(); const L = this.live;
+        for (let i = 0; i < 5; i++) {
+          this.typed = ''; const g = String(10000 + Math.floor(Math.random() * 89999)); for (const c of g) { this.typed += c; this.put(this.el.screen, this.screen()); await L.wait(60); }
+          await L.send(g, ['phone', 'gw', 'api'], 'bad'); this.tries++; this.store(); L.note('api', 'wrong ' + this.tries, 'bad', 900); this.log('Guess ' + (i + 1) + ': ' + g + '. Wrong, and counted.', 'verify \u2192 401   attempts=' + this.tries, 'bad'); this.repaint(); await L.wait(200);
+        }
+        this.locked = true; this.store(); L.note('st', 'locked after five', 'ok', 4000); this.say('Five guesses, and the number locks. 99,995 codes were never tried.'); this.msg = ['bad', 'Too many tries. Locked.']; this.busy = false; this.tick('bot'); this.paint();
+      }
+
+      // ======== 2. the prediction ========
+      go1() {
+        this.row = null; this.sent = 0; this.hint = 'submit'; this.edits = 0;
+        this.live.scene([
+          { id: 'r', draw: () => W([[2, 10.8], [8.2, 7.2], [12, 0]]) }, { id: 'iG', draw: () => I(0, 9, 4.4, 3.8, 'Front door') }, { id: 'iA', draw: () => I(6.2, 5.2, 4, 4, 'Game API') }, { id: 'iD', draw: () => I(8, -4.4, 9.6, 6.6, 'Database') },
+          { id: 'gw', draw: (s) => GATE(0.7, 10.2, 'GATEWAY', s.pal), info: ['The gateway', 'Checks the signature on your token. It does not need to ask anyone who you are.'] },
+          { id: 'api', draw: (s) => SV(6.9, 6, 0, 'Game API', s), info: ['The game API', 'It hides nothing behind the button: after kickoff the server refuses, even if a phone still shows \u201csubmit\u201d.'] },
+          { id: 'db', draw: (s) => DB(15.4, -2.4, 0, 'DB', s), info: ['The database', 'Its rule is simple: one row per player per match. Two requests can race; only one row can win.'] },
+          { id: 'bd', st: { r: '~no rows yet', n: '' }, draw: (s) => BD(8.4, 0.8, 0, 8.6, 2.9, 'PREDICTIONS', ['~player   match   score', s.r]), info: ['The table', 'Unique on player and match. A second submit cannot add a row, so it becomes an edit.'] }
+        ]);
+      }
+      m1() { return [['Taps sent', String(this.sent), ''], ['Rows in the table', this.row ? '1' : '0', this.row && this.sent > 1 ? 'ok' : ''], ['Closes in', '04:12', '']]; }
+      p1() {
+        const s = (t, i) => '<div>' + SHIRT(i ? BLUE : ORANGE) + (i ? 'Blue' : 'Orange') + '<div class="stepr">' + this.btn('up', '+', '', i, ' aria-label="One more for ' + t + '"') + '<b>' + this.pred[i] + '</b>' + this.btn('down', '\u2212', '', i, ' aria-label="One less for ' + t + '"') + '</div></div>';
+        return this.bar() + '<div class="ph-h">Your prediction</div><div class="teams">' + s('Orange', 0) + s('Blue', 1) + '</div>' + this.btn('submit', 'Submit ' + this.pred[0] + ' \u2013 ' + this.pred[1], 'ph-go') + this.foot();
+      }
+      do_up(i) { this.pred[i] = Math.min(9, this.pred[i] + 1); this.paint(); }
+      do_down(i) { this.pred[i] = Math.max(0, this.pred[i] - 1); this.paint(); }
+      async do_submit() {
+        const L = this.live, sc = this.pred[0] + '\u2013' + this.pred[1]; this.sent++; this.hint = null; const n = this.sent; this.msg = ['', 'Sending\u2026']; if (n === 1) this.say('Off it goes.'); this.paint();
+        await L.send(sc, ['phone', 'gw', 'api', 'db'], 'hot');
+        if (!this.row) { this.row = sc; L.set('bd', { r: '!you      m12     ' + sc }); L.note('bd', 'one row', 'ok'); this.log('Your prediction is saved as one row.', 'INSERT INTO predictions \u2026   \u2192 1 row'); this.say('Saved. Now hit submit again. And again.'); this.tick('send'); }
+        else if (this.row !== sc) { this.row = sc; L.set('bd', { r: '!you      m12     ' + sc }); L.note('bd', 'same row, new score', 'hot'); this.log('A new score for the same match. The row is changed, not added.', 'UNIQUE (user_id, match_id) \u2192 UPDATE'); if (this.sent > 1) { this.say('An edit. Still one row.'); this.tick('edit'); } }
+        else { L.note('bd', 'already there', '', 900); this.log('The same tap again. Nothing changes.', 'UNIQUE (user_id, match_id) \u2192 no new row'); }
+        if (this.sent >= 5) { this.tick('mash'); if (!this.won) this.say(this.sent + ' taps, one row. Now change the score.'); }
+        L.send('ok', ['db', 'api', 'phone'], 'ok', { quiet: true }); this.msg = ['ok', 'Saved: ' + this.row]; this.paint();
+      }
+
+      // ======== 3. kickoff ========
+      go2() {
+        this.t = -1; this.pods = [2, 0, 0, 0]; this.inn = 0; this.wait2 = 0; this.came = 0; this.hint = 'doors'; this.over = false; this.acc = 0; this.shown = 0;
+        const at = [[7.1, 0.9], [10.7, 0.9], [7.1, 4.5], [10.7, 4.5]];
+        this.live.scene([
+          { id: 'r', draw: () => W([[2, 10.8], [10.2, 4.2], [18.4, -0.6]]) }, { id: 'iG', draw: () => I(0, 9, 4.4, 3.8, 'Front door') }, { id: 'iA', draw: () => I(6.5, 0.3, 7.3, 7, 'Copies of the API') }, { id: 'iD', draw: () => I(16.4, -2.6, 4, 4, 'Database') },
+          { id: 'gw', draw: (s) => GATE(0.7, 10.2, 'GATEWAY', s.pal), info: ['The front door', 'It only sends people to copies that say they are ready.'] },
+          { id: 'db', draw: (s) => DB(18.4, -0.6, 0, 'DB', s), info: ['The database', 'One row per prediction, thirty thousand rows in the last minute.'] }
+        ].concat(at.map((p, i) => ({ id: 'p' + i, off: i > 0, st: { s: i ? 1 : 2 }, draw: (s) => SV(p[0], p[1], 0, s.s === 1 ? 'starting' : 'Copy ' + (i + 1), { pal: s.pal || (s.s === 1 ? 'off' : 'cream'), led: s.s === 1 ? '#FFC08F' : null }), info: ['A copy of the API', 'All copies are the same and none of them remembers you, so any of them can take your request.'] }))));
+      }
+      ready() { return this.pods.filter((p) => p === 2).length; }
+      m2() { return [['Kickoff in', this.t < 0 ? T0 + ' s' : this.over ? '0 s' : Math.ceil(T0 - this.t) + ' s', !this.over && this.t > T0 - 6 ? 'bad' : ''], ['Waiting outside', nf(this.wait2), this.wait2 > 1500 ? 'bad' : ''], ['Predictions in', nf(this.inn), ''], ['Copies ready', this.ready() + ' of 4', '']]; }
+      p2() {
+        return this.bar() + '<div class="ph-h">Orange \u2013 Blue</div><div class="huge" data-b="cd">' + T0 + '</div><div class="mid">' + (this.over ? 'Kickoff. Predictions are closed.' : 'seconds to kickoff') + '</div><div class="bar"><i data-b="bar" style="transform:scaleX(0)"></i></div><div class="mid" data-b="in">0 of 30,000 are in</div>' + this.foot();
+      }
+      c2() { return this.t < 0 ? this.btn('doors', 'Open the doors', 'go') : this.over ? '' : this.btn('pod', 'Add a copy (' + this.pods.filter((p) => p).length + ' of 4)', 'go', null, this.pods.every((p) => p) ? ' disabled' : ''); }
+      extra() { return this.mi === 2 && this.over && !this.won ? this.btn('again', 'Try again', 'go') : this.mi === 2 && this.t < 0 ? this.btn('pod', 'Add a copy first', 'alt', null, this.pods.every((p) => p) ? ' disabled' : '') : ''; }
+      do_doors() { this.t = 0; this.hint = 'pod'; this.say('Here they come. Slowly at first.'); this.tick('rush'); this.log('The doors open. One copy can take about 800 people a second.', 'replicas: ' + this.ready()); this.paint(); }
+      async do_pod() {
+        const i = this.pods.indexOf(0); if (i < 0) return; this.pods[i] = 1; if (this.pods.every((p) => p)) this.hint = null; this.live.set('p' + i, { s: 1 }); this.live.show('p' + i, true); this.live.note('p' + i, 'alive, not ready', '', 2300); this.log('Copy ' + (i + 1) + ' starts. It is alive, but not ready to serve.', 'GET /live 200   GET /ready 503'); this.paint();
+        await this.live.wait(2500); this.pods[i] = 2; this.live.set('p' + i, { s: 2 }); this.live.note('p' + i, 'ready', 'ok', 1200); this.log('Copy ' + (i + 1) + ' is ready and takes its share.', 'GET /ready 200'); this.paint();
+      }
+      s2(dt) {
+        if (this.t < 0 || this.over) return; const d = dt / 1000, x = Math.min(1, this.t / T0), rate = (ALL / T0) * (0.3 + 3 * x * x) / 1.3; this.t += d;
+        const come = Math.min(ALL - this.came, rate * d); this.came += come; this.wait2 += come; const done = Math.min(this.wait2, this.ready() * 800 * d); this.wait2 -= done; this.inn += done;
+        this.acc += dt; const gap = 1000 / (4 + rate / 170);
+        while (this.acc > gap) { this.acc -= gap; const on = this.pods.map((p, i) => (p === 2 ? i : -1)).filter((v) => v >= 0), p = 'p' + on[Math.floor(Math.random() * on.length)], from = [-4 + Math.random() * 2, 14 + Math.random() * 3, 0]; if (Math.random() < clamp(this.ready() * 800 / rate, 0.15, 1)) this.live.send('', [from, 'gw', p, 'db'], 'ok', { small: true, quiet: true }); else this.live.send('', [from, [0.4 + Math.random() * 3, 12.6 + Math.random() * 2.4, 0]], 'dark', { small: true, quiet: true }); }
+        if (this.wait2 > 1500 && this.live.now - (this.wn || 0) > 1200) { this.wn = this.live.now; this.live.note('gw', nf(this.wait2) + ' waiting', 'bad', 1300); if (this.pods.some((p) => !p)) this.say('The line is growing. Add a copy.'); }
+        this.repaint(); const q = (k) => this.el.screen.querySelector('[data-b=' + k + ']'); if (q('cd')) { q('cd').textContent = Math.max(0, Math.ceil(T0 - this.t)); q('bar').style.transform = 'scaleX(' + (this.inn / ALL).toFixed(3) + ')'; q('in').textContent = nf(this.inn) + ' of 30,000 are in'; }
+        if (this.t >= T0) {
+          this.over = true; const pc = Math.round((this.inn / ALL) * 100), late = nf(ALL - this.inn); this.hint = null; const ok = pc >= 95; this.msg = [ok ? 'ok' : 'bad', pc + '% made it in time'];
+          this.log('Kickoff. ' + late + ' people were still outside and are refused.', '409 match already started   \u00d7 ' + late, 'bad'); this.live.note('gw', 'closed by the server\u2019s clock', 'hot', 5000);
+          this.say(ok ? pc + '% are in. The other ' + late + ' were a moment too late.' : 'Only ' + pc + '% got in. Add the copies earlier: each one needs time before it can help.'); if (ok) this.tick('in'); else this.hint = 'again'; this.paint();
+          if (this.el.screen.querySelector('[data-b=cd]')) { q('cd').textContent = '0'; q('bar').style.transform = 'scaleX(' + (this.inn / ALL).toFixed(3) + ')'; q('in').textContent = nf(this.inn) + ' of 30,000 are in'; }
+        }
+      }
+
+      // ======== 4. live ========
+      go3() {
+        this.pw = [true, true]; this.lead = 0; this.lock = 5; this.min = 0; this.real = [0, 0]; this.seen = [0, 0]; this.ev = []; this.age = 0; this.killed = false; this.ball = [50, 32]; this.goalAt = 0; this.goals = this.plan(); this.hint = null; this.syncing = 0;
+        this.live.scene([
+          { id: 'r', draw: () => W([[4.2, 9.6], [11.1, 0.2], [17.6, -3.6]]) }, { id: 'r2', draw: () => W([[11.1, 0.2], [14.5, 8]]) },
+          { id: 'iA', draw: () => I(2.2, 7.6, 4, 4, 'Game API') }, { id: 'iS', draw: () => I(9.2, -4.2, 3.9, 8.8, 'Sync pods', 'r') }, { id: 'iL', draw: () => I(11.6, 7, 7.8, 2.8, 'Shared lock') }, { id: 'iF', draw: () => I(16.6, -4.6, 3.7, 3.7, 'Football data') },
+          { id: 'api', draw: (s) => SV(2.9, 8.4, 0, 'Game API', s), info: ['The game API', 'Tells every phone the latest score it knows. It never invents one.'] },
+          { id: 'a0', st: { on: true, l: true }, draw: (s) => SV(9.9, -3.5, 0, 'Pod A', { pal: s.pal || (!s.on ? 'bad' : s.l ? 'hot' : 'cream'), led: s.on ? null : '#F0666A' }), info: ['Pod A', ''] },
+          { id: 'a1', st: { on: true, l: false }, draw: (s) => SV(9.9, 0.9, 0, 'Pod B', { pal: s.pal || (!s.on ? 'bad' : s.l ? 'hot' : 'cream'), led: s.on ? null : '#F0666A' }), info: ['Pod B', ''] },
+          { id: 'lk', st: { h: '!holder   pod A', e: 'expires in 5 s' }, draw: (s) => BD(12, 8.3, 0, 7, 2.9, 'JOB-LOCK', [s.h, s.e]), info: ['The shared lock', 'Whoever has their name here does the job. The name fades after a few seconds unless its owner keeps renewing it, so a dead pod cannot hold it.'] },
+          { id: 'fd', st: { t: '0 \u2013 0' }, draw: (s) => TW(17.7, -3.5, 0, s.t, s), info: ['The football data service', 'It belongs to someone else and it knows the true score. Ask it too often and it answers 429: come back later.'] }
+        ]);
+        this.live.every(2600, () => this.sync()); this.live.every(1000, () => this.beat()); this.live.after(400, () => this.sync());
+      }
+      plan() { const g = [[7 + Math.floor(Math.random() * 5), Math.random() < 0.6 ? 0 : 1], [26 + Math.floor(Math.random() * 8), Math.random() < 0.5 ? 0 : 1], [49 + Math.floor(Math.random() * 10), Math.random() < 0.5 ? 0 : 1]]; if (Math.random() < 0.5) g.push([74 + Math.floor(Math.random() * 10), Math.random() < 0.5 ? 0 : 1]); return g; }
+      m3() { const l = this.lead; return [['True score', this.real.join(' \u2013 '), ''], ['On your phone', this.seen.join(' \u2013 '), this.real.join() !== this.seen.join() ? 'bad' : 'ok'], ['Who is asking', l < 0 ? 'nobody' : 'Pod ' + 'AB'[l], l < 0 ? 'bad' : '']]; }
+      p3() {
+        return this.bar('21:30') + '<div class="sc">' + SHIRT(ORANGE) + '<span data-b="s">0 \u2013 0</span>' + SHIRT(BLUE) + '</div><div class="mid"><span data-b="m">1\u2032</span> \u00b7 <span data-b="age">just updated</span></div>' +
+          '<svg class="pitch" style="margin-top:12px" viewBox="0 0 100 64" aria-hidden="true"><rect width="100" height="64" fill="#1E6B45"/><path d="M0 0h14v64H0zM28 0h14v64H28zM56 0h14v64H56zM84 0h16v64H84z" fill="#227850"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"><rect x="3" y="3" width="94" height="58"/><path d="M50 3v58"/><circle cx="50" cy="32" r="9"/><rect x="3" y="18" width="13" height="28"/><rect x="84" y="18" width="13" height="28"/></g><g data-b="men"></g><circle data-b="ball" r="2" fill="#FFFFFF" stroke="#15110E" stroke-width=".5" cx="50" cy="32"/></svg><ul class="ev" data-b="ev"></ul>' + this.foot();
+      }
+      c3() { return '<div class="two">' + [0, 1].map((i) => this.btn('plug', (this.pw[i] ? 'Unplug pod ' : 'Plug in pod ') + 'AB'[i], 'alt', i)).join('') + '</div>'; }
+      nodeTap(id) { if (this.mi === 3 && (id === 'a0' || id === 'a1')) { this.do_plug(id[1]); return true; } return false; }
+      do_plug(v) {
+        const i = Number(v); this.pw[i] = !this.pw[i]; const L = this.live; L.set('a' + i, { on: this.pw[i], l: this.pw[i] && this.lead === i }); L.shake('a' + i);
+        if (!this.pw[i]) { L.note('a' + i, 'unplugged', 'bad', 1600); if (this.lead === i) { this.killed = true; this.say('Pod ' + 'AB'[i] + ' is gone, but its name is still on the lock. Wait for it to fade.'); this.log('The leader dies. Nobody asks for the score now.', 'pod-' + 'ab'[i] + ' terminated   lock ttl=' + this.lock + 's', 'bad'); this.dead = true; this.tick('kill'); } else this.log('A pod that was only waiting is unplugged. Nothing happens.', 'standby terminated'); }
+        else { L.note('a' + i, 'back, waiting its turn', '', 1600); }
+        this.paint();
+      }
+      beat() {
+        const L = this.live, up = this.lead >= 0 && this.pw[this.lead]; if (up) this.lock = 5; else if (this.lead >= 0) { this.lock--; if (this.lock <= 0) { this.lead = -1; } }
+        if (this.lead < 0) { const n = this.pw.indexOf(true); if (n >= 0 && this.lock <= -1) { this.lead = n; this.lock = 5; L.send('my turn', ['a' + n, 'lk'], 'hot'); L.set('a' + n, { l: true }); this.say('The lock ran out, and pod ' + 'AB'[n] + ' wrote its own name on it.'); this.log('The lock expires by itself. Pod ' + 'AB'[n] + ' takes over.', 'SET job-lock pod-' + 'ab'[n] + ' NX EX 5   \u2192 OK'); if (this.killed) this.tick('take'); this.sync(); this.paint(); } else this.lock--; }
+        L.set('lk', this.lead < 0 ? { h: '`holder   nobody', e: '~expired' } : { h: (up ? '!' : '`') + 'holder   pod ' + 'AB'[this.lead], e: (up ? '' : '`') + 'expires in ' + this.lock + ' s' });
+        this.age++; this.repaint(); const a = this.el.screen.querySelector('[data-b=age]'); if (a) a.textContent = this.age < 2 ? 'just updated' : 'updated ' + this.age + ' s ago';
+      }
+      async sync() {
+        const l = this.lead, L = this.live; if (l < 0 || !this.pw[l]) return;
+        await L.send('score?', ['a' + l, 'fd'], 'hot'); if (!this.pw[l]) return; const got = this.real.slice();
+        await L.send(got.join('\u2013'), ['fd', 'a' + l], 'ok'); if (!this.pw[l]) return; await L.send(got.join('\u2013'), ['a' + l, 'api', 'phone'], 'ok');
+        const news = got.join() !== this.seen.join(); this.age = 0; if (got[0] + got[1] < this.seen[0] + this.seen[1]) return;
+        if (news) { this.seen = got; this.ev.unshift(this.lastGoal || ''); this.log('A goal travels: feed, pod, API, your phone.', 'GET /matches/m12 \u2192 ' + got.join('-')); this.say(this.killed && this.dead && l !== 0 ? 'Late, but right. Your phone caught up.' : 'Goal! And your phone knows.'); this.dead = false; L.burst('api', 'ok', 10); if (this.ev[0]) this.tick('goal'); if (!this.killed) this.hint = 'plug:' + l; this.paint(); }
+        this.livePhone();
+      }
+      livePhone() { const q = (k) => this.el.screen.querySelector('[data-b=' + k + ']'); if (!q('s')) return; q('s').textContent = this.seen.join(' \u2013 '); q('ev').innerHTML = this.ev.slice(0, 3).map((e) => '<li>' + e + '</li>').join(''); }
+      s3(dt) {
+        if (this.min >= 90) { this.rest = (this.rest || 0) + dt; if (this.rest > 5000 && !this.won) { this.rest = 0; this.min = 0; this.real = [0, 0]; this.seen = [0, 0]; this.ev = []; this.goals = this.plan(); this.live.set('fd', { t: '0 \u2013 0' }); this.livePhone(); } return; }
+        const was = Math.floor(this.min); this.min = Math.min(90, this.min + dt / 520); const m = Math.floor(this.min);
+        if (this.goalAt > 0) this.goalAt -= dt;
+        const g = this.goals[0], near = g && g[0] - this.min < 2.2, tx = near ? (g[1] ? 5 : 95) : 50 + 38 * Math.sin(this.min * 0.9) * Math.cos(this.min * 0.37), ty = near ? 32 : 32 + 24 * Math.sin(this.min * 1.31 + 1), k = 1 - Math.exp(-dt / (near ? 260 : 420)); this.ball[0] += (tx - this.ball[0]) * k; this.ball[1] += (ty - this.ball[1]) * k;
+        const b = this.el.screen.querySelector('[data-b=ball]'); if (b) { b.setAttribute('cx', this.ball[0].toFixed(1)); b.setAttribute('cy', this.ball[1].toFixed(1)); const mm = this.el.screen.querySelector('[data-b=men]'); if (!mm.firstChild) mm.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => '<circle r="1.9" fill="' + (i % 2 ? BLUE : ORANGE) + '" stroke="#0B1430" stroke-width=".5"/>').join(''); Array.from(mm.children).forEach((c, i) => { const hx = 14 + (i % 5) * 17 + (i % 2) * 6, hy = 12 + ((i * 23) % 42); c.setAttribute('cx', (hx + (this.ball[0] - hx) * 0.24 + 2 * Math.sin(this.min * 1.7 + i)).toFixed(1)); c.setAttribute('cy', (hy + (this.ball[1] - hy) * 0.24 + 2 * Math.cos(this.min * 1.3 + i)).toFixed(1)); }); }
+        if (m !== was) {
+          const e = this.el.screen.querySelector('[data-b=m]'); if (e) e.textContent = m >= 90 ? 'Full time' : m + '\u2032';
+          if (g && m >= g[0]) { this.goals.shift(); this.real[g[1]]++; this.lastGoal = m + '\u2032  ' + (g[1] ? 'Blue' : 'Orange') + ' score'; this.live.set('fd', { t: this.real.join(' \u2013 ') }); this.live.note('fd', 'goal!', 'hot', 1500); this.live.burst('fd', g[1] ? 'cream' : 'hot', 16); this.ball = [50, 32]; if (this.lead < 0 || !this.pw[this.lead]) this.say('A goal! But nobody is asking for the score right now.'); this.final = this.real.slice(); this.repaint(); }
+          if (m >= 90) { this.final = this.real.slice(); if (!this.won) this.say('Full time. Another match is about to start.'); }
+        }
+      }
+
+      // ======== 5. the final whistle ========
+      go4() {
+        if (!this.final) this.final = [2, 1]; const f = this.final, p = this.pred, ex = f[0] === p[0] && f[1] === p[1], w = Math.sign(f[0] - f[1]) === Math.sign(p[0] - p[1]);
+        this.pts2 = ex ? 5 : w ? 2 : 0; this.word = ex ? 'Exact score!' : w ? 'Right winner' : 'Not this time'; this.rk = ex ? 312 : w ? 4870 : 21640; this.trips = 0; this.scored = 0; this.mode = ''; this.shownRank = false; this.hint = 'one'; const nm = ['ali', 'sara', 'reza', 'mina', 'you'];
+        this.live.scene([
+          { id: 'r', draw: () => W([[5.6, 8.4], [12.8, -0.8]]) }, { id: 'r2', draw: () => W([[5.6, 8.4], [15.4, 8.4]]) }, { id: 'r3', draw: () => W([[12.8, -0.8], [15.4, 8.4]]) },
+          { id: 'iA', draw: () => I(3.4, 6.4, 4, 4, 'Scoring job') }, { id: 'iD', draw: () => I(8.2, -4.4, 9, 6.6, 'Database') }, { id: 'iR', draw: () => I(10.8, 6.8, 9.6, 3.6, 'Ranking, in memory') },
+          { id: 'sc', draw: (s) => SV(4.1, 7.2, 0, 'Scoring', s), info: ['The scoring job', 'Safe to run twice. If someone presses the button again, totals stay the same and nobody gets a second message.'] },
+          { id: 'db', draw: (s) => DB(15.2, -2.4, 0, 'DB', s), info: ['The database', 'The truth about every point. If the fast ranking is ever lost, it is rebuilt from here.'] },
+          { id: 'bd', st: { a: 'trips      0', b: 'scored     0' }, draw: (s) => BD(8.6, 0.8, 0, 8, 2.9, 'PROGRESS', [s.a, s.b]), info: ['Progress', 'Every trip to the database costs time, however little it carries.'] },
+          { id: 'rk', st: { o: [4, 3, 2.4, 1.8, 0.9] }, draw: (s) => join(nm.map((n, i) => B(11.3 + i * 1.75, 7.8, 0, 1.4, 1.8, s.o[i], n === 'you' ? 'hot' : 'cream', { face: s.o[i] > 1 ? n : '', top: s.o[i] > 1 ? '' : n, size: 11.5 }))), info: ['The ranking', 'Kept in order all the time. Asking for a place is a look-up, not a count of everybody above you.'] }
+        ]);
+      }
+      m4() { return [['Players scored', nf(this.scored), this.scored >= ALL ? 'ok' : ''], ['Trips to the database', nf(this.trips), this.trips > 0 && this.mode === 'one' ? 'bad' : ''], ['Time it would take', this.mode === 'one' ? '50 min' : this.mode === 'batch' ? '6 s' : '\u2013', this.mode === 'one' ? 'bad' : this.mode ? 'ok' : '']]; }
+      p4() {
+        const f = this.final, L = this.shownRank ? [['1', 'ali', 48], ['2', 'sara', 47], ['\u22ef', '', ''], [nf(this.rk), 'you', 12 + this.pts2], [nf(this.rk + 1), 'mina', 11 + this.pts2]] : [['1', 'ali', 48], ['2', 'sara', 47], ['\u22ef', '', ''], ['?', 'you', this.scored >= ALL ? 12 + this.pts2 : 12]];
+        return this.bar('23:24') + '<div class="sc">' + SHIRT(ORANGE) + f[0] + ' \u2013 ' + f[1] + SHIRT(BLUE) + '</div><div class="mid">Full time \u00b7 you said ' + this.pred.join(' \u2013 ') + '</div><ul class="lb">' + L.map((r) => '<li class="' + (r[1] === 'you' ? 'me' : '') + '"><span>' + r[0] + (r[1] ? ' \u00b7 ' + r[1] : '') + '</span><span>' + r[2] + (r[1] ? ' pts' : '') + '</span></li>').join('') + '</ul>' + this.btn('rank', 'Where am I?', 'ph-2', null, this.scored >= ALL ? '' : ' disabled') + this.foot();
+      }
+      c4() { return this.scored >= ALL ? '' : this.btn('one', 'Score one by one', this.ticks.one ? 'alt' : 'go', null, this.busy ? ' disabled' : '') + this.btn('batch', 'Score in batches of 500', this.ticks.one ? 'go' : 'alt', null, this.busy ? ' disabled' : ''); }
+      board() { this.live.set('bd', { a: (this.mode === 'one' ? '`' : '^') + 'trips  ' + nf(this.trips).padStart(8), b: 'scored ' + nf(this.scored).padStart(7) }); this.repaint(); }
+      async do_one() {
+        if (this.busy) return; this.busy = true; this.mode = 'one'; this.hint = null; this.trips = 0; this.scored = 0; this.say('One player, one trip. Then the next one.'); this.paint();
+        for (let i = 0; i < 9; i++) { await this.live.send(i < 3 ? '1 player' : '', ['sc', 'db'], 'dark', { dur: 330, quiet: i > 2 }); this.trips++; this.scored++; this.board(); await this.live.send('', ['db', 'sc'], 'dark', { dur: 260, quiet: true, small: true }); }
+        this.live.note('sc', '29,991 to go', 'bad', 3500); this.log('Nine trips for nine players. Most of the time is spent travelling.', 'UPDATE users \u2026 WHERE id = ?   \u00d7 30,000', 'bad'); this.say('At this speed it takes most of an hour. Nobody will wait that long.'); this.busy = false; this.hint = 'batch'; this.tick('one'); this.paint();
+      }
+      async do_batch() {
+        if (this.busy) return; this.busy = true; this.mode = 'batch'; this.hint = null; this.trips = 0; this.scored = 0; this.say('Five hundred players in every trip.'); this.paint();
+        for (let i = 0; i < 60; i++) { if (i % 4 === 0) this.live.send(i % 12 === 0 ? '500 players' : '', ['sc', 'db'], 'hot', { dur: 420, quiet: true }); this.trips++; this.scored += 500; this.board(); await this.live.wait(62); }
+        this.log('Sixty trips for thirty thousand players.', 'bulk update, 500 rows a batch \u00d7 60'); this.live.burst('db', 'ok', 18); this.msg = [this.pts2 ? 'ok' : '', this.word + ' +' + this.pts2 + ' points']; this.tick('batch'); this.paint();
+        await this.hop('new totals', ['db', 'rk'], 'ok', 'The new totals are pushed into the ranking, which keeps itself in order.', 'ZADD board \u2026');
+        const up = this.pts2 === 5 ? 3.4 : this.pts2 ? 2 : 0.9; for (let k = 1; k <= 8; k++) { this.live.set('rk', { o: [4, 3, 2.4, 1.8, Math.round((0.9 + (up - 0.9) * k / 8) * 10) / 10] }); await this.live.wait(60); }
+        this.busy = false; this.hint = 'rank'; this.say('Done. Ask your phone where you are.'); this.paint();
+      }
+      async do_rank() {
+        if (this.busy) return; this.busy = true; this.hint = null; this.paint(); await this.hop('my rank?', ['phone', 'rk'], 'hot', 'Your phone asks for one place in a sorted list.', 'ZREVRANK board you'); await this.hop('#' + nf(this.rk), ['rk', 'phone'], 'ok', 'Here you are, in about a millisecond.', '\u2190 ' + nf(this.rk)); this.shownRank = true; this.busy = false; this.live.burst('rk', 'hot', 14); this.msg = ['ok', 'You are number ' + nf(this.rk)]; this.tick('rank'); this.paint();
+      }
+
+      // ======== 6. midnight ========
+      go5() {
+        this.clock = 0; this.tz = false; this.days = {}; this.streak = 6; this.hint = 'check'; this.tried = false;
+        this.live.scene([
+          { id: 'r', draw: () => W([[4.2, 9.6], [11, 6], [13, -1]]) }, { id: 'iA', draw: () => I(2.2, 7.6, 4, 4, 'Game API') }, { id: 'iC', draw: () => I(8.4, 4.6, 8.6, 5.6, 'Two clocks, one moment') }, { id: 'iD', draw: () => I(8, -4.6, 9.6, 3.4, 'Check-ins') },
+          { id: 'api', draw: (s) => SV(2.9, 8.4, 0, 'Game API', s), info: ['The game API', 'Before it saves a check-in it asks a simple question: which day is it? The answer depends on who you ask.'] },
+          { id: 'c0', st: { t: '20:00', d: 'Monday', on: true }, draw: (s) => BD(8.9, 5.4, 0, 6.6, 2.5, 'SERVER CLOCK, UTC', [(s.on ? '!' : '~') + s.t + '  ' + s.d]), info: ['The server\u2019s clock', 'Servers usually run on UTC, three and a half hours behind Tehran.'] },
+          { id: 'c1', st: { t: '23:30', d: 'Monday', on: false }, draw: (s) => BD(9.9, 8.6, 0, 6.6, 2.5, 'PLAYER\u2019S CLOCK', [(s.on ? '!' : '~') + s.t + '  ' + s.d]), info: ['The player\u2019s clock', 'The one on the kitchen wall in Tehran. When it says midnight, a new day has begun.'] },
+          { id: 'bd', st: { a: '~Sunday     \u2713', b: '' }, draw: (s) => BD(8.4, -2.8, 0, 8.6, 2.9, 'ONE CHECK-IN A DAY', [s.a, s.b]), info: ['The check-ins', 'One per player per day. The rule is fine. The word \u201cday\u201d is the problem.'] }
+        ]); this.clocks();
+      }
+      day(tz) { return tz ? (22 * 60 + this.clock >= 1440 ? 1 : 0) : 0; }
+      clocks() { const T = 22 * 60 + this.clock, n = ['Monday', 'Tuesday']; this.live.set('c0', { t: hhmm(T - 210), d: 'Monday', on: !this.tz }); this.live.set('c1', { t: hhmm(T), d: n[T >= 1440 ? 1 : 0], on: this.tz }); }
+      m5() { return [['Time in Tehran', hhmm(22 * 60 + this.clock), ''], ['The game thinks it is', ['Monday', 'Tuesday'][this.day(this.tz)], !this.tz && this.clock >= 120 ? 'bad' : ''], ['Your streak', this.streak + ' days', this.streak > 6 ? 'ok' : '']]; }
+      p5() { return '<div class="ph-bar"><span data-b="clk">' + hhmm(22 * 60 + this.clock) + '</span><span>Match night</span></div><div class="ph-h">Daily check-in</div><div class="huge">' + this.streak + '</div><div class="mid">days in a row</div><div class="dots" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6].map((i) => '<i class="' + (i < this.streak - (this.streak > 7 ? 1 : 0) ? 'on' : '') + '"></i>').join('') + '</div>' + this.btn('check', 'Check in for today', 'ph-go', null, this.busy ? ' disabled' : '') + this.foot(); }
+      c5() { return '<div class="sl"><label for="ck">Time in Tehran</label><output id="ck-o">22:00</output><input id="ck" type="range" min="0" max="240" step="10" value="0" data-in="clock" aria-label="Time in Tehran"><div><span>22:00</span><span>midnight</span><span>02:00</span></div></div>' + this.sw('tz', 'Count days in Tehran time', 'Instead of the server\u2019s UTC', this.tz, 'fix'); }
+      in_clock(v) { this.clock = v; this.clocks(); this.repaint(); const o = this.el.s2.querySelector('#ck-o'); if (o) o.textContent = hhmm(22 * 60 + v); const c = this.el.screen.querySelector('[data-b=clk]'); if (c) c.textContent = hhmm(22 * 60 + v); if (v >= 120 && !this.past) { this.past = true; this.say('It is Tuesday in Tehran. The server has not noticed.'); this.hint = 'check'; } if (v < 120) this.past = false; }
+      paint() { super.paint(); const r = this.el.s2.querySelector('#ck'); if (r && Number(r.value) !== this.clock) r.value = this.clock; if (r) this.el.s2.querySelector('#ck-o').textContent = hhmm(22 * 60 + this.clock); if (this.mi === 3) this.livePhone(); if (this.mi === 2 && this.t >= 0 && !this.over) { const q = this.el.screen.querySelector('[data-b=bar]'); if (q) q.style.transform = 'scaleX(' + (this.inn / ALL).toFixed(3) + ')'; } }
+      do_sw() { this.tz = !this.tz; this.clocks(); this.live.hop(this.tz ? 'c1' : 'c0'); this.say(this.tz ? 'Now the game reads the player\u2019s clock.' : 'Back to the server\u2019s clock.'); this.log(this.tz ? 'Days are now counted where the player lives.' : 'Days are counted in UTC again.', this.tz ? 'today = now(tz="Asia/Tehran").date()' : 'today = utcnow().date()'); this.hint = 'check'; this.paint(); }
+      async do_check() {
+        if (this.busy) return; this.busy = true; this.hint = null; this.paint(); const L = this.live, d = this.day(this.tz), nm = ['Monday', 'Tuesday'][d], late = this.clock >= 120;
+        await this.hop('check in', ['phone', 'api'], 'hot', 'You check in at ' + hhmm(22 * 60 + this.clock) + '.', 'POST /checkin'); await this.hop('which day?', ['api', this.tz ? 'c1' : 'c0', 'api'], 'hot', 'The game asks its clock what day it is. ' + nm + ', it says.', 'today \u2192 ' + nm);
+        if (this.days[d]) { await this.hop('refused', ['api', 'phone'], 'bad', late ? 'Already checked in on Monday, it says. But it is Tuesday where you live.' : 'You already checked in on ' + nm + '.', '409 already checked in for ' + nm); this.msg = ['bad', 'You already checked in today.']; L.note('bd', nm + ' is taken', 'bad'); if (late && !this.tz) { this.tick('night'); this.hint = 'sw:tz'; } }
+        else { await this.hop(nm, ['api', 'bd'], 'ok', nm + ' is free, so it is saved.', 'INSERT checkins (you, ' + nm + ')'); this.days[d] = 1; this.streak++; L.set('bd', d ? { a: '~Monday     \u2713', b: '^Tuesday    \u2713' } : { b: '^Monday     \u2713' }); L.burst('bd', 'ok', 14); this.msg = ['ok', this.streak + ' days in a row']; if (!d) { this.tick('eve'); this.say('Seven in a row. Now stay up past midnight.'); } if (d && this.tz) { if (!this.ticks.night) this.tick('night'); this.tick('tz'); } }
+        this.busy = false; this.paint();
+      }
+      step(dt) { if (this.mi === 2) this.s2(dt); else if (this.mi === 3) this.s3(dt); }
+    }
+    return Tour;
   }
 }
 </script>

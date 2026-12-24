@@ -18,12 +18,12 @@ DESIGN = ROOT / "design"
 PAGES = {
     "Main.dc.html": ("index.html", "Pourya Mansouri | Technical Lead & Solution Architect",
                      "Pourya Mansouri is a Technical Lead and Solution Architect in Tehran. Take apart the platforms he has led, layer by layer: MyIrancell, the GSM marketplace and the GSM World Cup game."),
-    "MyIrancell.dc.html": ("myirancell.html", "MyIrancell, layer by layer | Pourya Mansouri",
-                           "Tap a marker on the MyIrancell app and follow one request through six layers of a platform that serves 7M+ people a day."),
-    "GSM.dc.html": ("gsm.html", "Refactor a shop while it sells | Pourya Mansouri",
-                    "How a phone-only shop became a multi-category marketplace without closing: the GSM transformation, step by step."),
-    "WorldCup.dc.html": ("worldcup.html", "The network behind a prediction game | Pourya Mansouri",
-                         "GSM World Cup: seven lessons on sign-in codes, live leaderboards and match-night traffic, drawn from the project's code."),
+    "MyIrancell.dc.html": ("myirancell.html", "MyIrancell: break it, then fix it | Pourya Mansouri",
+                           "Buy a package on a working phone, cut the signal, unplug the partner, and find out what keeps a platform for 7M+ people a day standing."),
+    "GSM.dc.html": ("gsm.html", "GSM: rebuild an open shop | Pourya Mansouri",
+                    "Six months, one shop, and it never closes. Pull a phone-only platform apart piece by piece while customers keep walking in."),
+    "WorldCup.dc.html": ("worldcup.html", "GSM World Cup: play a match night | Pourya Mansouri",
+                         "Sign in, call the score, let 30,000 people in before kickoff, and keep the score moving when a server dies."),
     "Courses.dc.html": ("courses.html", "Platform, visualized | Pourya Mansouri",
                         "Sixteen short animated lessons on how large systems stay up, each tied to a real project."),
 }
@@ -35,6 +35,8 @@ IMAGES = {
     "/_blob/9ccefd3eb57de2fdc9d25fb5fc6123b7": "assets/myirancell-screens.jpg",
     "/_blob/ba87e14428fc51bb1df26c135ebb30ab": "assets/myirancell-phones.jpg",
     "/_blob/ba665ecbacddaca7aa7b8a08a472d738": "assets/myirancell-app.jpg",
+    "/_blob/baecdcc60ae0776130e09edb797a0564": "assets/gsm-mobile.jpg",
+    "/_blob/62d6fa28fde5590cfafc0ab44f961dfd": "assets/wc-mobile.jpg",
 }
 VOID = {"img", "br", "hr", "input", "link", "meta", "path", "circle", "rect", "line"}
 TAG = re.compile(r'<(/?)([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)*)\s*(/?)>')

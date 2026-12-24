@@ -24,8 +24,9 @@ EYE="font-size:15px; font-weight:600; color:var(--acc)"
 PILL="display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 26px; border-radius:999px; font-weight:600; text-decoration:none"
 WRAP="max-width:1200px; margin:0 auto; padding-left:32px; padding-right:32px"
 
-BAR='<div aria-hidden="true" style="display:flex; align-items:center; gap:6px; height:30px; padding:0 12px; background:#ECE7E1"><span style="width:9px; height:9px; border-radius:50%%; background:#C9C1B8"></span><span style="width:9px; height:9px; border-radius:50%%; background:#C9C1B8"></span><span style="width:9px; height:9px; border-radius:50%%; background:#C9C1B8"></span><span style="margin-left:10px; font-size:12px; color:#6B625B">%s</span></div>'
-def work(href,img,alt,eye,title,body,stats,flip,size,site=''):
+PHONE='width:min(236px,100%); box-sizing:border-box; padding:8px; border-radius:40px; background:#0B0705; box-shadow:0 26px 54px rgba(21,17,14,.26)'
+WIDE='width:100%; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 1px 2px rgba(21,17,14,.08), 0 18px 44px rgba(21,17,14,.16)'
+def work(href,img,alt,eye,title,body,stats,play,size,tall=False):
     st=''.join('<div><div style="font-size:30px; font-weight:600; letter-spacing:-.02em; line-height:1.1">%s</div><div style="margin-top:4px; font-size:15px; color:var(--mute)">%s</div></div>'%s for s in stats)
     return ('''<a class="work" data-rv href="%s" style="display:flex; flex-wrap:wrap%s; align-items:stretch; background:var(--card); border-radius:28px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 1px 2px rgba(21,17,14,.04), 0 12px 40px rgba(21,17,14,.06)">
 <div style="flex:1 1 400px; min-width:0; padding:clamp(28px,4vw,56px); display:flex; flex-direction:column; justify-content:center; gap:16px">
@@ -33,11 +34,11 @@ def work(href,img,alt,eye,title,body,stats,flip,size,site=''):
 <h3 style="margin:0; font-size:clamp(30px,3.4vw,44px); line-height:1.06; letter-spacing:-.03em; font-weight:600">%s</h3>
 <p style="margin:0; font-size:18px; color:var(--ink2)">%s</p>
 <div style="display:flex; flex-wrap:wrap; gap:18px 40px; margin-top:8px">%s</div>
-<div class="go" style="margin-top:10px; font-weight:600; color:var(--acc)">Take the tour <span aria-hidden="true">→</span></div>
+<div class="go" style="margin-top:10px; font-weight:600; color:var(--acc)">%s <span aria-hidden="true">→</span></div>
 </div>
-<div style="flex:1.15 1 420px; min-width:0; display:grid; place-items:center; padding:clamp(20px,3vw,44px); background:var(--card2)"><div data-par style="width:100%%; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 1px 2px rgba(21,17,14,.08), 0 18px 44px rgba(21,17,14,.16)">%s<img src="%s" alt="%s" loading="lazy" width="%d" height="%d" style="display:block; width:100%%; height:auto"></div></div>
+<div style="flex:1.15 1 420px; min-width:0; display:grid; place-items:center; padding:clamp(20px,3vw,44px); background:var(--card2)"><div data-par style="%s"><img src="%s" alt="%s" loading="lazy" width="%d" height="%d" style="display:block; width:100%%; height:auto%s"></div></div>
 </a>
-'''%(href,'',EYE,eye,title,body,st,(BAR%site).replace('%%','%') if site else '',img,alt,size[0],size[1]))
+'''%(href,'',EYE,eye,title,body,st,play,PHONE if tall else WIDE,img,alt,size[0],size[1],'; border-radius:32px' if tall else ''))
 
 def row(period,title,org,body,extra=''):
     return ('''<div data-rv style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:30px 0; border-top:1px solid var(--line)">
@@ -156,7 +157,7 @@ STATS
 <section id="work" style="WRAP; padding-top:clamp(64px,8vw,110px)">
 <div data-rv style="max-width:760px">
 <h2 style="H2">Selected work.</h2>
-<p style="LEAD">Three systems, each with a guided tour that follows one tap from the screen down to the database.</p>
+<p style="LEAD">Three systems you can play with. Buy a package and break the platform, rebuild a shop while it sells, or run a match night.</p>
 </div>
 <div style="margin-top:52px; display:flex; flex-direction:column; gap:28px">
 WORK
@@ -220,9 +221,9 @@ ROWS</div>
 </div>
 </x-dc>
 '''
-works=work('MyIrancell.dc.html','/_blob/ba665ecbacddaca7aa7b8a08a472d738','Three phones showing the MyIrancell app: the account screen, the service menu and personalisation','MTN Irancell · 2023 – 2026','MyIrancell','The app Irancell customers use to check a balance, buy a package or pay a bill. I designed the APIs and integrations behind those journeys, on a platform of about 30 microservices.',[('7M+','people a day'),('3M+','financial transactions a day')],False,(800,512))
-works+=work('GSM.dc.html','/_blob/5594c94e0aefa29a68fe8547d4126a2c','The gsm.ir home page','GSM Group · 2026 – now','GSM marketplace','A sales platform hard-coded for mobile phones became a multi-category marketplace through incremental refactoring, with the shop open the whole time.',[('10×','product variety in six months'),('Days','to sign a partner store, down from about two months')],True,(1202,915),'gsm.ir')
-works+=work('WorldCup.dc.html','/_blob/16d841556e75f0572ee47933e9e751be','The GSM World Cup landing page','GSM Group · 2026','GSM World Cup','A score-prediction game with sign-in by SMS code, a live leaderboard and match-night traffic. I launched the campaign and owned predictions, scoring, missions, check-ins, knockout rules and admin operations.',[('30,000+','new users in one month')],False,(1202,915),'gsm.ir/worldcup')
+works=work('MyIrancell.dc.html','/_blob/ba665ecbacddaca7aa7b8a08a472d738','Three phones showing the MyIrancell app: the account screen, the service menu and personalisation','MTN Irancell · 2023 – 2026','MyIrancell','The app Irancell customers use to check a balance, buy a package or pay a bill. I designed the APIs and integrations behind those journeys, on a platform of about 30 microservices.',[('7M+','people a day'),('3M+','financial transactions a day')],'Play: buy, break, fix',(800,512))
+works+=work('GSM.dc.html','/_blob/baecdcc60ae0776130e09edb797a0564','The gsm.ir home page on a phone, with its bottom navigation bar','GSM Group · 2026 – now','GSM marketplace','A sales platform hard-coded for mobile phones became a multi-category marketplace through incremental refactoring, with the shop open the whole time.',[('10×','product variety in six months'),('Days','to sign a partner store, down from about two months')],'Play: rebuild the open shop',(692,1498),True)
+works+=work('WorldCup.dc.html','/_blob/62d6fa28fde5590cfafc0ab44f961dfd','The GSM World Cup landing page on a phone','GSM Group · 2026','GSM World Cup','A score-prediction game with sign-in by SMS code, a live leaderboard and match-night traffic. I launched the campaign and owned predictions, scoring, missions, check-ins, knockout rules and admin operations.',[('30,000+','new users in one month')],'Play: run the match night',(692,1498),True)
 rows=row('Jan 2026 – Present','Technical Lead','GSM Group','Turned a hard-coded, phone-only sales platform into a multi-category marketplace through incremental refactoring, designed the payment and credit integrations behind new sales and financing models, and moved delivery from months per task to sprint by sprint.',facts(['10× product variety in six months','Partner signing in days, not months','30,000+ new users in the World Cup month'])+tourlinks([('GSM.dc.html','Marketplace tour'),('WorldCup.dc.html','World Cup tour')]))
 rows+=row('May 2023 – Jan 2026','Technical Lead · Solution Architect · Backend Engineer','MTN Irancell','Designed the APIs and integrations for account, billing, usage, packages and partner-service journeys, and led high-level design, production diagnosis and release coordination. Architected YelloMart, about 10 microservices, end to end.',facts(['7M+ daily active users','3M+ financial transactions a day','About 30 microservices'])+tourlinks([('MyIrancell.dc.html','MyIrancell tour')]))
 rows+=row('Sep 2022 – Mar 2023','Backend Engineer','RAD Holdings','Containerized services with FastAPI, PostgreSQL, MongoDB, Redis and RabbitMQ; helped split a monolith into modules with clear owners.')
@@ -237,7 +238,7 @@ for k,v in [('FIELD',field),('STATS',stats),('WORK',works),('STACK',stack),('APP
 def rep(a,b):
     global logic
     assert logic.count(a)==1,(logic.count(a),a[:60]); logic=logic.replace(a,b)
-rep('"height":7340','"height":7800')
+rep('"height":7340','"height":7930')
 rep("    this.endRef = (el) => { this.endImg = el; };","    this.endRef = (el) => { this.endImg = el; };\n    this.rootRef = (el) => { this.root = el; };")
 rep("  componentWillUnmount() { cancelAnimationFrame(this.raf); }","""  componentDidMount() {
     const start = (sync) => { try { this.motion(sync); } catch (err) { /* motion is an extra: the page reads fine without it */ } };
