@@ -11,8 +11,8 @@ def shot(img,alt,w,h,extra=''):
 def facts(items):
     return '<div style="margin-top:34px; border-bottom:1px solid var(--line)">'+''.join('<div style="display:flex; flex-wrap:wrap; gap:4px 28px; padding:20px 0; border-top:1px solid var(--line)"><div style="flex:0 0 150px; font-size:26px; font-weight:600; letter-spacing:-.025em; line-height:1.2">%s</div><p style="flex:1 1 260px; margin:0; font-size:17.5px; color:var(--ink2)">%s</p></div>\n'%f for f in items)+'</div>'
 def real(h,p,items,pic):
-    return '''<div style="display:flex; flex-wrap:wrap; align-items:center; gap:48px 72px">
-<div style="flex:1 1 460px; min-width:0"><h2 style="%s">%s</h2><p style="margin:18px 0 0; font-size:20px; color:var(--mute); text-wrap:pretty">%s</p>
+    return '''<div style="display:flex; flex-wrap:wrap; align-items:center; gap:44px 88px">
+<div style="flex:1.15 1 480px; min-width:0"><h2 style="%s">%s</h2><p style="margin:18px 0 0; font-size:20px; color:var(--mute); text-wrap:pretty">%s</p>
 %s</div>
 <div style="flex:1 1 400px; min-width:0; display:flex; justify-content:center">%s</div>
 </div>'''%(H2,h,p,facts(items),pic)
@@ -22,7 +22,7 @@ ids=dict(l.split() for l in open(IDS)) if os.path.exists(IDS) else {}
 GSMP='/_blob/'+ids.get('gsm-mobile','gsm-mobile'); WCP='/_blob/'+ids.get('wc-mobile','wc-mobile')
 T={
  'MyIrancell':dict(js='tour_irancell.js',face='face_irancell.js',n=1,height=2720,DOCTITLE='MyIrancell: break it, then fix it',
-  H1='Buy a package. Then break the platform.',LEAD='A working model of an app that 7M+ people open every day. Use the phone, cut the signal, unplug the partner, and find out what keeps it standing.',
+  H1='Buy a package. Then break the platform.',LEAD='A working model of an app 7M+ people open every day. Cut the signal, unplug the partner, and find out what keeps it standing.',
   FOOT='A teaching model with example numbers and prices, not a map of Irancell\u2019s production system. Select any part of the stage to ask what it does.',
   REAL=real('The real one never gets a quiet night.','MyIrancell is where Irancell customers check a balance, buy a package or pay a bill. This was my part.',[
    ('7M+ a day','People who open the app. I designed the APIs and integrations behind account, billing, usage, packages and partner services.'),

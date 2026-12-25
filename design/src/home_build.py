@@ -9,6 +9,7 @@ field=cut('<div class="blkfield"','<div style="position:absolute; inset:0; persp
 stack=cut('<div class="dark" style="position:relative; height:540px; perspective:1800px">','</section>',cut('<section id="anatomy"','<section id="tours"'))
 stack=stack.rstrip(); assert stack.endswith('</div>'); stack=stack[:-6].rstrip()   # drop the column wrapper's close
 stack=re.sub(r'<div style="position:absolute; left:16px; top:8px;[^>]*>Anatomy of a platform[^<]*</div>\n','',stack)
+stack=stack.replace('left:50%; top:74%;','left:50%; top:71%;').replace('<div class="dark" style="position:relative; height:540px;','<div class="dark stk" style="position:relative; height:520px;').replace('<button class="press" onClick="{{ t.pick }}"','<button class="press ltab" onClick="{{ t.pick }}"')
 stack=stack.replace("font-family:'Geist Mono',monospace; font-size:12px; transition:background .2s ease","border-radius:12px; font-size:13px; font-weight:500; transition:background .2s ease")
 stack=stack.replace("font-family:'Geist Mono',monospace; font-size:13px; color:var(--mute)\">{{ cur.learn }}","font-size:15px; color:var(--mute)\">{{ cur.learn }}")
 for a_,b_ in [('border-radius:50%; background:radial-gradient(circle, rgba(253,127,45,.3), rgba(253,127,45,0) 66%);','border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(253,127,45,.3), rgba(253,127,45,0) 66%);'),
@@ -22,41 +23,44 @@ H2="margin:0; font-size:clamp(36px,4.6vw,64px); line-height:1.04; letter-spacing
 LEAD="margin:20px 0 0; font-size:21px; line-height:1.5; color:var(--mute); text-wrap:pretty"
 EYE="font-size:15px; font-weight:600; color:var(--acc)"
 PILL="display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:0 26px; border-radius:999px; font-weight:600; text-decoration:none"
-WRAP="max-width:1200px; margin:0 auto; padding-left:32px; padding-right:32px"
+WRAP="box-sizing:border-box; max-width:1440px; margin:0 auto; padding-left:clamp(20px,4.5vw,72px); padding-right:clamp(20px,4.5vw,72px)"
+def head(h2,lead,wide=False):  # title at the left, its sentence at the right end of the same row, so the row is never half empty
+    return '<div data-rv style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:14px 28px">\n<h2 style="H2; flex:%s; min-width:0">%s</h2>\n<p style="margin:0 0 6px; flex:%s; min-width:0; font-size:20px; line-height:1.5; color:var(--mute); text-wrap:balance">%s</p>\n</div>'%('1.6 1 560px' if wide else '1 1 400px',h2,'1 1 300px' if wide else '1 1 400px',lead)
 
 PHONE='width:min(236px,100%); box-sizing:border-box; padding:8px; border-radius:40px; background:#0B0705; box-shadow:0 26px 54px rgba(21,17,14,.26)'
 WIDE='width:100%; border-radius:14px; overflow:hidden; background:#FFFFFF; box-shadow:0 1px 2px rgba(21,17,14,.08), 0 18px 44px rgba(21,17,14,.16)'
 def work(href,img,alt,eye,title,body,stats,play,size,tall=False):
-    st=''.join('<div><div style="font-size:30px; font-weight:600; letter-spacing:-.02em; line-height:1.1">%s</div><div style="margin-top:4px; font-size:15px; color:var(--mute)">%s</div></div>'%s for s in stats)
+    st=''.join('<div style="flex:1 1 110px; max-width:230px"><div style="font-size:30px; font-weight:600; letter-spacing:-.02em; line-height:1.1">%s</div><div style="margin-top:4px; font-size:15px; color:var(--mute)">%s</div></div>'%s for s in stats)
     return ('''<a class="work" data-rv href="%s" style="display:flex; flex-wrap:wrap%s; align-items:stretch; background:var(--card); border-radius:28px; overflow:hidden; color:inherit; text-decoration:none; box-shadow:0 1px 2px rgba(21,17,14,.04), 0 12px 40px rgba(21,17,14,.06)">
-<div style="flex:1 1 400px; min-width:0; padding:clamp(28px,4vw,56px); display:flex; flex-direction:column; justify-content:center; gap:16px">
+<div style="flex:1 1 380px; box-sizing:border-box; min-width:0; padding:clamp(28px,4vw,56px); display:flex; flex-direction:column; justify-content:center; gap:16px">
 <div style="%s">%s</div>
 <h3 style="margin:0; font-size:clamp(30px,3.4vw,44px); line-height:1.06; letter-spacing:-.03em; font-weight:600">%s</h3>
 <p style="margin:0; font-size:18px; color:var(--ink2)">%s</p>
-<div style="display:flex; flex-wrap:wrap; gap:18px 40px; margin-top:8px">%s</div>
+<div style="display:flex; flex-wrap:wrap; gap:18px 28px; margin-top:8px">%s</div>
 <div class="go" style="margin-top:10px; font-weight:600; color:var(--acc)">%s <span aria-hidden="true">→</span></div>
 </div>
-<div style="flex:1.15 1 420px; min-width:0; display:grid; place-items:center; padding:clamp(20px,3vw,44px); background:var(--card2)"><div data-par style="%s"><img src="%s" alt="%s" loading="lazy" width="%d" height="%d" style="display:block; width:100%%; height:auto%s"></div></div>
+<div style="flex:1.15 1 400px; box-sizing:border-box; min-width:0; display:grid; place-items:center; padding:clamp(20px,3vw,44px); background:var(--card2)"><div data-par style="%s"><img src="%s" alt="%s" loading="lazy" width="%d" height="%d" style="display:block; width:100%%; height:auto%s"></div></div>
 </a>
 '''%(href,'',EYE,eye,title,body,st,play,PHONE if tall else WIDE,img,alt,size[0],size[1],'; border-radius:32px' if tall else ''))
 
 def row(period,title,org,body,extra=''):
-    return ('''<div data-rv style="display:flex; flex-wrap:wrap; gap:8px 40px; padding:30px 0; border-top:1px solid var(--line)">
-<div style="flex:0 0 200px; font-size:16px; color:var(--mute); padding-top:5px">%s</div>
-<div style="flex:1 1 480px; min-width:0"><h3 style="margin:0; font-size:24px; font-weight:600; letter-spacing:-.015em; line-height:1.2">%s<span style="font-weight:400; color:var(--mute)"> · %s</span></h3><p style="margin:10px 0 0; max-width:720px; font-size:17.5px; color:var(--ink2)">%s</p>%s</div>
+    return ('''<div data-rv class="xr" style="padding:28px 0; border-top:1px solid var(--line)">
+<div style="font-size:16px; color:var(--mute); padding-top:4px; white-space:nowrap">%s</div>
+<div style="min-width:0"><h3 style="margin:0; font-size:24px; font-weight:600; letter-spacing:-.015em; line-height:1.2">%s<span style="display:block; margin-top:5px; font-size:18.5px; letter-spacing:-.005em; font-weight:400; color:var(--mute)">%s</span></h3><p style="margin:10px 0 0; max-width:720px; font-size:17.5px; color:var(--ink2); text-wrap:pretty">%s</p></div>
+%s
 </div>
-'''%(period,title,org,body,extra))
+'''%(period,title,org,body,'<div class="xe">'+extra+'</div>' if extra else ''))
 def facts(items):
-    return '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px">'+''.join('<span style="padding:7px 14px; border-radius:999px; background:var(--card2); font-size:15px; font-weight:500">%s</span>'%i for i in items)+'</div>'
+    return '<div style="display:flex; flex-wrap:wrap; gap:8px">'+''.join('<span style="padding:7px 14px; border-radius:999px; background:var(--card2); font-size:15px; font-weight:500">%s</span>'%i for i in items)+'</div>'
 def tourlinks(items):
-    return '<div style="display:flex; flex-wrap:wrap; gap:6px 26px; margin-top:14px">'+''.join('<a href="%s" style="display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:none">%s <span aria-hidden="true" style="margin-left:6px">→</span></a>'%i for i in items)+'</div>'
+    return '<div style="display:flex; flex-wrap:wrap; gap:2px 26px; margin-top:8px">'+''.join('<a href="%s" style="display:inline-flex; align-items:center; min-height:44px; font-weight:600; text-decoration:none">%s <span aria-hidden="true" style="margin-left:6px">→</span></a>'%i for i in items)+'</div>'
 
 steps=[("Start from the business need.","Before any design, I sit with business and product until we agree on what the company needs. Engineering then follows commercial priorities, not the other way round."),
 ("Choose the solution, then draw it.","I weigh the options, build versus buy included, then define the architecture: service interactions, data flows, API contracts and non-functional requirements."),
 ("Build the team that builds it.","I lead the engineers who deliver it, with the habits I formed as a mentor: hands-on work, code reviews and structured feedback."),
 ("Refactor, don\u2019t rewrite.","Legacy platforms get modernized in increments. New capabilities launch as standalone services, so the core product never has to be frozen."),
 ("Deliver on a rhythm.","Design reviews, technical grooming, release-readiness checks and risk-based testing took lead time from months per task to sprint-by-sprint delivery.")]
-approach=''.join('''<div data-rv style="flex:1 1 300px; min-width:0; padding:30px; border-radius:22px; background:var(--card); box-shadow:0 1px 2px rgba(21,17,14,.04), 0 8px 28px rgba(21,17,14,.05)"><div style="font-size:15px; font-weight:600; color:var(--acc)">%02d</div><h3 style="margin:14px 0 0; font-size:23px; font-weight:600; letter-spacing:-.015em; line-height:1.18">%s</h3><p style="margin:10px 0 0; font-size:17px; color:var(--ink2)">%s</p></div>
+approach=''.join('''<div data-rv style="flex:1 1 300px; min-width:0; padding:30px; border-radius:22px; background:var(--card); box-shadow:0 1px 2px rgba(21,17,14,.04), 0 8px 28px rgba(21,17,14,.05)"><div style="font-size:15px; font-weight:600; color:var(--acc)">%02d</div><h3 style="text-wrap:balance; margin:14px 0 0; font-size:23px; font-weight:600; letter-spacing:-.015em; line-height:1.18">%s</h3><p style="margin:10px 0 0; font-size:17px; color:var(--ink2)">%s</p></div>
 '''%(i+1,t,b) for i,(t,b) in enumerate(steps))
 
 def stat(n,suf,label,acc=False):
@@ -88,6 +92,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav a{color:var(--ink2);text-decoration:none;padding:12px 0;transition:color .2s ease}
 @media (hover:hover) and (pointer:fine){.work:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,17,14,.05), 0 24px 60px rgba(21,17,14,.1) !important}.work:hover .go span{transform:translateX(4px)}.nav a:hover{color:var(--ink)}}
 @media (max-width:560px){.fit{scale:.66}.navlinks{display:none !important}}
+.xr{display:grid;grid-template-columns:180px minmax(0,1.75fr) minmax(0,1fr);gap:8px 44px}.xe{padding-top:3px}
+@media (max-width:1120px){.xr{grid-template-columns:184px minmax(0,1fr)}.xe{grid-column:2;padding-top:6px}}
+@media (max-width:700px){.xr{grid-template-columns:minmax(0,1fr)}.xe{grid-column:1}.stk{height:400px !important}.ltab{font-size:11px !important;letter-spacing:-.015em}}
 @keyframes drop{from{transform:translateZ(340px);opacity:0}12%{opacity:1}88%{opacity:1}to{transform:translateZ(0);opacity:0}}
 .hero__bg{position:absolute;inset:0;pointer-events:none}
 .hero__gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s ease}
@@ -108,9 +115,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 </helmet>
 <div class="light" ref="{{ rootRef }}" style="background:var(--bg); color:var(--ink); font-family:'Geist','Helvetica Neue',Arial,sans-serif; font-size:18px; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden">
 
-<div class="hero dark" style="position:relative; overflow:hidden; background:#120B08; color:#F6EFE4; min-height:min(100vh, 920px); display:flex; flex-direction:column">
+<div class="hero dark" style="position:relative; overflow:hidden; background:#120B08; color:#F6EFE4; min-height:min(100svh, 920px); display:flex; flex-direction:column">
 <div class="hero__bg" aria-hidden="true"><canvas class="hero__gl"></canvas><div class="hero__scrim"></div></div>
-<header style="position:relative; z-index:1; width:100%; box-sizing:border-box; WRAP; padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 28px">
+<header style="position:relative; z-index:1; width:100%; box-sizing:border-box; WRAP; padding-top:16px; padding-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 28px">
 <a href="#top" style="display:flex; align-items:center; gap:10px; min-height:44px; color:var(--ink); text-decoration:none; font-weight:600; font-size:17px"><span aria-hidden="true" style="width:10px; height:10px; border-radius:50%; background:#FD7F2D"></span>Pourya Mansouri</a>
 <nav class="nav" aria-label="Sections" style="display:flex; flex-wrap:wrap; align-items:center; gap:4px 30px; font-size:15.5px; font-weight:500">
 <span class="navlinks" style="display:flex; flex-wrap:wrap; gap:4px 30px"><a href="#work">Work</a><a href="Courses.dc.html">Lessons</a><a href="#approach">Approach</a><a href="#experience">Experience</a></span>
@@ -118,11 +125,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 </nav>
 </header>
 
-<section id="top" onPointerMove="{{ tiltHero }}" onPointerLeave="{{ untiltHero }}" style="position:relative; z-index:1; flex:1 1 auto; width:100%; box-sizing:border-box; WRAP; padding-top:16px; padding-bottom:28px; display:flex; flex-wrap:wrap; align-items:center; gap:32px 56px">
-<div style="flex:1 1 430px; min-width:0; display:flex; flex-direction:column; gap:24px">
+<section id="top" onPointerMove="{{ tiltHero }}" onPointerLeave="{{ untiltHero }}" style="position:relative; z-index:1; flex:1 1 auto; width:100%; box-sizing:border-box; WRAP; padding-top:12px; padding-bottom:24px; display:flex; flex-wrap:wrap; align-items:center; gap:28px 56px">
+<div style="flex:1 1 430px; min-width:0; display:flex; flex-direction:column; gap:20px">
 <div data-h style="font-size:17px; font-weight:500; color:#FFC08F">Technical Lead · Solution Architect</div>
-<h1 data-h style="margin:0; font-size:clamp(44px,6vw,84px); line-height:.99; letter-spacing:-.04em; font-weight:600; text-wrap:balance">Rebuild the platform. Never stop the business.</h1>
-<p data-h style="margin:0; max-width:540px; font-size:21px; line-height:1.5; color:var(--ink2)">I’m Pourya. I led a platform of about 30 microservices that 7M+ people open every day, and turned a phone-only shop into a multi-category marketplace while it kept selling.</p>
+<h1 data-h style="margin:0; font-size:clamp(44px,min(5.8vw,8.9vh),84px); line-height:.99; letter-spacing:-.04em; font-weight:600"><span style="display:block; text-wrap:balance">Rebuild the platform.</span> <span style="display:block; text-wrap:balance">Never stop the business.</span></h1>
+<p data-h style="margin:0; max-width:600px; font-size:20.5px; line-height:1.48; color:var(--ink2)">I’m Pourya. I led a platform of about 30 microservices that 7M+ people open every day, and turned a phone-only shop into a multi-category marketplace while it kept selling.</p>
 <div data-h style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px">
 <a class="press" href="#work" style="PILL; background:#FD7F2D; color:#120B08">See the work</a>
 <a class="press" href="Courses.dc.html" style="PILL; border:1px solid var(--line2); color:var(--ink)">Open the lessons</a>
@@ -130,7 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 
 <div style="flex:1 1 400px; min-width:0">
-<div style="position:relative; height:clamp(380px, 54vh, 560px)">
+<div style="position:relative; height:clamp(380px, 56vh, 580px)">
 FIELD<div data-portrait style="position:absolute; inset:0; perspective:1300px; display:grid; place-items:center">
 <div class="floaty" style="height:88%; aspect-ratio:3 / 4; max-width:86%; transform-style:preserve-3d">
 <div ref="{{ cardRef }}" style="position:relative; width:100%; height:100%; transform-style:preserve-3d; transform:rotateY(-13deg) rotateX(4deg); will-change:transform">
@@ -144,22 +151,19 @@ FIELD<div data-portrait style="position:absolute; inset:0; perspective:1300px; d
 </section>
 
 <section aria-label="Results" style="position:relative; z-index:1; border-top:1px solid var(--line)">
-<div style="WRAP; padding-top:28px; padding-bottom:32px; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:28px 40px">
+<div style="WRAP; padding-top:24px; padding-bottom:28px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:22px clamp(16px,3vw,40px)">
 STATS
 </div>
 </section>
 </div>
 
-<section aria-label="Summary" style="WRAP; padding-top:clamp(88px,11vw,150px); padding-bottom:clamp(40px,5vw,70px)">
-<p data-statement style="margin:0 auto; max-width:980px; font-size:clamp(28px,3.5vw,46px); line-height:1.22; letter-spacing:-.025em; font-weight:600; text-align:center; text-wrap:balance">I work on software that can’t be switched off: an app millions of people open every day, and a shop that sells every hour. The job is to change it while it runs.</p>
+<section aria-label="Summary" style="WRAP; padding-top:clamp(60px,6vw,92px)">
+<p data-statement style="margin:0; font-size:clamp(28px,3.25vw,48px); line-height:1.18; letter-spacing:-.03em; font-weight:600; text-wrap:balance">I work on software that can’t be switched off: an app millions of people open every day, and a shop that sells every hour. The job is to change it while it runs.</p>
 </section>
 
-<section id="work" style="WRAP; padding-top:clamp(64px,8vw,110px)">
-<div data-rv style="max-width:760px">
-<h2 style="H2">Selected work.</h2>
-<p style="LEAD">Three systems you can play with. Buy a package and break the platform, rebuild a shop while it sells, or run a match night.</p>
-</div>
-<div style="margin-top:52px; display:flex; flex-direction:column; gap:28px">
+<section id="work" style="WRAP; padding-top:clamp(60px,6vw,92px)">
+HEADWORK
+<div style="margin-top:36px; display:flex; flex-direction:column; gap:28px">
 WORK
 </div>
 <div style="margin-top:28px; display:flex; flex-wrap:wrap; gap:28px">
@@ -168,7 +172,7 @@ WORK
 </div>
 </section>
 
-<section id="learn" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="WRAP; padding-top:clamp(96px,12vw,160px); display:flex; flex-wrap:wrap; align-items:center; gap:40px 64px">
+<section id="learn" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="WRAP; padding-top:clamp(72px,7vw,108px); display:flex; flex-wrap:wrap; align-items:center; gap:40px 64px">
 <div data-rv style="flex:1 1 420px; min-width:0">
 <h2 style="H2">Every platform is five layers deep.</h2>
 <p style="LEAD">MyIrancell, the GSM marketplace and the World Cup game share this shape. Move the pointer to look around it, then pick a layer.</p>
@@ -180,26 +184,20 @@ STACK
 </div>
 </section>
 
-<section id="approach" style="WRAP; padding-top:clamp(96px,12vw,160px)">
-<div data-rv style="max-width:760px">
-<h2 style="H2">From a business need to a platform that runs.</h2>
-<p style="LEAD">Five habits I bring to every system I lead.</p>
-</div>
-<div style="margin-top:48px; display:flex; flex-wrap:wrap; gap:24px">
+<section id="approach" style="WRAP; padding-top:clamp(72px,7vw,108px)">
+HEADAPPROACH
+<div style="margin-top:36px; display:flex; flex-wrap:wrap; gap:24px">
 APPROACH</div>
 </section>
 
-<section id="experience" style="WRAP; padding-top:clamp(96px,12vw,160px)">
-<div data-rv style="max-width:760px">
-<h2 style="H2">Experience.</h2>
-<p style="LEAD">Technical Lead at GSM Group today. Before that, promoted twice in 2.5 years at MTN Irancell, to Technical Lead and Solution Architect.</p>
-</div>
-<div style="margin-top:44px; border-bottom:1px solid var(--line)">
+<section id="experience" style="WRAP; padding-top:clamp(72px,7vw,108px)">
+HEADEXP
+<div style="margin-top:32px; border-bottom:1px solid var(--line)">
 ROWS</div>
 </section>
 
-<section id="contact" onPointerMove="{{ tiltEnd }}" onPointerLeave="{{ untiltEnd }}" style="margin-top:clamp(96px,12vw,160px); background:var(--card2)">
-<div style="WRAP; padding-top:clamp(72px,9vw,120px); padding-bottom:36px">
+<section id="contact" onPointerMove="{{ tiltEnd }}" onPointerLeave="{{ untiltEnd }}" style="margin-top:clamp(72px,7vw,108px); background:var(--card2)">
+<div style="WRAP; padding-top:clamp(56px,6vw,88px); padding-bottom:32px">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:48px 72px">
 <figure data-rv style="flex:1 1 400px; min-width:0; margin:0; perspective:1300px">
 <img ref="{{ endRef }}" src="/_blob/a73adb7939ff5cf627df2eb50bf65b68" alt="Pourya Mansouri at his desk, with Tehran behind the window" loading="lazy" style="display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; border-radius:24px; box-shadow:0 36px 70px rgba(21,17,14,.22); transform:rotateY(8deg) rotateX(2deg); will-change:transform">
@@ -214,7 +212,7 @@ ROWS</div>
 <p style="margin:22px 0 0; font-size:16px; color:var(--mute)">Tehran, Iran</p>
 </div>
 </div>
-<div style="margin-top:80px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; font-size:14.5px; color:var(--mute)"><span>© 2026 Pourya Mansouri</span><span>Diagrams are teaching models, not maps of production systems.</span></div>
+<div style="margin-top:clamp(44px,4.5vw,64px); padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; font-size:14.5px; color:var(--mute)"><span>© 2026 Pourya Mansouri</span><span>Diagrams are teaching models, not maps of production systems.</span></div>
 </div>
 </section>
 
@@ -230,9 +228,9 @@ rows+=row('Sep 2022 – Mar 2023','Backend Engineer','RAD Holdings','Containeriz
 rows+=row('May 2022 – Nov 2023','Programming Educator and Mentor','Maktab Sharif','Coached junior Python and Django developers through projects, code reviews and structured feedback.')
 rows+=row('Jun 2017 – Sep 2021','Blast Furnace Electrical Engineer','MIDHCO','Led a 16-person technical team for 4+ years in a 24/7 industrial environment.')
 rows+=row('2010 – 2014','B.Eng., Electrical and Electronics Engineering','Shahid Bahonar University of Kerman','')
-rows=rows.replace('<p style="margin:10px 0 0; max-width:720px; font-size:17.5px; color:var(--ink2)"></p>','')
+rows=rows.replace('<p style="margin:10px 0 0; max-width:720px; font-size:17.5px; color:var(--ink2); text-wrap:pretty"></p>','')
 stats=stat('7','M+','people a day on MyIrancell')+'\n'+stat('3','M+','financial transactions a day')+'\n'+stat('10','×','product variety at GSM in six months',True)+'\n'+stat('30000','+','new users in one month')
-for k,v in [('FIELD',field),('STATS',stats),('WORK',works),('STACK',stack),('APPROACH',approach),('ROWS',rows),('H2',H2),('LEAD',LEAD),('EYE',EYE),('PILL',PILL),('WRAP',WRAP)]:
+for k,v in [('HEADWORK',head('Selected work.','Three systems you can play with. Buy a package and break the platform, rebuild a shop while it sells, or run a match night.')),('HEADAPPROACH',head('From a business need to a platform that runs.','Five habits I bring to every system I lead.',True)),('HEADEXP',head('Experience.','Technical Lead at GSM Group today. Before that, promoted twice in 2.5 years at MTN Irancell, to Technical Lead and Solution Architect.')),('FIELD',field),('STATS',stats),('WORK',works),('STACK',stack),('APPROACH',approach),('ROWS',rows),('H2',H2),('LEAD',LEAD),('EYE',EYE),('PILL',PILL),('WRAP',WRAP)]:
     page=page.replace(k,v)
 # ---- logic: keep the pointer followers, add GSAP motion ----
 def rep(a,b):
