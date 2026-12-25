@@ -50,7 +50,7 @@ T={
    ('38','Route modules in one API: 15 for players and 23 for the people running the campaign.'),
    ('4','Parts that deploy on their own: the API, the player app, the admin panel and the landing page.')],
    phone(WCP,'The GSM World Cup landing page on a phone')),
-  NEXTHREF='Courses.dc.html',NEXTTEXT='Curious how any of this works? Sixteen short lessons take it slower.',NEXTCTA='Open the lessons'),
+  NEXTHREF='Courses.dc.html',NEXTTEXT='Curious how any of this works? Short lessons take it slower, one idea at a time.',NEXTCTA='Open the lessons'),
 }
 for name,t in T.items():
     js=os.path.join(HERE,t['js'])

@@ -1,10 +1,11 @@
-"""Record the narration of the 16 lessons with Kokoro (Apache-2.0, runs offline).
+"""Record the narration of the lessons with Kokoro (Apache-2.0, runs offline).
 
     pip install kokoro-onnx soundfile numpy        (ffmpeg and node are needed too)
-    python3 design/src/voice.py KOKORO_ONNX VOICES_BIN
+    python3 design/src/voice.py KOKORO_ONNX VOICES_BIN [17-38]
 
-Reads narration.js, writes assets/lessons/lesson-01..16.mp3 and timing.json
+Reads narration.js, writes assets/lessons/lesson-NN.mp3 and timing.json
 (the start and end of every sentence, which the scenes follow).
+With a range, only those lessons are recorded and the other times are kept.
 """
 import hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -26,7 +27,7 @@ def say(line):
     keep = work / (hashlib.sha1(text.encode()).hexdigest()[:16] + ".npy")
     if keep.exists():
         return np.load(keep)
-    ph = tok.phonemize(text, "en-us").replace("\u026a\u0279\u02c8\u00e6ns\u025bl", "\u026a\u0279\u02c8\u0251\u02d0ns\u025bl").replace("p\u02c8\u028a\u0279\u0279i\u0259", "p\u028a\u0279j\u02c8\u0251\u02d0")
+    ph = tok.phonemize(text, "en-us").replace("\u026a\u0279\u02c8\u00e6ns\u025bl", "\u026a\u0279\u02c8\u0251\u02d0ns\u025bl").replace("p\u02c8\u028a\u0279\u0279i\u0259", "p\u028a\u0279j\u02c8\u0251\u02d0").replace("t\u02c8\u0251\u02d0m\u0259n", "to\u028am\u02c8\u0251\u02d0n")
     if re.search(r"\b(pod|partner|key) A\b", text, re.I):
         ph = re.sub("(p\u02c8\u0251\u02d0d|p\u02c8\u0251\u02d0\u0279tn\u025a|k\u02c8i\u02d0) \u0250(?=[ ,.])", "\\1 \u02c8e\u026a", ph)
     wave, rate = model.create(ph, voice=VOICE, speed=SPEED, lang="en-us", is_phonemes=True)
@@ -40,8 +41,11 @@ def say(line):
 
 quiet = lambda s: np.zeros(int(s * RATE), dtype="float32")
 lessons = json.loads(subprocess.check_output(["node", "-e", "process.stdout.write(JSON.stringify(require(process.argv[1])))", str(HERE / "narration.js")]))
-timing = []
+timing = {}
+first, last = map(int, sys.argv[3].split("-")) if len(sys.argv) > 3 else (1, len(lessons))
 for n, lesson in enumerate(lessons, 1):
+    if not first <= n <= last:
+        continue
     track, t, steps = [quiet(.35)], .35, []
     for part in lesson:
         step = {"a": round(t, 2), "s": []}
@@ -55,5 +59,7 @@ for n, lesson in enumerate(lessons, 1):
     wav = work / "lesson.wav"; sf.write(wav, np.concatenate(track), RATE)
     mp3 = OUT / f"lesson-{n:02d}.mp3"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", CLEAN, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "64k", str(mp3)], check=True)
-    timing.append({"d": round(t, 2), "st": steps}); print(mp3.name, round(t, 1), "s")
-(HERE / "timing.json").write_text(json.dumps(timing, separators=(",", ":")))
+    timing[n] = {"d": round(t, 2), "st": steps}; print(mp3.name, round(t, 1), "s", flush=True)
+old = json.loads((HERE / "timing.json").read_text()) if (HERE / "timing.json").exists() else []
+keep = {i: o for i, o in enumerate(old, 1)} | timing
+(HERE / "timing.json").write_text(json.dumps([keep.get(i) for i in range(1, max(keep) + 1)], separators=(",", ":")))

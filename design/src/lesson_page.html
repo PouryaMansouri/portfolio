@@ -57,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .film .dev{position:absolute;top:50%;left:50%;height:min(80%,610px);aspect-ratio:736/1574;box-sizing:border-box;padding:8px;border-radius:52px;background:#0B0705;box-shadow:inset 0 0 0 1.5px #9A8D83,1px 0 0 #A2958C,2px 1px 0 #978A80,3px 1px 0 #8D8078,4px 2px 0 #82766D,5px 2px 0 #776B63,6px 3px 0 #6C6159,7px 3px 0 #615750,8px 4px 0 #564D46,36px 60px 90px rgba(0,0,0,.6)}
 .film .dev img{display:block;width:100%;height:100%;border-radius:45px}
 .film .dev::after{content:"";position:absolute;inset:8px;border-radius:45px;background:linear-gradient(118deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.05) 34%,transparent 35%)}
-.film .d0{transform:translate(-42%,-50%) rotateY(-20deg) rotateX(5deg) rotateZ(1.500deg) translateZ(60px)}.film .d1{transform:translate(-108%,-47%) rotateY(-20deg) rotateX(5deg) rotateZ(1.500deg) translateZ(-150px);filter:brightness(.62)}
+.film .sc{position:absolute;inset:9% 2% 9% -8%}.film .d0{transform:translate(-42%,-50%) rotateY(-20deg) rotateX(5deg) rotateZ(1.500deg) translateZ(60px)}.film .d1{transform:translate(-108%,-47%) rotateY(-20deg) rotateX(5deg) rotateZ(1.500deg) translateZ(-150px);filter:brightness(.62)}
 .film .end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,8,5,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:center;padding:24px;z-index:3}.film .end[hidden]{display:none}
 .film .end small{font-size:17px;color:#FFB37A}.film .end h3{margin:10px 0 0;font-size:clamp(30px,3.6vw,52px);letter-spacing:-.035em;line-height:1.05;font-weight:600;text-wrap:balance}.film .end p{margin:16px auto 0;max-width:520px;font-size:18.500px;color:#D9CFC2;line-height:1.45}.film .end .row{justify-content:center}
 .film .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -82,11 +82,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .film .qa .good{border-color:#4FC48F;background:#E9F8F0}.film .qa .good>span{background:#4FC48F;color:#0E2A1D}.film .qa .wrong{border-color:#E9979A;background:#FDF0F0}.film .qa .dim{opacity:.5}.film .qa>button:disabled{cursor:default}
 .film .why p{margin:8px 0 16px;font-size:17.500px;line-height:1.45;color:var(--ink2)}.film .why .big{font-size:16.500px;min-height:52px;text-align:left;line-height:1.2;padding:8px 26px 8px 18px}
 .film .lib{margin-top:clamp(72px,8vw,120px);scroll-margin-top:28px}.film .lh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px}.film .lh h2{margin:0;font-size:clamp(34px,4vw,58px);letter-spacing:-.04em;line-height:1.04;font-weight:600}.film .lh p{margin:0;font-size:17px;color:var(--mute)}
-.film .lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 28px}.film .lh{grid-column:1/-1}.film .lib section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;align-content:start}.film .lib h3{grid-column:1/-1;margin:0;font-size:17px;font-weight:600;color:var(--mute)}
+.film .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.film .jump button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--card2);font-weight:600;font-size:16px;white-space:nowrap}.film .jump span{color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.film .part{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;margin-top:clamp(56px,5vw,80px);scroll-margin-top:28px}.film .part>header{grid-column:1/-1}.film .part h3{margin:0;font-size:clamp(27px,2.6vw,38px);letter-spacing:-.032em;line-height:1.1;font-weight:600;text-wrap:balance}.film .part header p{margin:10px 0 0;max-width:640px;font-size:18px;line-height:1.45;color:var(--mute)}
+.film .part section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px;align-content:start}.film .part h4{grid-column:1/-1;margin:0 0 -12px;font-size:17px;font-weight:600;color:var(--acc)}.film .part .s6{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+.film .p3x{grid-template-columns:repeat(3,minmax(0,1fr))}.film .p3x section{grid-template-columns:minmax(0,1fr)}.film .p1 section{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}.film .note{align-self:start;margin:0;padding:22px 24px;border-radius:18px;background:var(--card2);font-size:16px;line-height:1.5;color:var(--ink2)}
 .film .card{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0;background:transparent;text-align:left}.film .card b{margin-top:13px;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.22}.film .card small{margin-top:5px;font-size:15px;line-height:1.42;color:var(--mute)}
-.film .th{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;background-size:400% 400%;background-color:#17100C;overflow:hidden;transition:transform .3s var(--e)}.film .th em{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:9px;background:rgba(14,8,5,.78);color:#F6EFE4;font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.film .th u{position:absolute;left:0;right:0;bottom:0;height:4px;background:#FD7F2D;transform:scaleX(0);transform-origin:left}
+.film .th{position:relative;display:block;aspect-ratio:16/9;border-radius:18px;background-color:#17100C;overflow:hidden;transition:transform .3s var(--e)}.film .th em{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:9px;background:rgba(14,8,5,.78);color:#F6EFE4;font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.film .th u{position:absolute;left:0;right:0;bottom:0;height:4px;background:#FD7F2D;transform:scaleX(0);transform-origin:left}
 .film .card.cur .th{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #FD7F2D}
-@media (max-width:1120px){.film .lib{grid-template-columns:minmax(0,1fr)}.film .read,.film .quiz{grid-template-columns:minmax(0,1fr)}.film .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1120px){.film .part{grid-template-columns:minmax(0,1fr)}.film .part section,.film .part .s6{grid-template-columns:repeat(2,minmax(0,1fr))}.film .note{grid-column:1/-1}.film .read,.film .quiz{grid-template-columns:minmax(0,1fr)}.film .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:761px) and (max-width:1000px){.film .poster{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}.film .pt{padding-right:0}.film .pt h1{font-size:44px;text-wrap:balance}.film .d1{opacity:0}}
 @media (max-width:760px){
 nav.navt{gap:0 !important;margin:0 -6px;flex-wrap:nowrap !important}.navt a{padding:0 11px;font-size:14.5px;white-space:nowrap}
@@ -98,8 +101,9 @@ nav.navt{gap:0 !important;margin:0 -6px;flex-wrap:nowrap !important}.navt a{padd
 .film.idle .cap{transform:translateY(96px)}
 .film .poster{display:block}.film .pt{padding:30px 22px 0}.film .pt h1{font-size:40px;margin-top:8px}.film .pt p{font-size:17px;margin-top:12px}.film .pt small{font-size:15.500px}.film .row{margin-top:20px;gap:10px}.film .big{min-height:52px;font-size:17px}.film .ghost{min-height:52px;font-size:16px;padding:0 18px}.film .pt em{display:none}
 .film .pp3{position:absolute;left:0;right:0;top:372px;height:430px}.film .dev{height:430px;border-radius:38px;padding:6px;top:0}.film .dev img,.film .dev::after{border-radius:32px}.film .dev::after{inset:6px}.film .d0{transform:translate(-26%,0) rotateY(-18deg) rotateX(5deg) rotateZ(1.500deg)}.film .d1{transform:translate(-92%,8%) rotateY(-18deg) rotateX(5deg) rotateZ(1.500deg) translateZ(-90px)}
+.film .poster.s:not([hidden]){display:flex;flex-direction:column;align-items:stretch}.film:not([data-mode="poster"]) .poster.s{display:none}.film .poster.s .pp3{position:relative;top:0;flex:1 1 0;height:auto;min-height:0}.film .sc{inset:4px 14px 14px}
 .film .tabs{gap:8px}.film .tabs button{min-height:54px;padding:6px 10px 6px 8px;font-size:14.500px;gap:9px;border-radius:16px}.film .tabs span{flex-basis:28px;height:28px;font-size:13.500px}
-.film .lib section{gap:14px}.film .card b{font-size:16.500px}.film .card small{display:none}.film .tourl{padding:0 16px 0 18px;gap:16px}.film .tourl b{font-size:18px}
+.film .part{gap:32px 14px}.film .part section{gap:20px 14px}.film .part h4{margin-bottom:-8px}.film .part header p{font-size:17px}.film .jump button{min-height:44px;padding:0 15px;font-size:15px}.film .card b{font-size:16.500px}.film .card small{display:none}.film .tourl{padding:0 16px 0 18px;gap:16px}.film .tourl b{font-size:18px}
 }
 </style>
 </helmet>
@@ -134,8 +138,14 @@ class Component extends DCLogic {
 /*FILM*/
     const AUDIO = /*AUDIO*/;
     const data = {
-      lessons: this.LESSONS, narr: /*NARR*/, time: /*TIME*/, quiz: /*QUIZ*/, posters: /*POSTERS*/, faces: this.FACES, sheet: '/*SHEET*/',
-      tracks: ['Foundations', 'Services', 'Traffic', 'Concurrency', 'Memory', 'Data', 'Security', 'Operations'],
+      lessons: this.LESSONS, narr: /*NARR*/, time: /*TIME*/, quiz: /*QUIZ*/, posters: /*POSTERS*/, faces: this.FACES, sheets: /*SHEETS*/,
+      tracks: ['Foundations', 'Services', 'Traffic', 'Concurrency', 'Memory', 'Data', 'Security', 'Operations', 'Creating objects', 'Fitting parts together', 'Sharing the work', 'Surviving failure', 'Keeping data honest', 'Reading and writing', 'TOGAF'],
+      groups: [
+        ['How large systems stay up', 'From one request to a whole platform, one idea at a time.', [0, 1, 2, 3, 4, 5, 6, 7], 'Large systems'],
+        ['Design patterns', 'Fourteen classic answers to problems that come back in every codebase.', [8, 9, 10], 'Design patterns'],
+        ['Architecture patterns', 'Six more, for when one program has become many and the network sits in between.', [11, 12, 13], 'Architecture patterns'],
+        ['Enterprise architecture', 'How to plan the whole organisation, and not only one system.', [14], 'TOGAF', 'TOGAF is a registered trademark of The Open Group. These two lessons are an independent introduction, not official training.']
+      ],
       tours: { M: ['The MyIrancell tour', 'MyIrancell.dc.html', 'm-home'], G: ['The GSM marketplace tour', 'GSM.dc.html', 'g-home'], W: ['The World Cup tour', 'WorldCup.dc.html', 'w-predict21'] },
       audio: (i) => AUDIO[i], render: renderScene, parts: parts, seek: seek, track: () => ({ cues: cues, acts: acts })
     };
