@@ -91,7 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .work .go span{display:inline-block;transition:transform .2s cubic-bezier(.23,1,.32,1)}
 .nav a{color:var(--ink2);text-decoration:none;padding:12px 0;transition:color .2s ease}
 @media (hover:hover) and (pointer:fine){.work:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(21,17,14,.05), 0 24px 60px rgba(21,17,14,.1) !important}.work:hover .go span{transform:translateX(4px)}.nav a:hover{color:var(--ink)}}
-@media (max-width:560px){.fit{scale:.66}.navlinks{display:none !important}}
+@media (max-width:560px){.hero .press{padding:0 19px !important;font-size:16px}.fit{scale:.66}.navlinks{display:none !important}}
 .xr{display:grid;grid-template-columns:180px minmax(0,1.75fr) minmax(0,1fr);gap:8px 44px}.xe{padding-top:3px}
 @media (max-width:1120px){.xr{grid-template-columns:184px minmax(0,1fr)}.xe{grid-column:2;padding-top:6px}}
 @media (max-width:700px){.xr{grid-template-columns:minmax(0,1fr)}.xe{grid-column:1}.stk{height:400px !important}.ltab{font-size:11px !important;letter-spacing:-.015em}}
