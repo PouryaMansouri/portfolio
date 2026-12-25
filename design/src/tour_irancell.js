@@ -153,7 +153,7 @@
         else if (this.paid > 1) { this.set('twice'); this.say('One tap, two charges. Nobody did anything wrong.'); this.live.burst('db', 'bad', 16); this.tick('twice'); this.hint = 'sw:key'; }
         else { this.set(f.queue && this.jobs ? 'soon' : 'ok'); this.say(f.queue ? 'You have your answer. The rest happens behind you.' : tries > 1 ? 'Sent twice, charged once.' : 'Four hops there, four hops back.'); if (this.mi === 0) this.tick('done'); if (f.key && tries > 1) this.tick('once'); if (f.queue) this.tick('fast'); if (all) this.tick('survive'); }
         if (this.mi === 4 && !all) this.tick('off');
-        if (this.mi === 2 && f.queue && this.brk.partner) this.say('You have your answer. Click the partner tower to plug it back in.');
+        if (this.mi === 2 && f.queue && this.brk.partner) { this.say('You have your answer. Click the partner tower to plug it back in.'); this.live.note('px', 'click me', 'hot', 0); }
         this.paint();
       }
       async work() {

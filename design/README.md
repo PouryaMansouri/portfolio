@@ -50,6 +50,10 @@ The phone screens, product pictures and narration used by the lessons and tours 
 The GSM, World Cup and MyIrancell images belong to their owners. Check that
 you may use them before the site built from this design goes public.
 
+## Reels
+
+The films made from the lessons are in [`reels/`](reels/README.md): scripts, scenes, voice and sound.
+
 ## Lessons page sources
 
 `Courses.dc.html` is assembled from `design/src/`:

@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sim .say span{display:block;max-width:560px;font-size:21px;font-weight:500;line-height:1.35;letter-spacing:-.01em;text-align:center;text-wrap:balance;text-shadow:0 1px 10px #17100C,0 0 22px #17100C}
 .sim .phone{--z:.69;position:absolute;left:30px;top:16px;width:calc(390px*var(--z) + 16px);height:calc(844px*var(--z) + 16px);box-sizing:border-box;padding:8px;border-radius:calc(56px*var(--z) + 8px);background:#0B0705;box-shadow:inset 0 0 0 1.5px #9A8D83,1px 0 0 #A2958C,2px 1px 0 #978A80,3px 1px 0 #8D8078,4px 2px 0 #82766D,5px 2px 0 #776B63,6px 3px 0 #6C6159,22px 44px 70px rgba(0,0,0,.55);transform:perspective(1300px) rotateY(9deg);transition:transform .25s ease-out;z-index:3}
 @media (max-height:850px) and (min-width:1121px){.sim .phone{--z:.59}.sim .stage{height:clamp(596px,calc(100vh - 206px),760px)}.sim .side{top:16px;bottom:16px}}
+@media (max-height:785px) and (min-width:1121px){.sim .phone{--z:.54;top:14px}.sim .stage{height:clamp(546px,calc(100vh - 206px),760px)}.sim .side-in{padding:18px 20px 16px;gap:11px}}
 .sim .screen{position:relative;box-sizing:border-box;width:calc(390px*var(--z));height:calc(844px*var(--z));border-radius:calc(56px*var(--z));overflow:hidden;background:#fff;color:#15110E}
 .sim .face{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--z));transform-origin:0 0;font-family:Vazirmatn,'Geist',Tahoma,sans-serif;direction:rtl;text-align:right;line-height:1.5;overflow:hidden}
 :where(.sim .face) button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:inherit}
@@ -800,7 +801,7 @@ const MI = (() => {
         else if (this.paid > 1) { this.set('twice'); this.say('One tap, two charges. Nobody did anything wrong.'); this.live.burst('db', 'bad', 16); this.tick('twice'); this.hint = 'sw:key'; }
         else { this.set(f.queue && this.jobs ? 'soon' : 'ok'); this.say(f.queue ? 'You have your answer. The rest happens behind you.' : tries > 1 ? 'Sent twice, charged once.' : 'Four hops there, four hops back.'); if (this.mi === 0) this.tick('done'); if (f.key && tries > 1) this.tick('once'); if (f.queue) this.tick('fast'); if (all) this.tick('survive'); }
         if (this.mi === 4 && !all) this.tick('off');
-        if (this.mi === 2 && f.queue && this.brk.partner) this.say('You have your answer. Click the partner tower to plug it back in.');
+        if (this.mi === 2 && f.queue && this.brk.partner) { this.say('You have your answer. Click the partner tower to plug it back in.'); this.live.note('px', 'click me', 'hot', 0); }
         this.paint();
       }
       async work() {

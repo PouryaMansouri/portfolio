@@ -1,0 +1,6 @@
+#stage { --ground:#17100C; --main:#FD7F2D; --second:#F6EFE4; --accent:#4FC48F; --bad:#F0666A; --mute:#C9BBAB; --mute2:#9C8E80; --deep:#0D0906; --warm:#3A2114; color:var(--second); font-family:var(--sans, system-ui, sans-serif) }
+.ground { position:absolute; inset:0; overflow:hidden; background:radial-gradient(1100px 900px at 64% 46%, var(--warm), transparent 72%), var(--ground) }
+.words { position:absolute; margin:0; display:flex; flex-direction:column; gap:10px } .words > * { margin:0 }
+@layer film-reset { #stage * { box-sizing:border-box } :is(p,h1,h2,h3,h4,h5,h6):is([class],[style*="position:absolute"],[style*="position: absolute"]) { margin:0 } }
+.line { font-family:var(--display, var(--sans, system-ui, sans-serif)); font-size:60px; line-height:1.12; letter-spacing:-.03em; font-weight:600; text-wrap:balance } .line.hot { color:var(--main) } .sub { font-size:38px; line-height:1.3; color:var(--mute) }
+.iso { position:absolute; inset:0 } .iso svg { position:absolute; inset:0; width:100%; height:100% }
