@@ -16,7 +16,7 @@ REEL(2, { slug: 'leaderboard', scenes: [
   { say: ['Lose the memory? It is rebuilt from the database.', '*That’s where the truth lives.'],
     draw: (at, D, cam) => { const t = at('rebuilt'), i = I(-5.6, -3.6, 12, 4.4, 'Sorted set, in memory'), N = ['Ali 98', 'Sara 96', 'You 95', 'Mahdi 93'], b = N.map((n, k) => [B(-5 + k * 2.75, -2.6, 0, 2.5, 2.3, .3, 'dark', { on: [.7, t + .6 + k * .3] }), B(-5 + k * 2.75, -2.6, 0, 2.5, 2.3, 4.2 - k * .7, k === 2 ? 'hot' : 'cream', { face: n, size: 12.5, on: [0, .7] }), B(-5 + k * 2.75, -2.6, 0, 2.5, 2.3, 4.2 - k * .7, k === 2 ? 'hot' : 'cream', { face: n, size: 12.5, on: [t + .6 + k * .3, TT] })]), d = S.db(-1.4, 6.4, 'Database', 'DB', { fx: [['ok', at("that's") - .1, TT]] });
       return [link(d, [0, -1, 0]), i, b, d, note([0, -1.4, 1], 'memory lost', .5, t + .5, 'bad'), N.map((n, k) => go('', t + k * .3, .6, [d, [-3.8 + k * 2.75, -1.4, 1]], 'ok')), note(d, 'the truth', at("that's"), TT, 'ok')]; } },
-  { fade: .6, say: ['*That’s a live leaderboard.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s a live leaderboard.', BIO] },
 ] });
 
 REEL(3, { slug: 'done-before-its-done', scenes: [
@@ -35,7 +35,7 @@ REEL(3, { slug: 'done-before-its-done', scenes: [
   { say: ['And if a worker crashes, its job', '*goes back in the line.'],
     draw: (at, D, cam) => { const c = at('crashes'), g = at('goes'), q = S.tray(-1.6, -2.6, 'Queue', 5), w1 = S.server(-5.4, 5, 'Worker 1', 'Worker', { fx: [['bad', c, TT]], led: '#F0666A' }), w2 = S.server(5.6, 5, 'Worker 2', 'Worker', { fx: [['ok', g + .85, TT]] }), k = q.sl(0);
       return [link(q, w1), link(q, w2), q, w1, w2, q.job(0, 0, .3), go('job 41', .3, c - .4, [k, w1]), note(w1, 'crashed', c, TT, 'bad'), go('job 41', g - .5, .5, [w1, k]), q.job(0, g, g + .35), go('job 41', g + .35, .5, [k, w2]), note(w2, 'done by another', g + .85, TT, 'ok')]; } },
-  { fade: .6, say: ['*That’s a message queue.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s a message queue.', BIO] },
 ] });
 
 REEL(4, { slug: 'price-zero', scenes: [
@@ -53,7 +53,7 @@ REEL(4, { slug: 'price-zero', scenes: [
   { say: ['And every sensitive action leaves a line:', '*who, what and when.'],
     draw: (at, D, cam) => { const w = at('who'), b = S.board(1, 4, 'Audit log', 'AUDIT TRAIL', [[[0, '~who   what    when']], [[0, 'sam   refund  3:01']], [[at('sensitive'), 'lena  view    3:02']], [[at('leaves'), 'sam   refund  3:04']], [[w - .1, '`sam   refund  3:05']]], 9.4, 5.2);
       cam(0, 'all'); return [b, note(b.on, 'same person, 3 refunds', at('when'), TT, 'bad')]; } },
-  { fade: .6, say: ['*Never trust the client.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*Never trust the client.', BIO] },
 ] });
 
 REEL(5, { slug: 'nine-thousand-times', scenes: [
@@ -72,7 +72,7 @@ REEL(5, { slug: 'nine-thousand-times', scenes: [
   { say: ['Lose the whole cache?', '*You’re slower for a moment, never wrong.'],
     draw: (at, D, cam) => { const l = at('lose', .2), s = at('slower'), n = at('never'), a = S.server(-5.2, 4.6, 'Balance service', 'Balance', { fx: [['ok', n, TT]] }), d = S.db(4.8, -3.4, 'Database', 'DB'), k = S.cache(4.4, 5.4, 'Cache', 'CACHE', { fx: [['off', l, TT]] });
       return [link(a, d), link(a, k), a, d, k, note(k, 'empty', l, TT, 'bad'), go('balance?', s - .5, .8, [a, d]), go('12.4', s + .4, .8, [d, a], 'ok'), note(a, 'still the right number', n, TT, 'ok')]; } },
-  { fade: .6, say: ['*That’s caching.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s caching.', BIO] },
 ] });
 
 REEL(6, { slug: 'money-is-gone', scenes: [
@@ -90,5 +90,26 @@ REEL(6, { slug: 'money-is-gone', scenes: [
   { say: ['And every step that touches money', '*is written in a log.'],
     draw: (at, D, cam) => { const b = S.board(1, 4, 'Audit log', 'ORDER 1042', [[[0, '10:02:01  charge']], [[at('step'), '10:02:01  package']], [[at('money'), '10:02:02  message']], [[at('written'), '^all three, or none']]], 8.6, 5.2);
       return [b, note(b.on, 'a record to read', at('log'), TT, 'ok')]; } },
-  { fade: .6, say: ['*All or nothing. That’s a transaction.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*All or nothing. That’s a transaction.', BIO] },
+] });
+
+REEL(1, { slug: 'five-taps', scenes: [
+  { say: ['You tapped Submit {5|five} times.', '*Why did it only count once?'],
+    hook: (at) => { const T = [0, 1, 2, 3, 4].map((k) => .3 + k * .36); return { side: 'l', face: [[0, 'l-w-predict21']], taps: T.map((t) => [t, .47, .925]), nums: [{ v: [[0, '0', '--mute2']].concat(T.map((t, k) => [t, String(k + 1), '--main', 'tap'])), lab: 'tapped' }, { v: [[0, '?', '--mute2'], [at('once'), '1', '--second', 'win']], lab: 'counted' }] }; } },
+  { fade: .5, say: ['The signal was weak. Your guess was saved,', '*but the reply never reached your phone.'],
+    draw: (at, D) => { const s = at('saved'), r = at('reply'), n = at('never'), p = S.phone(-5.4, 6, 'w-predict21', 'Your guess', [[0, '~waiting…']], { icon: 'wait' }), d = S.desk(4, -1, 'Server', 'API', 'GUESSES', [[[0, ''], [s - .1, '^you      2-1']]], { fx: [['ok', s, TT]] }), m = [-.4, 2.4, 3.2];
+      return [link(p, d), p, d, go('2-1', .3, .8, [p, d]), note(d.on, 'saved', s, r, 'ok'), TK('ok', [[r, d.a], [n + .1, m]], 'ok'), NT(m, 'lost on the way', n + .1, TT, 'bad')]; } },
+  { say: ['So you tapped again, and the same request', '*arrived {5|five} times.'],
+    draw: (at) => { const a = at('again'), f = at('arrived'), p = S.phone(-5.4, 6, 'w-predict21', 'Your guess', [[0, '~waiting…']], { icon: 'wait' }), d = S.desk(4, -1, 'Server', 'API', 'ARRIVED', [0, 1, 2, 3, 4].map((k) => [[0, ''], [a + .75 + k * .3, '`guess 2-1']]), { h: 5.7, fx: [['hot', f, TT]] });
+      return [link(p, d), p, d, [0, 1, 2, 3, 4].map((k) => go('2-1', a - .1 + k * .3, .8, [p, d])), note(p, 'tap, tap, tap', a, f, 'hot'), note(d.on, 'the same one, 5 times', f + .5, TT, 'hot')].flat(); } },
+  { say: ['A careless server does the job {5|five} times.', '*Now imagine that was a payment.'],
+    draw: (at) => { const j = at('job'), n = at('now'), w = at('payment'), d = S.desk(0, 0, 'A careless server', 'API', [[0, 'DONE'], [n, 'CHARGED']], [0, 1, 2, 3, 4].map((k) => [[0, ''], [j + k * .16, '`guess 2-1'], [n + .1 + k * .12, '!−20,000']]), { h: 5.7, fx: [['bad', n, TT]] });
+      return [d, note(d.on, 'paid five times', w, TT, 'bad')]; } },
+  { say: ['The fix: your phone gives that guess a number,', '*and sends the same number each time.'],
+    draw: (at) => { const n = at('number'), s = at('sends'), m = at('same'), p = S.phone(-5.4, 6, 'w-predict21', 'This guess is', [[0, '~no number'], [n, '#7F2A']], { icon: [[0, 'wait'], [n, 'ok']] }), d = S.desk(4, -1, 'Server', 'API', 'SEEN', [[[0, ''], [s + .75, '#7F2A']]], { fx: [['ok', s + .75, TT]] });
+      return [link(p, d), p, d, note(p, 'one key per guess', n, s, 'ok'), go('#7F2A', s, .75, [p, d]), go('#7F2A', s + .5, .75, [p, d]), go('#7F2A', s + 1, .75, [p, d]), note(d.on, 'I know this one', Math.max(m + .5, s + 2), TT, 'ok')]; } },
+  { say: ['The server has seen it before, so it changes nothing', '*and repeats its first answer.'],
+    draw: (at) => { const b = at('before'), c = at('changes'), r = at('repeats'), p = S.phone(-5.4, 6, [[0, 'w-predict21'], [r + .8, 'w-saved']], 'Your guess', [[0, '~waiting…'], [r + .8, '^Saved once']], { icon: [[0, 'wait'], [r + .8, 'ok']] }), d = S.desk(4, -1, 'Server', 'API', 'GUESSES', [[[0, 'you      2-1']], [[0, ''], [c, '^still 1 row']]], { fx: [['ok', c, TT]] });
+      return [link(p, d), p, d, go('#7F2A', .1, .8, [p, d]), note(d.on, 'seen before', b, r, 'ok'), go('saved', r + .05, .75, [d, p], 'ok'), note(p, 'counted once', r + 1, TT, 'ok')]; } },
+  { fade: .6, say: ['*It’s called idempotency.', 'Try to break it yourself. The link’s on my profile.'] },
 ] });

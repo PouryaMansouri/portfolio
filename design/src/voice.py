@@ -1,7 +1,7 @@
 """Record the narration of the lessons with Kokoro (Apache-2.0, runs offline).
 
     pip install kokoro-onnx soundfile numpy        (ffmpeg and node are needed too)
-    python3 design/src/voice.py KOKORO_ONNX VOICES_BIN [17-38]
+    python3 design/src/voice.py KOKORO_ONNX VOICES_BIN [39-61]
 
 Reads narration.js, writes assets/lessons/lesson-NN.mp3 and timing.json
 (the start and end of every sentence, which the scenes follow).

@@ -2,7 +2,6 @@
 const grp = (l, a, o) => Object.assign(l, { a }, o || {});
 const fz = (f, m) => Math.min(m || 15, 56 / (.62 * Math.max(...(typeof f === 'string' ? [f] : f.map((v) => v[1])).map((x) => x.length))));
 const K = (u, v, label, face, pal, o) => S.block(u, v, label, face, Object.assign({ pal: pal || 'cream', size: fz(face) }, o || {}));
-const BIO = 'Play the lesson yourself. The link’s in my bio.';
 // a slab in a pile: k = 0 is the lowest
 const slab = (k, face, pal, o) => B(-4.6, -3.4, k * 1.75, 9.6, 6.6, .8, pal || 'cream', Object.assign({ face, size: 14, L: 1, d: k * 40 }, o || {}));
 // n small workers on one island

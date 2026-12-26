@@ -57,10 +57,11 @@
         this.mq = window.matchMedia('(max-width: 760px)');
         this.vis = () => { if (document.hidden && this.playing) this.pause(); }; document.addEventListener('visibilitychange', this.vis);
         if (window.IntersectionObserver) { this.io = new IntersectionObserver((e) => { this.inView = e[0].isIntersecting; if (this.inView) this.go2(); }, { threshold: 0.05 }); this.io.observe(st); } else this.inView = true;
-        const m = /^#\/(\d+)(?:\/(\d+))?$/.exec(window.location.hash || ''), a = m ? Number(m[1]) - 1 : 0, b = m && m[2] ? Number(m[2]) - 1 : 0;
-        this.library(); this.open(a >= 0 && a < this.L.length ? a : 0, b > 0 && b < 4 ? b : 0, b > 0 && b < 4 ? 'loop' : 'poster', true);
+        const spot = () => { const m = /^#\/(\d+)(?:\/(\d+))?$/.exec(window.location.hash || ''), a = m ? Number(m[1]) - 1 : -1, b = m && m[2] ? Number(m[2]) - 1 : 0; return a >= 0 && a < this.L.length ? [a, b > 0 && b < 4 ? b : 0, b > 0 && b < 4 ? 'loop' : 'poster'] : null; }, s = spot() || [0, 0, 'poster'];
+        this.library(); this.open(s[0], s[1], s[2], true);
+        this.hop = () => { const h = spot(); if (h && (h[0] !== this.li || h[1] !== this.k)) { if (this.playing) this.pause(); this.open(h[0], h[1], h[2]); this.top(); } }; window.addEventListener('hashchange', this.hop);
       }
-      destroy() { this.audio.pause(); this.audio.removeAttribute('src'); document.removeEventListener('keydown', this.key); document.removeEventListener('visibilitychange', this.vis); if (this.io) this.io.disconnect(); cancelAnimationFrame(this.raf); if (this.cues.ctx) this.cues.ctx.close(); }
+      destroy() { window.removeEventListener('hashchange', this.hop); this.audio.pause(); this.audio.removeAttribute('src'); document.removeEventListener('keydown', this.key); document.removeEventListener('visibilitychange', this.vis); if (this.io) this.io.disconnect(); cancelAnimationFrame(this.raf); if (this.cues.ctx) this.cues.ctx.close(); }
       esc(s) { return esc(s); }
       save() { try { window.localStorage.setItem('pm-lessons-seen', JSON.stringify(this.seen)); window.localStorage.setItem('pm-lessons-set', JSON.stringify({ cc: this.cc, sound: this.sound })); } catch (err) { /* storage is optional */ } }
       count(i) { return [0, 1, 2, 3].filter((k) => this.seen[i + ':' + k]).length; }

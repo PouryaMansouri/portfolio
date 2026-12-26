@@ -19,7 +19,7 @@ The built pages load React from `site/vendor/` and are rendered by
 | `MyIrancell.dc.html` | Tour 1: buy a package on a working phone, break the platform, protect it (5 missions) |
 | `GSM.dc.html` | Tour 2: six months to rebuild a shop that never closes (5 missions) |
 | `WorldCup.dc.html` | Tour 3: play and run a match night (6 missions) |
-| `Courses.dc.html` | 38 narrated four-step lessons in four parts (large systems, design patterns, architecture patterns, TOGAF) in a player: moving scenes, captions, transcript, one question each |
+| `Courses.dc.html` | 61 narrated four-step lessons in nine parts (large systems, design patterns, architecture patterns, TOGAF, architect's decisions, money and shops, data at scale, language models, infrastructure) in a player: moving scenes, captions, transcript, one question each |
 | `canvas.json` | Position and size of each page on the canvas |
 
 ## Images
@@ -44,7 +44,7 @@ The phone screens, product pictures and narration used by the lessons and tours 
   from its public images, without the logo. `a-*` is an invented on-call screen.
 - `g-title`, `g-chips`, `g-nav`, `g-goods`, `w-logo`, `w-faces`: parts of the working phones in the tours.
 - `lessons-sheet.webp`, `lessons-sheet-2.webp`: one still per lesson for the library cards (1 to 16, and 17 onwards).
-- `lesson-01..38.mp3`: the narration. The canvas does not take mp3, so there each id points to the
+- `lesson-01..61.mp3`: the narration. The canvas does not take mp3, so there each id points to the
   same track as an audio-only mp4.
 
 The GSM, World Cup and MyIrancell images belong to their owners. Check that
@@ -60,14 +60,14 @@ The films made from the lessons are in [`reels/`](reels/README.md): scripts, sce
 
 - `engine.js` — the isometric drawing kit, output as SVG strings. A scene is a pure function of time: `seek(parts, seconds)` draws any moment
 - `sets.js` — ready-made pieces (a labelled server, a gate, a board, a token's trip) used by the pattern lessons
-- `lessons_a.js` to `lessons_f.js` — the lessons: titles, examples and one scene function per lesson. `a` to `c` are lessons 1 to 16, `d` and `e` the fourteen classic patterns, `f` the six architecture patterns and TOGAF
+- `lessons_a.js` to `lessons_i.js` — the lessons: titles, examples and one scene function per lesson. `a` to `c` are lessons 1 to 16, `d` and `e` the fourteen classic patterns, `f` the six architecture patterns and TOGAF, `g` the architect's decisions, `h` money and shops, `i` data, language models and infrastructure. From `g` on, places are written as `Q(wide, tall)`: the page uses the first pair, the reels the second
 - `picks.json` — which step and second of a pattern lesson is its cover, used by the poster and by `sheet.py`
 - `narration.js` — what the voice says, sentence by sentence, and which second of the scene each sentence belongs to
 - `timing.json` — when each sentence starts and ends in the recording (written by `voice.py`)
 - `quiz.js` — one question per lesson
 - `film.js` — the player: sound, captions, chapters, seeking, speed, transcript, quiz, library, saved progress
 - `lesson_page.html` — the page shell and styles
-- `voice.py` — records the narration again after `narration.js` changes (Kokoro, voice `af_heart`); give it a range such as `17-38` to record only those lessons
+- `voice.py` — records the narration again after `narration.js` changes (Kokoro, voice `af_heart`); give it a range such as `39-61` to record only those lessons
 - `sheet.py` — draws `lessons-sheet-2.webp` again after a new lesson or a new cover
 
 After editing them: `python3 design/src/assemble.py && python3 design/build_site.py`.

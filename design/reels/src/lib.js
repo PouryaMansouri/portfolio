@@ -1,7 +1,11 @@
 // the reels' shared parts: words that light up as they are spoken, sets built from the site's own drawing kit, a phone with two big numbers, the end card
 window.W ||= {}; window.REELS = {};
 const REEL = (n, o) => { REELS[n] = o; };
+// where the end card sends people: Instagram has a link in the bio, LinkedIn a profile page (PROFILE=1)
+const ONPROFILE = !!globalThis.PROFILE, LINK = 'The link’s ' + (ONPROFILE ? 'on my profile.' : 'in my bio.'), BIO = 'Play the lesson yourself. ' + LINK;
 const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a))), lerp = (a, b, k) => a + (b - a) * k, eo = (x) => 1 - Math.pow(1 - x, 3), eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, eob = (x, o = 1.6) => 1 + (o + 1) * Math.pow(x - 1, 3) + o * Math.pow(x - 1, 2);
+// scene k of lesson n under these lines; marks = [[second of the lesson scene, 'word', offset], ...]; the scene ends at second `end`
+const TALE = (n, k, say, marks, o) => Object.assign({ say, draw: () => LESSON[n - 39].scene(k), warp: (at, D) => { const m = [[(o && o.from) || 0, 0], ...marks.map(([s, w, d]) => [s, at(w, d || 0)])], e = (o && o.end) || 8.8; let last = m[m.length - 1]; if (D - last[1] > .05) m.push([Math.max(e, last[0] + .1), D]); return m.filter((x, i) => !i || x[1] > m[i - 1][1] + .01); } }, o || {});
 // "{shown|spoken}" is one word; a line starting with * is the orange one
 const tokens = (line) => (line.replace(/^\*/, '').match(/\{[^}]*\}[^\s]*|[^\s]+/g) || []).map((w) => { const m = w.match(/^\{([^|]*)\|([^}]*)\}(.*)$/); return m ? { d: m[1] + m[3], s: m[2] + m[3] } : { d: w, s: w }; });
 if (typeof document !== 'undefined') {
@@ -41,14 +45,14 @@ if (typeof document !== 'undefined') {
   ['a-alert', 'a-quiet', 'g-home', 'g-laptop', 'g-product', 'g-search', 'm-buy', 'm-days', 'm-done', 'm-forged', 'm-home', 'm-home104', 'm-load', 'm-wait', 'w-home', 'w-otp', 'w-otp4', 'w-otpbad', 'w-predict21', 'w-profile', 'w-rk3', 'w-rk4', 'w-saved'].forEach((n) => { iso.FACE['s-' + n] = 'assets/lessons/s-' + n + '.webp'; });
 
   const isoShot = (stage, sc, at, D, low) => {
-    const cams = []; iso.takeCues();
-    const el = H('<div class="iso">' + shot(() => sc.draw(at, D, (t, k, dt) => cams.push([t, k, dt || .9]))) + '</div>'), svg = el.querySelector('svg'), b = iso.box(), cues = iso.takeCues();
+    const cams = [], warp = sc.warp && sc.warp(at, D), to = (t, a, b) => { let i = 0; while (i < warp.length - 2 && t >= warp[i + 1][a]) i++; const p = warp[i], q = warp[i + 1]; return p[b] + (t - p[a]) / (q[a] - p[a]) * (q[b] - p[b]); }, less = (t) => warp ? to(Math.min(t, D), 1, 0) : t, real = (t) => warp ? to(t, 0, 1) : t; iso.real = real; iso.takeCues();
+    const el = H('<div class="iso">' + shot(() => sc.draw(at, D, (t, k, dt) => cams.push([t, k, dt || .9]))) + '</div>'), svg = el.querySelector('svg'), b = iso.box(), cues = iso.takeCues().map((c) => [real(c[0])].concat(c.slice(1)));
     const top = low + 78, s = Math.min(1010 / (b[2] - b[0]), (1560 - top) / (b[3] - b[1]), 3.2), all = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2 - ((top + 1560) / 2 / 1920 - .55) * 1920 / s, 1080 / s];
     const view = (k) => { if (k === 'all') return all; const [u, v, z, w] = k; return [u * 22.52, v * 26 - z * 26 - (1040 / 1920 - .55) * w * 16 / 9, w]; };
     const keys = (cams.length ? cams : [[0, 'all', 1]]).map(([t, k, d]) => [t, view(k), d]);
     const set = (v) => { const h = v[2] * 16 / 9; svg.setAttribute('viewBox', [v[0] - v[2] / 2, v[1] - h * .55, v[2], h].map((n) => n.toFixed(2)).join(' ')); };
     stage.append(H('<div class="ground"></div>'), el); const P = parts(svg);
-    return { cues, scale: s, render: (t) => { let v = keys[0][1]; for (let i = 1; i < keys.length; i++) { const u = eio(seg(t, keys[i][0], keys[i][0] + keys[i][2])); if (u > 0) v = v.map((n, j) => lerp(n, keys[i][1][j], u)); } set(v); seek(P, t); } };
+    return { cues, scale: s, render: (t) => { let v = keys[0][1]; for (let i = 1; i < keys.length; i++) { const u = eio(seg(t, keys[i][0], keys[i][0] + keys[i][2])); if (u > 0) v = v.map((n, j) => lerp(n, keys[i][1][j], u)); } set(v); seek(P, less(t)); } };
   };
   // a whole phone with a real screen, and two big numbers beside it
   const hookShot = (stage, sc, at, D) => {
@@ -73,7 +77,7 @@ if (typeof document !== 'undefined') {
   };
   const endShot = (stage, sc, at, D) => {
     stage.append(H('<div class="ground"><img alt="" src="design/reels/src/blocks.jpg" style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"><div class="bio-shade"></div></div>'));
-    const a = H('<div class="words bio-go"><p class="line" style="font-size:104px;line-height:1">Link in bio</p><p class="sub" style="font-size:44px;color:var(--second)">pouryamansouri.github.io/portfolio</p></div>'), b = H('<div class="words bio-name"><p class="sub">Pourya Mansouri</p></div>'), t0 = at("link's", -.5), t1 = t0 + .7;
+    const a = H('<div class="words bio-go"><p class="line" style="font-size:104px;line-height:1">' + (ONPROFILE ? 'Link on my profile' : 'Link in bio') + '</p><p class="sub" style="font-size:44px;color:var(--second)">pouryamansouri.github.io/portfolio</p></div>'), b = H('<div class="words bio-name"><p class="sub">Pourya Mansouri</p></div>'), t0 = at("link's", -.5), t1 = t0 + .7;
     stage.append(a, b); const rise = (el, s, t) => { const k = eo(seg(t, s, s + .5)); el.style.opacity = k; el.style.transform = 'translateY(' + lerp(30, 0, k) + 'px)'; };
     return { cues: [[t0 + .1, 'end']], render: (t) => { rise(a, t0, t); rise(b, t1, t); } };
   };

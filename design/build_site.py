@@ -25,7 +25,7 @@ PAGES = {
     "WorldCup.dc.html": ("worldcup.html", "GSM World Cup: play a match night | Pourya Mansouri",
                          "Sign in, call the score, let 30,000 people in before kickoff, and keep the score moving when a server dies."),
     "Courses.dc.html": ("courses.html", "Platform, visualized | Pourya Mansouri",
-                        "38 short narrated lessons: how large systems stay up, twenty design patterns explained in moving pictures, and what TOGAF is and how it works."),
+                        "61 short narrated lessons in moving pictures: how large systems stay up, twenty design patterns, TOGAF, architecture decisions, payments, data at scale, language models and infrastructure."),
 }
 IMAGES = {
     "/_blob/ec70be342a82616f17d3decd8b39e0c9": "assets/portrait-studio.jpg",

@@ -176,8 +176,8 @@ WORK
 <div data-rv style="flex:1 1 420px; min-width:0">
 <h2 style="H2">Every platform is five layers deep.</h2>
 <p style="LEAD">MyIrancell, the GSM marketplace and the World Cup game share this shape. Move the pointer to look around it, then pick a layer.</p>
-<p style="margin:18px 0 0; max-width:520px; font-size:18px; color:var(--ink2)">Short animated lessons, told by a narrator, open each idea up: how large systems stay up, twenty design patterns, and what TOGAF is for. About a minute each.</p>
-<a class="press" href="Courses.dc.html" style="PILL; margin-top:28px; background:var(--ink); color:var(--bg)">Open the 38 lessons</a>
+<p style="margin:18px 0 0; max-width:520px; font-size:18px; color:var(--ink2)">Short animated lessons, told by a narrator, open each idea up: how large systems stay up, twenty design patterns, what TOGAF is for, and the choices behind money, data and AI. About a minute each.</p>
+<a class="press" href="Courses.dc.html" style="PILL; margin-top:28px; background:var(--ink); color:var(--bg)">Open the 61 lessons</a>
 </div>
 <div data-rv style="flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:18px">
 STACK

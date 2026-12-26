@@ -13,7 +13,7 @@ REEL(12, { slug: 'nobody-noticed', scenes: [
   { say: ['Errors jump to {4%?|four percent?} One command,', '*and the old version is back.'],
     draw: (at, D, cam) => { const j = at('jump'), o = at('and', .1), b = S.board(1, 4, 'Production', [[0, 'VERSION 2'], [o, 'VERSION 1']], [[[0, 'errors   0.1%'], [j, '`errors   4.0%'], [o, '^errors   0.1%']], [[at('one'), '> rollback']], [[o, '^version 1 is live']]], 8.6, 4.4);
       return [b, note(b.on, 'something is wrong', j, at('one') - .1, 'bad'), note(b.on, 'undone, and boring', o + .1, TT, 'ok')]; } },
-  { fade: .6, say: ['*The best release is the one nobody notices.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*The best release is the one nobody notices.', BIO] },
 ] });
 
 REEL(13, { slug: 'the-shop-never-closed', scenes: [
@@ -32,7 +32,7 @@ REEL(13, { slug: 'the-shop-never-closed', scenes: [
   { say: ['That’s how a phone shop at {GSM|G S M}', '*became a marketplace.'],
     draw: (at, D, cam) => { const b = at('became'), p = S.phone(-4.4, 5, [[0, 'g-product'], [b, 'g-laptop'], [b + .8, 'g-home']], 'GSM sells', [[0, 'Phones'], [b, '^Everything']], { icon: 'tag' }), N = ['Phones', 'Laptops', 'Watches', 'TVs', 'Audio', 'Home'], i = I(-3, -7.2, 10.4, 7.2, 'The shop');
       return [link(p, [2, -3.4, 0]), i, N.map((n, k) => B(-2.2 + (k % 3) * 3, -6.4 + Math.floor(k / 3) * 3.1, 0, 2.7, 2.7, 1.5, k ? 'hot' : 'cream', { top: n, size: 13, on: k ? [b + k * .15, TT] : null })), p]; } },
-  { fade: .6, say: ['*One boundary at a time.', 'Rebuild the shop yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*One boundary at a time.', 'Rebuild the shop yourself. ' + LINK] },
 ] });
 
 REEL(14, { slug: 'seven-million-phones', scenes: [
@@ -50,7 +50,7 @@ REEL(14, { slug: 'seven-million-phones', scenes: [
   { say: ['And the numbers are agreed first:', '*how fast, how available, how much load.'],
     draw: (at, D, cam) => { const b = S.board(1, 4, 'Before any code', 'AGREED FIRST', [[[at('fast'), 'fast    95% < 300 ms']], [[at('available'), 'up      99.9%']], [[at('much'), 'load    2,000 a sec']]], 9.6, 4.4);
       return [b, note(b.on, 'example numbers', at('fast'), TT)]; } },
-  { fade: .6, say: ['*That’s an {API|A P I} contract.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s an {API|A P I} contract.', BIO] },
 ] });
 
 REEL(15, { slug: 'three-a-m', scenes: [
@@ -68,7 +68,7 @@ REEL(15, { slug: 'three-a-m', scenes: [
   { say: ['But first, stop the harm.', '*Roll back, then find the cause.'],
     draw: (at, D, cam) => { const r = at('roll'), f = at('find'), p = S.phone(-5.4, 5.8, [[0, 'a-alert'], [r + .8, 'a-quiet']], 'On call', [[0, '`6.0% errors'], [r + .8, '^0.2% errors']], { icon: [[0, 'bell'], [r + .8, 'ok']] }), d = S.desk(4, -1, 'Production', 'API', [[0, 'VERSION 2'], [r + .4, 'VERSION 1']], [[[0, '`users hurting'], [r + .6, '^users are fine']], [[0, ''], [f, 'cause: slow read']]], { fx: [['bad', 0, r + .4], ['ok', r + .4, TT]] });
       return [link(p, d), p, d, go('rollback', r - .3, .7, [p, d]), note(d, 'harm stopped', r + .6, TT, 'ok')]; } },
-  { fade: .6, say: ['*That’s observability.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s observability.', BIO] },
 ] });
 
 REEL(16, { slug: 'only-a-window', scenes: [
@@ -86,5 +86,5 @@ REEL(16, { slug: 'only-a-window', scenes: [
   { say: ['At {MyIrancell|My Irancell}, they answer', '*{7 million|seven million} people a day.'],
     draw: (at, D, cam) => { const m = at('7million'), i = I(-5.4, -5.4, 11.6, 9.6, 'About 30 programs'), o = []; for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) { const k = y * 6 + x; o.push(B(-4.8 + x * 1.8, -4.8 + y * 1.75, 0, 1.4, 1.35, 1 + ((k * 7) % 5) * .32, 'cream', { fx: [['hot', .2 + ((k * 11) % 30) * .07, .9 + ((k * 11) % 30) * .07], ['hot', m + ((k * 13) % 30) * .04, TT]] })); }
       return [i, o, note([.4, -.6, 3], '7M+ people a day', m, TT, 'hot')]; } },
-  { fade: .6, say: ['*That’s a platform.', 'All the lessons are free. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s a platform.', 'All the lessons are free. ' + LINK] },
 ] });

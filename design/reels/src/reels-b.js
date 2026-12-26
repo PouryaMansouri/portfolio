@@ -13,7 +13,7 @@ REEL(7, { slug: 'one-tap', scenes: [
   { say: ['The slow work begins', '*after your screen says Done.'],
     draw: (at, D, cam) => { const a = at('after'), q = S.tray(-1, -2.6, 'Queue', 4), w = S.server(6, 4.6, 'Worker', 'Worker', { fx: [['hot', a + .8, TT]] }), t = S.tower(8.4, -3.6, 'Partner', { fx: [['ok', a + 1.7, TT]] }), p = S.phone(-5, 8.6, 'm-done', '5 GB, 30 days', '^Done', { icon: 'ok' }), k = q.sl(0);
       return [link(q, w, t), q, w, t, p, q.job(0, 0, a), q.job(1, 0, TT), note(k, 'activate, send a text', .4, a - .1), go('', a, .7, [k, w]), go('activate', a + .9, .8, [w, t]), note(w, 'no one is waiting', a + 1.1, TT, 'ok')]; } },
-  { fade: .6, say: ['*One tap, four stops.', 'Follow it yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*One tap, four stops.', 'Follow it yourself. ' + LINK] },
 ] });
 
 REEL(8, { slug: 'saying-no', scenes: [
@@ -31,7 +31,7 @@ REEL(8, { slug: 'saying-no', scenes: [
   { say: ['If everyone returns at once, it falls again.', '*So add a little randomness.'],
     draw: (at, D, cam) => { const f = at('falls'), r = at('randomness'), c = [[-6.6, 1.4], [-2.8, 7.4], [5.2, 8.2]].map(([u, v], i) => S.block(u, v, 'Client ' + (i + 1), String(i + 1), { size: 20 })), s = S.server(4.2, -1.4, 'Service', 'API', { fx: [['bad', f, at('so')], ['ok', r, TT]] }), o = [c.map((k) => link(k, s)), c, s];
       c.forEach((k, i) => o.push(go('', f - .75, .75, [k, s]), go('', at('add') + i * .7, .7, [k, s], 'ok'))); return o.concat([note(s, 'all at once', f, at('so'), 'bad'), note(s, 'spread out', r, TT, 'ok')]); } },
-  { fade: .6, say: ['*That’s rate limiting.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s rate limiting.', BIO] },
 ] });
 
 REEL(9, { slug: 'five-digits', scenes: [
@@ -49,7 +49,7 @@ REEL(9, { slug: 'five-digits', scenes: [
   { say: ['Any copy of the server can check it alone.', '*Nobody has to look you up.'],
     draw: (at, D, cam) => { const c = at('check'), p = S.phone(-6.4, 7.8, 'w-home', 'World Cup', '^You’re in', { icon: 'ball' }), s = [[-2.6, -5], [4, -1.6], [6.4, 5]].map(([u, v], i) => S.server(u, v, 'Copy ' + (i + 1), 'API', { fx: [['ok', c + i * .6, TT]] }));
       return [s.map((k) => link(p, k)), p, s, s.map((k, i) => go('pass', c - .7 + i * .6, .7, [p, k])), s.map((k, i) => note(k, 'valid', c + i * .6, TT, 'ok'))]; } },
-  { fade: .6, say: ['*That’s how sign-in works.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s how sign-in works.', BIO] },
 ] });
 
 REEL(10, { slug: 'two-seconds', scenes: [
@@ -67,7 +67,7 @@ REEL(10, { slug: 'two-seconds', scenes: [
   { say: ['The shelf price may lag a second.', '*The till always asks the original.'],
     draw: (at, D, cam) => { const o = at('original'), s = S.desk(-4.6, 5.6, 'Search', 'Search', 'PRICE (COPY)', [[[0, '`249'], [D - .9, '^239']]], { h: 2.1 }), c = S.desk(3.8, -2, 'Catalogue', 'Catalog', 'PRICE', [[[0, '^239']]], { h: 2.1, fx: [['ok', o - .2, TT]] }), k = S.block(7, 7.2, 'The till', 'PAY', { size: 16 });
       return [link(c, s), link(c, k), s, c, k, note(s, 'a moment behind', at('lag'), at('till')), go('price?', at('asks', -.2), .6, [k, c]), go('239', o - .1, .6, [c, k], 'ok'), note(k, 'the exact price', o + .5, TT, 'ok'), go('239', o + .1, .8, [c, s], 'ok')]; } },
-  { fade: .6, say: ['*That’s a search index.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s a search index.', BIO] },
 ] });
 
 REEL(11, { slug: 'two-a-m', scenes: [
@@ -86,5 +86,5 @@ REEL(11, { slug: 'two-a-m', scenes: [
   { say: ['For a moment nobody leads.', '*Then the next one takes over.'],
     draw: (at, D, cam) => { const t = at('next'), a = S.server(-5.6, 5, 'Copy 1', 'Sync', { fx: [['bad', 0, TT]], led: '#F0666A' }), b = S.server(5.4, 6, 'Copy 2', 'Sync', { fx: [['ok', t + .5, TT]] }), k = S.desk(.6, -2.4, 'Shared lock', 'LOCK', 'LEADER', [[[0, '~nobody'], [t + .1, '!copy 2']]], { h: 2.1, fx: [['hot', t + .1, TT]] });
       return [link(a, k), link(b, k), a, b, k, note(k, 'a short gap', at('nobody'), t - .3, 'bad'), go('copy 2', t - .6, .7, [b, k]), note(b, 'I lead now', t + .5, TT, 'ok')]; } },
-  { fade: .6, say: ['*That’s leader election.', 'Play the lesson yourself. The link’s in my bio.'] },
+  { fade: .6, say: ['*That’s leader election.', BIO] },
 ] });

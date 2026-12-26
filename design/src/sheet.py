@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 from PIL import Image
 here=os.path.dirname(os.path.abspath(__file__))+'/'; chrome,out=sys.argv[1:3]
 JS='''const fs=require('fs'),here=process.argv[1],rd=(f)=>fs.readFileSync(here+f,'utf8');
-const src=rd('engine.js')+'\\n'+rd('sets.js')+'\\n'+['a','b','c','d','e','f'].map((f)=>rd('lessons_'+f+'.js')).join('\\n')+'\\n];return {L:this.LESSONS,r:renderScene,src:"const TT=9;const op="+op.toString()+";const parts="+parts.toString()+";const seek="+seek.toString()};';
+const src=rd('engine.js')+'\\n'+rd('sets.js')+'\\n'+['a','b','c','d','e','f','g','h','i'].map((f)=>rd('lessons_'+f+'.js')).join('\\n')+'\\n];return {L:this.LESSONS,r:renderScene,src:"const TT=9;const op="+op.toString()+";const parts="+parts.toString()+";const seek="+seek.toString()};';
 const self={FACES:{}},dir=here+'../../assets/lessons/';fs.readdirSync(dir).forEach((f)=>{const m=/^s-(.*)\\.webp$/.exec(f);if(m)self.FACES[m[1]]='file://'+dir+f;});
 const R=new Function(src).call(self),pick=JSON.parse(rd('picks.json')),g={M:'rgba(253,127,45,.2)',G:'rgba(63,125,246,.24)',W:'rgba(52,84,255,.26)'};
 let h='<meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><style>body{margin:0;width:2560px;display:grid;grid-template-columns:repeat(4,640px)}.c{position:relative;height:360px;overflow:hidden;box-sizing:border-box;padding:14px 20px}</style>';

@@ -13,6 +13,10 @@
       obj: (u, v, label, face, o) => { const [x, y] = gv(u, v); o = o || {}; const i = I(x - 2.1, y - 2.1, 4.2, 4.2, label), h = o.h || 2.4, p = B(x - 1.25, y - 1.25, 0, 2.5, 2.5, h, o.pal || 'cream', Object.assign({}, o, { face: face, size: Math.min(o.size || 12.5, 56 / (0.6 * Math.max.apply(null, (Array.isArray(face) ? face.map((f) => f[1]) : [String(face)]).map((f) => f.length)))) })); return grp([i, p], p.a, { g: i.a }); },
       tray: (u, v, label, n) => { const [x, y] = gv(u, v), w = n * 1.25 + 1, i = I(x - w / 2 - 0.5, y - 1.7, w + 1, 3.4, label), t = B(x - w / 2, y - 0.9, 0, w, 1.8, 0.3, 'dark', { L: 0.5 }), p = (k) => [x + w / 2 - 1.4 - k * 1.25, y - 0.4]; return grp([i, t], [x, y, 0.9], { g: i.a, sl: (k) => [p(k)[0] + 0.4, p(k)[1] + 0.4, 0.9], job: (k, a, b, pal) => B(p(k)[0], p(k)[1], 0.3, 0.8, 0.8, 0.6, pal || 'hot', { on: [a, b] }) }); }
     };
+    // a plate with a grid of small blocks: f(n) gives each block's look, or nothing to leave the place empty
+    St.grid = (u, v, cols, rows, label, f, o) => { o = o || {}; const c = o.c || 2.4, b = c - 0.55, [x, y] = gv(u, v), w = cols * c + 0.65, d = rows * c + 0.65, i = I(x - w / 2, y - d / 2, w, d, label), at = (n) => [x - w / 2 + 0.6 + (n % cols) * c, y - d / 2 + 0.6 + Math.floor(n / cols) * c], h = (n) => (f(n) || {}).h || o.h || 1.3, it = []; for (let n = 0; n < cols * rows; n++) { let e = f(n); if (e && rows > 1 && e.face) { e = Object.assign({ top: e.face }, e); delete e.face; } if (e) it.push(B(at(n)[0], at(n)[1], 0, b, b, h(n), e.pal || 'cream', Object.assign({ size: Math.min(12, (b * 26 - 6) / (0.6 * Math.max(1, String(e.face || e.top || '').length))) }, e))); } return grp([i, it], [x, y, o.h || 1.3], { g: i.a, w: (n) => [at(n)[0] + b / 2, at(n)[1] + b / 2, h(n)] }); };
+    // Q(wide, tall): the lessons page is wide, the reels are tall. Each scene says where its parts stand in both
+    const Q = (u, v) => [u, v];
     const pt = (p) => p.a || p;
     const go = (label, t, dt, list, pal) => TK(label, list.map((p, i) => [t + i * dt, pt(p)]), pal);
     const say = (p, text, a, b, kind) => NT(pt(p), text, a, b == null ? TT : b, kind);
